@@ -23,6 +23,15 @@ export const DED_RU: Record<string, string> = {
   'Stopping in Excess': 'Лишние остановки', 'Violation of choreo restrictions': 'Нарушение ограничений хореографии',
 };
 
+/** Допустимые значения снижений (коды ISUCalcFS Ded_ValCat / SCP_DEVC) */
+export const DED_VALUES: Record<string, string> = {
+  A: '0, -1 за падение (нарастающие)', B: '0 -1', C: '0 -1 -2 -3 -4', D: '0 -2 -4 -6', E: '0 -1 -2', F: '0 -1 -2 -3',
+  I: '0 -2 -4', J: '0 -0.5 -1 -1.5 -2', K: '0 -1 -2 -3', L: '0 -1 -2', M: '0 -5', N: '0, -0.5 за падение (нарастающие)',
+  O: '0 -2.5', P: '0 -0.5 -1 -1.5', Q: '0 -0.5',
+};
+/** Кто вносит снижение (коды ISUCalcFS Ded_Edit / SCP_DEED) */
+export const DED_BY: Record<string, Deduction['enteredBy']> = { B: 'tech', C: 'referee', D: 'majority', E: 'auto' };
+
 export const RULES_DIR = join(import.meta.dirname, '..', '..', 'rules');
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
@@ -32,7 +41,7 @@ export interface WarmupRule { discipline: Discipline; types: SegmentType[]; leve
 export interface Preset {
   discipline: Discipline; level: string; gender: Gender; type: SegmentType;
   name: string; short: string; factor: number; time: number; time_2nd_half: number; factor_2nd_half: number;
-  keypoints?: boolean; /** Сколько сегментов создать (паттерн-танцы: 1ОТ, 2ОТ) */ count?: number; verification: string; components: Component[]; deductions: Deduction[];
+  keypoints?: boolean; priority?: 'tes' | 'pcs'; component_factor?: number; dance_lift_factor?: number; majority?: number[]; time_tolerance?: number; /** Сколько сегментов создать (паттерн-танцы: 1ОТ, 2ОТ) */ count?: number; verification: string; components: Component[]; deductions: Deduction[];
 }
 export interface Rules {
   valid_from: string;
@@ -110,7 +119,9 @@ export function segmentFromPreset(r: Rules, p: Preset, level: string, n = 1): Se
     id: newId('s'), type: p.type, name: p.name, short: p.type === 'PD' ? `${n}ОТ` : p.short, factor: p.factor, time: p.time,
     time2ndHalf: p.time_2nd_half, factor2ndHalf: p.factor_2nd_half, verification: p.verification,
     components: p.components.map((c) => ({ ...c })), deductions: p.deductions.map((d) => ({ ...d })),
-    timing, panel: [], status: 'planned',
+    timing, panel: [], status: 'planned', tvName: p.name, priority: p.priority ?? (p.type === 'SP' || p.type === 'RD' ? 'tes' : 'pcs'),
+    componentFactor: p.component_factor ?? 1, danceLiftFactor: p.dance_lift_factor ?? 1, majority: p.majority ?? [],
+    timeTolerance: p.time_tolerance ?? 10, qualCrit: 'none', qualCount: 0, panelSize: 0,
   };
 }
 

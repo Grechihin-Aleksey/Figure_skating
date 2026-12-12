@@ -23,6 +23,32 @@ export interface Person {
   coach?: string;
   /** Судейская категория / должность для официальных лиц */
   qualification?: string;
+  status?: 'active' | 'inactive';
+  /** Имена для протоколов (как в ISUCalcFS: полное, длинное для печати, короткое) */
+  completeName?: string;
+  printLongName?: string;
+  printShortName?: string;
+  height?: string;
+  musicSP?: string;
+  musicFS?: string;
+  /** Планируемые элементы (коды через запятую или по строкам) */
+  plannedSP?: string[];
+  plannedFS?: string[];
+  /** Личные рекорды */
+  personalBest?: { segment: string; points: number; competition?: string; date?: string }[];
+  comment?: string;
+  externalRef?: string;
+  regNo?: string;
+}
+
+/** Имена для печати как в ISUCalcFS «Calc. Names» */
+export function calcNames(p: Person): Pick<Person, 'completeName' | 'printLongName' | 'printShortName'> {
+  const L = (p.lastName || '').toUpperCase();
+  return {
+    completeName: `${p.firstName} ${L}`.trim(),
+    printLongName: [p.firstName, p.middleName, L].filter(Boolean).join(' '),
+    printShortName: `${p.firstName} ${L}`.trim(),
+  };
 }
 export interface Club { id: string; name: string; region?: string }
 export interface Master { persons: Person[]; clubs: Club[]; regions: { code: string; name: string }[] }
@@ -75,18 +101,22 @@ const norm = (s = '') => s.toUpperCase().replace(/Ё/g, 'Е').replace(/\s+/g, ' 
 export const personKey = (p: Pick<Person, 'lastName' | 'firstName' | 'birthDate'>) => `${norm(p.lastName)}|${norm(p.firstName)}|${p.birthDate ?? ''}`;
 
 /** Добавить в справочник людей и клубы, которых там нет (по фамилии, имени и дате рождения / названию) */
-export function mergeMaster(m: Master, persons: Person[], clubs: Club[]): { persons: number; clubs: number } {
+export function mergeMaster(m: Master, persons: Person[], clubs: Club[]): { persons: number; clubs: number; ids: Map<string, string> } {
+  const ids = new Map<string, string>();
   const pk = new Map(m.persons.map((p) => [personKey(p) + p.kind, p]));
   let np = 0, nc = 0;
   for (const p of persons) {
     const k = personKey(p) + p.kind;
     const old = pk.get(k);
-    if (old) { for (const f of ['club', 'region', 'coach', 'rank', 'gender', 'qualification'] as const) if (p[f]) (old as any)[f] = p[f]; }
+    if (old) {
+      for (const [f, v] of Object.entries(p)) if (f !== 'id' && f !== 'kind' && v !== undefined && v !== '') (old as any)[f] = v;
+      ids.set(p.id, old.id);
+    }
     else { m.persons.push(p); pk.set(k, p); np++; }
   }
   const ck = new Set(m.clubs.map((c) => norm(c.name)));
   for (const c of clubs) if (!ck.has(norm(c.name))) { m.clubs.push(c); ck.add(norm(c.name)); nc++; }
   m.persons.sort((a, b) => a.lastName.localeCompare(b.lastName, 'ru') || a.firstName.localeCompare(b.firstName, 'ru'));
   m.clubs.sort((a, b) => a.name.localeCompare(b.name, 'ru'));
-  return { persons: np, clubs: nc };
+  return { persons: np, clubs: nc, ids };
 }

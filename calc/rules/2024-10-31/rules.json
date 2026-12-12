@@ -508,37 +508,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -572,37 +595,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -636,37 +682,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -700,37 +769,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -764,37 +856,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -828,37 +943,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -892,37 +1030,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -956,37 +1117,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1020,37 +1204,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1084,37 +1291,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1148,37 +1378,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1212,37 +1465,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1276,37 +1552,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1340,37 +1639,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "pairs",
@@ -1404,37 +1726,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1468,61 +1813,98 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Темп музыки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    13
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1556,57 +1938,92 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    12
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1640,61 +2057,98 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Темп музыки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    13
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1728,57 +2182,92 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    12
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1814,57 +2303,91 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишний элемент",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Темп музыки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1898,57 +2421,92 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишний элемент",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    12
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -1984,57 +2542,91 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишний элемент",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Темп музыки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -2068,57 +2660,92 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишний элемент",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    12
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -2153,57 +2780,91 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишний элемент",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Темп музыки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "ice_dance",
@@ -2237,57 +2898,92 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишний элемент",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишний элемент (верификация)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "auto",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Затянутые поддержки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1 -2"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    9,
+    12
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "synchro",
@@ -2321,73 +3017,115 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Запрещённый элемент",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишние разъединения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Дополнительный элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Не выполнены требования к рисунку",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Повтор формы элемента",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Пропущенные требования",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Не по требованиям (NAR)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Лишние остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неразрешённый элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    6
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "synchro",
@@ -2421,73 +3159,115 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Запрещённый элемент",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишние разъединения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Дополнительный элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Не выполнены требования к рисунку",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Повтор формы элемента",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Пропущенные требования",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Не по требованиям (NAR)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Лишние остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неразрешённый элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    6
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "synchro",
@@ -2521,73 +3301,115 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Запрещённый элемент",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишние разъединения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Дополнительный элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Не выполнены требования к рисунку",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Повтор формы элемента",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Пропущенные требования",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Не по требованиям (NAR)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Лишние остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неразрешённый элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    6
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "synchro",
@@ -2621,73 +3443,115 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Запрещённый элемент",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Лишние разъединения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Дополнительный элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Не выполнены требования к рисунку",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Повтор формы элемента",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Пропущенные требования",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Не по требованиям (NAR)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Лишние остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неразрешённый элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    6
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "synchro",
@@ -2721,73 +3585,115 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Запрещённый элемент",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишние разъединения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Дополнительный элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Не выполнены требования к рисунку",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Повтор формы элемента",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Пропущенные требования",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Не по требованиям (NAR)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Лишние остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неразрешённый элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    6
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "synchro",
@@ -2821,73 +3727,115 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Нарушение требований к музыке",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Запрещённый элемент",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Лишние разъединения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Дополнительный элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Не выполнены требования к рисунку",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Повтор формы элемента",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Пропущенные требования",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Не по требованиям (NAR)",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -0.5"
     },
     {
      "name": "Остановка программы (с разрешения)",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Лишние остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3"
     },
     {
      "name": "Неразрешённый элемент",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1,
+    6
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -2921,37 +3869,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -2985,37 +3956,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3049,37 +4043,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3113,37 +4130,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 2
+     "factor": 2,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3177,37 +4217,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3241,37 +4304,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3305,37 +4391,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3369,37 +4478,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3433,37 +4565,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3497,37 +4652,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3561,37 +4739,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3625,37 +4826,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3689,37 +4913,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3753,37 +5000,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3812,37 +5082,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3871,37 +5164,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3925,37 +5241,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -3979,37 +5318,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "tech",
+     "values": "0, -0.5 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5"
     },
     {
      "name": "Остановка программы",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -2.5"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4043,37 +5405,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4107,37 +5492,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4171,37 +5579,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4235,37 +5666,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4283,25 +5737,40 @@
    "deductions": [
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4319,25 +5788,40 @@
    "deductions": [
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     },
     {
      "name": "Нарушение ограничений хореографии",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4355,21 +5839,34 @@
    "deductions": [
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4387,21 +5884,34 @@
    "deductions": [
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4435,37 +5945,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4499,37 +6032,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4547,21 +6103,34 @@
    "deductions": [
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4595,37 +6164,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4659,37 +6251,60 @@
    "deductions": [
     {
      "name": "Нарушение правил костюма/реквизит",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "majority",
+     "values": "0 -1"
     },
     {
      "name": "Нарушение времени",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0 -2 -4 -6"
     },
     {
      "name": "Падения",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "tech",
+     "values": "0, -1 за падение (нарастающие)"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Неисправность костюма",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     },
     {
      "name": "Поздний старт",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1"
     }
-   ]
+   ],
+   "majority": [
+    1
+   ],
+   "priority": "pcs",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   },
   {
    "discipline": "singles",
@@ -4707,21 +6322,34 @@
    "deductions": [
     {
      "name": "Нарушение времени",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5 -1 -1.5 -2"
     },
     {
      "name": "Запрещённый элемент/движение",
-     "factor": 0.5
+     "factor": 0.5,
+     "enteredBy": "referee",
+     "values": "0 -0.5"
     },
     {
      "name": "Превышение времени остановки",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -1 -2 -3 -4"
     },
     {
      "name": "Остановка программы",
-     "factor": 1
+     "factor": 1,
+     "enteredBy": "referee",
+     "values": "0 -5"
     }
-   ]
+   ],
+   "majority": [],
+   "priority": "tes",
+   "component_factor": 1,
+   "dance_lift_factor": 1,
+   "time_tolerance": 10
   }
  ]
 }

@@ -15,7 +15,16 @@ export const SEGMENT_TYPES: Record<SegmentType, string> = {
 export interface Official { role: string; name: string; region?: string; qualification?: string }
 
 export interface Component { name: string; short: string; factor: number }
-export interface Deduction { name: string; factor: number }
+/** Кто вносит снижение: большинство судей, рефери, техническая бригада */
+export type DeductionBy = 'majority' | 'referee' | 'tech' | 'auto' | '';
+export const DEDUCTION_BY: Record<DeductionBy, string> = { majority: 'Большинство судей', referee: 'Рефери', tech: 'Техническая бригада', auto: 'Автоматически (верификация)', '': '—' };
+export interface Deduction { name: string; factor: number; enteredBy?: DeductionBy; /** Допустимые значения, например «0 -1 -2» */ values?: string }
+
+/** Роли судейской бригады сегмента (как в ISUCalcFS «Judges for Segment») */
+export const PANEL_ROLES = ['Рефери', 'Технический контролёр', 'Технический специалист', 'Помощник технического специалиста',
+  'Ассистент рефери на льду', 'Оператор ввода данных', 'Оператор видеоповтора'];
+export const JUDGE_ROLE = (n: number) => `Судья ${n}`;
+export const MAX_JUDGES = 12;
 
 export interface Timing {
   /** Разминка, минуты */
@@ -82,13 +91,38 @@ export interface Segment {
   draw?: Draw;
   panel: Official[];
   results?: Record<string, SegmentResult>;
-  status: 'planned' | 'drawn' | 'running' | 'done';
+  status: SegmentStatus;
+  /** Название для ТВ/табло */
+  tvName?: string;
+  /** Группа (квалификационные соревнования), должна совпадать с группой участника */
+  group?: string;
+  /** При равенстве баллов в сегменте выше тот, у кого больше: tes — техника, pcs — компоненты */
+  priority?: 'tes' | 'pcs';
+  /** Квалификация в следующий сегмент */
+  qualCrit?: 'none' | 'places' | 'points';
+  qualCount?: number;
+  /** Допуск по времени программы, ± сек */
+  timeTolerance?: number;
+  /** Общий коэффициент компонентов (умножается на коэффициент каждого компонента) */
+  componentFactor?: number;
+  /** Коэффициент базовой стоимости комбинированных поддержек в танцах */
+  danceLiftFactor?: number;
+  /** Номера (с 1) снижений, которые выставляются большинством судей и показываются под элементами */
+  majority?: number[];
+  /** Плановое число судей */
+  panelSize?: number;
+  externalRef?: string;
+  regNo?: string;
+  comment?: string;
 }
+
+export type SegmentStatus = 'planned' | 'drawn' | 'running' | 'done';
+export const SEGMENT_STATUS: Record<SegmentStatus, string> = { planned: 'Запланирован', drawn: 'Стартовый порядок готов', running: 'Идёт', done: 'Завершён (официально)' };
 
 export type EntryStatus = 'active' | 'withdrawn' | 'dns' | 'dsq';
 export const ENTRY_STATUS: Record<EntryStatus, string> = { active: 'участвует', withdrawn: 'снят(а)', dns: 'не вышел(а)', dsq: 'дисквалифицирован(а)' };
 
-export interface Athlete { lastName: string; firstName: string; birthDate?: string; rank?: string; personId?: string }
+export interface Athlete { lastName: string; firstName: string; birthDate?: string; rank?: string; personId?: string; middleName?: string }
 
 export interface Entry {
   id: string;

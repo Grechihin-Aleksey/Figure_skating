@@ -5,7 +5,7 @@
  */
 import { readFileSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
-import { DED_RU } from '../src/competition/rules.ts';
+import { DED_RU, DED_VALUES, DED_BY } from '../src/competition/rules.ts';
 
 const [xmlPath, validFrom = '2024-10-31'] = process.argv.slice(2);
 const xml = readFileSync(xmlPath, 'utf8').replace(/&#x([0-9a-f]+);/gi, (_, h) => String.fromCodePoint(parseInt(h, 16)));
@@ -20,6 +20,7 @@ const presets = [];
 for (const m of xml.matchAll(/<Segment_Setup ([^>]*)>([\s\S]*?)<\/Segment_Setup>/g)) {
   const h = attrs(m[1]);
   const p = attrs(/<Segment_Parameter ([^>]*)\/>/.exec(m[2])![1]);
+  const deds = [...m[2].matchAll(/<Deduction ([^>]*)\/>/g)].map((d) => attrs(d[1]));
   const disc = DISC[h.Cat_Type];
   let type = TYPE[h.Scp_Type];
   if (disc === 'ice_dance' && type === 'SP') type = 'RD';
@@ -31,7 +32,10 @@ for (const m of xml.matchAll(/<Segment_Setup ([^>]*)>([\s\S]*?)<\/Segment_Setup>
     factor_2nd_half: Number(p.Factor_2ndHalf || 1), keypoints: h.Scp_Type === 'D' || undefined, count: type === 'PD' ? 2 : undefined,
     verification: p.VerificationGroup === 'No verification' ? '' : p.VerificationGroup,
     components: [...m[2].matchAll(/<Component ([^>]*)\/>/g)].map((c) => attrs(c[1])).map((c) => ({ name: c.Com_Name, short: c.Com_Short_Name, factor: Number(c.Com_Factor) })),
-    deductions: [...m[2].matchAll(/<Deduction ([^>]*)\/>/g)].map((d) => attrs(d[1])).map((d) => ({ name: DED_RU[d.Ded_Name] ?? d.Ded_Name, factor: Number(d.Ded_Factor) })),
+    deductions: deds.map((d) => ({ name: DED_RU[d.Ded_Name] ?? d.Ded_Name, factor: Number(d.Ded_Factor), enteredBy: DED_BY[d.Ded_Edit] ?? '', values: DED_VALUES[d.Ded_ValCat] ?? '' })),
+    majority: deds.map((d, i) => [Number(d.Ded_Majority || 0), i + 1]).filter(([k]) => k > 0).sort((a, b) => a[0] - b[0]).map(([, i]) => i),
+    priority: p.Mark_Prio === '1' ? 'tes' : 'pcs', component_factor: Number(p.General_Component_Factor || 1), dance_lift_factor: Number(p.Factor_BaseValue2 || 1),
+    time_tolerance: 10,
   });
 }
 

@@ -156,9 +156,10 @@ async function competitionApi(m: string, p: string[], json: () => Promise<any>, 
     const r = importIsuCalcFs(b.dir, rules, listSeasons()[0]?.id ?? '');
     const master = store.master();
     const added = mergeMaster(master, r.persons, r.clubs);
+    for (const k of r.competition.categories) for (const e of k.entries) for (const a of e.athletes) if (a.personId) a.personId = added.ids.get(a.personId) ?? a.personId;
     store.saveMaster(master);
     store.save(r.competition);
-    return { id: r.competition.id, stats: r.stats, master: added };
+    return { id: r.competition.id, stats: r.stats, master: { persons: added.persons, clubs: added.clubs } };
   }
   if (p[1] === 'competition' && p[2]) {
     const c = store.get(p[2]);
