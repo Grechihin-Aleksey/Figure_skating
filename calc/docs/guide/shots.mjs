@@ -14,7 +14,7 @@ const [sovPdf, isuDir] = process.argv.slice(2);
 const out = (n) => join(import.meta.dirname, 'shots', n + '.png');
 const url = await startServer(0);
 const b = await chromium.launch();
-const p = await b.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2 });
+const p = await b.newPage({ viewport: { width: 1280, height: 800 }, deviceScaleFactor: 2, locale: 'ru-RU' });
 p.on('pageerror', (e) => { console.error('Ошибка страницы:', e.message); process.exitCode = 1; });
 const go = async (page) => { await p.evaluate((pg) => localStorage.setItem('calc.page', JSON.stringify(pg)), page); await p.reload(); await p.waitForSelector('#season option', { state: 'attached' }); await p.waitForTimeout(300); };
 
@@ -121,6 +121,27 @@ await (await p.$('.modal .box')).screenshot({ path: out('63c-person-planned') })
 await p.click('.modal button:has-text("Отмена")');
 await setLs({ ctab: 'draw', ccat: k6, cseg: seg6.id }); await go('comp'); await p.waitForTimeout(300);
 await p.screenshot({ path: out('64-draw') });
+// объединённая разминка: та же категория разряда, другой возраст
+{
+  r = await api('POST', `competition/${comp.id}/category`, { discipline: 'singles', level: '6', gender: 'F', ageGroup: 'мальчики, девочки', birthYears: '2019-2020' });
+  const k6b = r.categoryId;
+  for (let i = 0; i < 4; i++) await api('POST', `competition/${comp.id}/entry`, { categoryId: k6b, entry: { athletes: [{ lastName: LN[(i + 5) % 13], firstName: FN[(i + 7) % 13], birthDate: `2019-1${i % 3}-0${i + 1}`, rank: '' }], club: CL[i % 3], region: 'ННО', coach: 'Тренер В.В.' } });
+  c = await api('GET', `competition/${comp.id}`);
+  const sb = c.categories.find((k) => k.id === k6b).segments[0];
+  await api('POST', `competition/${comp.id}/draw`, { categoryId: k6b, segmentId: sb.id, method: 'random' });
+  c = await api('GET', `competition/${comp.id}`);
+  c.flights = [{ id: 'fl1', name: '3 юношеский разряд, девочки', parts: [{ categoryId: k6, segmentId: seg6.id }, { categoryId: k6b, segmentId: sb.id }] }];
+  await api('PUT', `competition/${comp.id}`, c);
+  await setLs({ ctab: 'draw', ccat: k6, cseg: seg6.id }); await go('comp'); await p.waitForTimeout(300);
+  await p.click('#seglist .flight'); await p.waitForTimeout(500);
+  await p.screenshot({ path: out('64b-flight') });
+  await p.evaluate(() => { window.print = () => {}; });
+  await p.click('button:has-text("Печать стартового протокола")'); await p.waitForSelector('#print-bar'); await p.waitForTimeout(500);
+  await p.screenshot({ path: out('64c-start-protocol') });
+  await p.click('#print-bar button:has-text("Закрыть")');
+}
+await setLs({ ctab: 'timing' }); await go('comp'); await p.waitForTimeout(300);
+await p.screenshot({ path: out('65a-timing') });
 await setLs({ ctab: 'schedule' }); await go('comp'); await p.waitForTimeout(300);
 await p.screenshot({ path: out('65-schedule') });
 // 7. Оценки и результаты (вымышленные оценки)

@@ -24,7 +24,7 @@ export function competitionPages(ctx) {
     'Помощник технического специалиста', 'Оператор ввода данных', 'Оператор видеоповтора', 'Судья 1', 'Судья 2', 'Судья 3', 'Судья 4', 'Судья 5',
     'Судья 6', 'Судья 7', 'Судья 8', 'Судья 9'];
 
-  const C = { list: [], comp: null, rules: null, rulesList: [], master: null, tab: load('ctab', 'event'), catId: load('ccat', null), segId: load('cseg', null), entryId: null };
+  const C = { list: [], comp: null, rules: null, rulesList: [], master: null, tab: load('ctab', 'event'), catId: load('ccat', null), segId: load('cseg', null), entryId: null, flightId: null };
 
   // ---------- общие помощники ----------
   const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
@@ -89,8 +89,9 @@ export function competitionPages(ctx) {
   function printDoc(title, ...content) {
     const p = $('#print');
     p.dataset.title = title;
-    fill(p, h('div', { class: 'print-head' }, h('div', { class: 'ev' }, C.comp?.name ?? ''),
-      h('div', { class: 'muted' }, [C.comp?.place, [dateRu(C.comp?.dateFrom), dateRu(C.comp?.dateTo)].filter(Boolean).join(' – ')].filter(Boolean).join(', ')),
+    const dates = C.comp?.dateFrom === C.comp?.dateTo || !C.comp?.dateTo ? dateRu(C.comp?.dateFrom) : `${dateRu(C.comp?.dateFrom)} – ${dateRu(C.comp?.dateTo)}`;
+    fill(p, h('div', { class: 'print-head' }, h('div', { class: 'ev' }, C.comp?.longName || C.comp?.name || ''),
+      h('div', { class: 'ev-line' }, h('span', {}, dates ?? ''), h('span', {}, [C.comp?.place, C.comp?.rink].filter(Boolean).join(', '))),
       h('h1', {}, title)), ...content);
     ctx.printPreview();
   }
@@ -111,7 +112,7 @@ export function competitionPages(ctx) {
     if (!C.comp) return pageList(main);
     await ensureRules(C.comp.rules);
     await loadMaster().catch(() => null);
-    const tabs = { event: 'Турнир', cats: 'Категории и сегменты', entries: 'Участники', draw: 'Жеребьёвка и разминки', schedule: 'Расписание', score: 'Оценки', results: 'Результаты и протоколы' };
+    const tabs = { event: 'Турнир', cats: 'Категории и сегменты', entries: 'Участники', draw: 'Жеребьёвка и разминки', timing: 'Расчёт времени', schedule: 'Расписание', score: 'Оценки', results: 'Результаты и протоколы' };
     main.append(
       h('div', { class: 'row noprint', style: 'justify-content:space-between;align-items:center' },
         h('div', {}, h('a', { href: '#', onclick: (e) => { e.preventDefault(); flush(); C.comp = null; save('comp', null); ctx.render(); } }, '← Все соревнования'),
@@ -121,7 +122,7 @@ export function competitionPages(ctx) {
     );
     const body = h('div');
     main.append(body);
-    ({ event: tabEvent, cats: tabCats, entries: tabEntries, draw: tabDraw, schedule: tabSchedule, score: tabScore, results: tabResults })[C.tab]?.(body);
+    ({ event: tabEvent, cats: tabCats, entries: tabEntries, draw: tabDraw, timing: tabTiming, schedule: tabSchedule, score: tabScore, results: tabResults })[C.tab]?.(body);
   }
 
   async function pageList(main) {
@@ -430,8 +431,9 @@ export function competitionPages(ctx) {
       h('div', { class: 'row', style: 'margin-top:8px' },
         field('Подготовка льда, мин', h('input', { type: 'number', class: 'num', value: t.resurface / 60, onchange: (e) => { t.resurface = Number(e.target.value) * 60; dirty(); } })),
         field('Подготовка льда после групп', h('input', { style: 'width:110px', placeholder: '2, 4', value: t.resurfaceAfter.join(', '), onchange: (e) => { t.resurfaceAfter = e.target.value.split(/[,; ]+/).map(Number).filter((n) => n > 0); dirty(); } })),
-        field('Награждение, мин', h('input', { type: 'number', class: 'num', value: t.victory / 60, onchange: (e) => { t.victory = Number(e.target.value) * 60; dirty(); } }))),
-      h('p', { class: 'hint' }, 'Расписание по этим данным — на вкладке «Расписание».'));
+        field('Награждение, мин', h('input', { type: 'number', class: 'num', value: t.victory / 60, onchange: (e) => { t.victory = Number(e.target.value) * 60; dirty(); } })),
+        field('Подготовка льда после категории, мин', h('input', { type: 'number', class: 'num', value: (t.iceAfter ?? 0) / 60, onchange: (e) => { t.iceAfter = Number(e.target.value) * 60; dirty(); } }))),
+      h('p', { class: 'hint' }, 'Все категории сразу — на вкладке «Расчёт времени».'));
   }
 
   // ---------- Участники ----------
@@ -616,10 +618,18 @@ export function competitionPages(ctx) {
 
   // ---------- Жеребьёвка и разминки ----------
   async function tabDraw(body) {
-    const left = h('div', { class: 'list', id: 'seglist' }, C.comp.categories.flatMap((k) => k.segments.map((s) => h('div', { class: s.id === C.segId ? 'active' : '', onclick: () => { C.catId = k.id; C.segId = s.id; save('ccat', k.id); save('cseg', s.id); ctx.render(); } },
-      `${k.name}`, h('small', {}, `${s.short} · ${s.draw ? 'жеребьёвка проведена' : 'нет жеребьёвки'}`)))));
+    const flights = C.comp.flights ?? [];
+    if (C.flightId && !flights.some((f) => f.id === C.flightId)) C.flightId = null;
+    const left = h('div', { class: 'list', id: 'seglist' },
+      flights.map((f) => h('div', { class: 'flight' + (f.id === C.flightId ? ' active' : ''), onclick: () => { C.flightId = f.id; ctx.render(); } }, `⇉ ${f.name}`, h('small', {}, `объединённая разминка · ${f.parts.length} сегм.`))),
+      C.comp.categories.flatMap((k) => k.segments.map((s) => h('div', { class: s.id === C.segId && !C.flightId ? 'active' : '', onclick: () => { C.flightId = null; C.catId = k.id; C.segId = s.id; save('ccat', k.id); save('cseg', s.id); ctx.render(); } },
+      `${k.name}`, h('small', {}, `${s.short} · ${s.draw ? 'жеребьёвка проведена' : 'нет жеребьёвки'}${flightOf(s.id) ? ' · ⇉ ' + flightOf(s.id).name : ''}`)))));
     const right = h('div');
-    body.append(h('div', { class: 'cols' }, h('div', {}, left, h('button', { class: 'btn', style: 'margin-top:8px;width:100%', onclick: printAllStartLists }, 'Печать: все стартовые листы')), right));
+    body.append(h('div', { class: 'cols' }, h('div', {}, left,
+      h('button', { class: 'btn', style: 'margin-top:8px;width:100%', title: 'Участники нескольких категорий одного разряда в общих разминках', onclick: newFlight }, '⇉ Объединить разминки категорий'),
+      h('button', { class: 'btn', style: 'margin-top:8px;width:100%', onclick: printAllStartLists }, 'Печать: стартовый протокол')), right));
+    const fl = flights.find((f) => f.id === C.flightId);
+    if (fl) return flightEditor(right, fl);
     const k = C.comp.categories.find((x) => x.segments.some((s) => s.id === C.segId));
     const s = k && seg(k);
     if (!s) { right.append(h('p', { class: 'muted' }, 'Выберите сегмент слева.')); return; }
@@ -642,8 +652,10 @@ export function competitionPages(ctx) {
     const byId = new Map(k.entries.map((e) => [e.id, e]));
     const order = s.draw.order;
     const times = new Map(sched.groups.flatMap((g) => g.skaters.map((x) => [x.entryId, x.start])));
+    const inFlight = flightOf(s.id);
     let gi = 0, left2 = s.draw.groups[0] ?? 0;
-    const groupOf = order.map(() => { while (left2 === 0 && gi < s.draw.groups.length - 1) left2 = s.draw.groups[++gi]; left2--; return gi + 1; });
+    const flightGroup = new Map(sched.groups.flatMap((g) => g.skaters.map((x) => [x.entryId, g.n])));
+    const groupOf = order.map((id) => { if (inFlight) return flightGroup.get(id) ?? 0; while (left2 === 0 && gi < s.draw.groups.length - 1) left2 = s.draw.groups[++gi]; left2--; return gi + 1; });
     const move = (i, d) => { const j = i + d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; s.draw.method = 'manual'; dirty(); ctx.render(); };
     const groupsInput = h('input', { style: 'width:160px', value: s.draw.groups.join('+'), onchange: (e) => { s.draw.groups = e.target.value.split(/[+, ]+/).map(Number).filter((n) => n > 0); dirty(); ctx.render(); } });
     const autoGroups = () => {
@@ -653,13 +665,14 @@ export function competitionPages(ctx) {
     right.append(h('div', { class: 'card' },
       h('div', { class: 'row', style: 'justify-content:space-between' },
         h('div', {}, h('h2', {}, 'Стартовый порядок и группы разминки'), h('p', { class: 'hint' }, `${DRAW[s.draw.method]}${s.draw.letter ? `, буква «${s.draw.letter}»` : ''}. Стрелками можно поменять порядок вручную.`)),
-        h('div', { class: 'row' }, field('Группы разминки', groupsInput), h('button', { class: 'btn', onclick: autoGroups }, 'По правилам (табл. 5)'),
-          h('button', { class: 'btn', onclick: () => printStartList(k, s, sched) }, 'Печать стартового листа'))),
+        h('div', { class: 'row' }, inFlight ? h('button', { class: 'btn', onclick: () => { C.flightId = inFlight.id; ctx.render(); } }, `⇉ Разминки — в «${inFlight.name}»`) : [field('Группы разминки', groupsInput), h('button', { class: 'btn', onclick: autoGroups }, 'По правилам (табл. 5)')],
+          h('button', { class: 'btn', onclick: () => printStartList(k, s) }, 'Печать стартового протокола'))),
       sched.warnings.length ? h('div', {}, sched.warnings.map((w) => h('p', { class: 'violation' }, w))) : null,
       h('table', { class: 't' }, h('tr', {}, ['Ст. №', 'Группа', 'Участник', 'Клуб, город', 'Регион', 'Время', ''].map((t) => h('th', {}, t))),
-        order.map((id, i) => { const e = byId.get(id); const g = sched.groups[groupOf[i] - 1]; const first = i === 0 || groupOf[i] !== groupOf[i - 1];
+        order.map((id, i) => { const e = byId.get(id); const g = sched.groups.find((x) => x.n === groupOf[i]); const first = i === 0 || groupOf[i] !== groupOf[i - 1];
           const last = i === order.length - 1 || groupOf[i] !== groupOf[i + 1];
-          return [first ? h('tr', { class: 'warmup' }, h('td', { colspan: 7 }, `Разминка ${groupOf[i]}`, g ? ` · ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)}` : '', ` · ${s.draw.groups[groupOf[i] - 1] ?? ''} уч.`)) : null,
+          const gg = sched.groups.find((x) => x.n === groupOf[i]);
+          return [first ? h('tr', { class: 'warmup' }, h('td', { colspan: 7 }, `Разминка ${groupOf[i]}`, gg ? ` · ${hhmm(gg.warmupStart)}–${hhmm(gg.warmupEnd)}` : '', ` · ${inFlight ? (gg?.skaters.length ?? '') + ' уч. этой категории (вместе с другими категориями)' : (s.draw.groups[groupOf[i] - 1] ?? '') + ' уч.'}`)) : null,
           h('tr', { class: (groupOf[i] % 2 ? '' : 'alt') + (last ? ' glast' : '') },
           h('td', { class: 'n' }, i + 1), h('td', { class: 'n' }, groupOf[i]), h('td', {}, e ? entryName(e) : '?'), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''),
           h('td', {}, times.has(id) ? hhmm(times.get(id)) : ''),
@@ -667,23 +680,104 @@ export function competitionPages(ctx) {
           last && g?.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 7 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]; }))));
   }
 
-  function startListTable(k, s, sched, withTimes = true) {
-    const byId = new Map(k.entries.map((e) => [e.id, e]));
-    const nc = withTimes ? 6 : 5;
-    return h('table', { class: 't proto' }, withTimes ? cols(7, 33, 8, 36, 8, 8) : cols(7, 35, 8, 40, 10), h('tr', {}, h('th', { class: 'n' }, 'Ст. №'), h('th', {}, 'Участник'), h('th', { class: 'c' }, 'Разряд'), h('th', {}, 'Клуб, город'), h('th', { class: 'c' }, 'Регион'), withTimes ? h('th', { class: 'c' }, 'Время') : null),
-      sched.groups.map((g) => [
-        h('tr', { class: 'group' }, h('td', { colspan: nc }, `Разминка ${g.n}: ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)}`)),
-        g.skaters.map((x) => { const e = byId.get(x.entryId); return h('tr', {}, h('td', { class: 'n' }, x.num), h('td', {}, e ? fullName(e) : x.name), h('td', { class: 'c' }, rankOf(e)), h('td', {}, e?.club ?? ''), h('td', { class: 'c' }, e?.region ?? ''), withTimes ? h('td', { class: 'c' }, hhmm(x.start)) : null); }),
-        g.resurface ? h('tr', { class: 'group' }, h('td', { colspan: nc }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null,
-      ]));
+  // ---------- Стартовый протокол (по образцу ФФККР) ----------
+  const dotTime = (sec) => hhmm(sec).replace(':', '.');
+  const dateLong = (d) => (d ? `${new Date(d).toLocaleDateString('ru', { day: '2-digit', month: 'long' })}, ${new Date(d).toLocaleDateString('ru', { weekday: 'long' })}` : 'Дата не указана');
+  /** Результаты предыдущего сегмента категории (для ПП после КП) */
+  function prevResults(k, s) {
+    const i = k.segments.indexOf(s);
+    for (let j = i - 1; j >= 0; j--) if (Object.keys(k.segments[j].results ?? {}).length) return k.segments[j].results;
+    return null;
   }
-  function printStartList(k, s, sched) {
-    printDoc(`Стартовый лист: ${k.name}, ${s.name}`, h('p', {}, `${dateRu(s.date)} ${s.start ?? ''}`), startListTable(k, s, sched));
+  const findCatSeg = (segId) => { for (const k of C.comp.categories) { const s = k.segments.find((x) => x.id === segId); if (s) return { k, s }; } return {}; };
+  /** Блок стартового протокола: время, название, разминки; участники: №, ФИО и клуб, разряд, дата рождения, регион, [место и баллы предыдущего сегмента] */
+  function startBlock(title, sched, defaultSegId) {
+    const rowsOf = (g) => g.skaters.map((x) => ({ x, ...findCatSeg(x.segmentId ?? defaultSegId) }));
+    const all = sched.groups.flatMap(rowsOf);
+    const withPrev = all.some(({ k, s }) => k && prevResults(k, s));
+    const head = h('div', { class: 'sp-head' }, h('span', { class: 'sp-time' }, `${dotTime(sched.start)} – ${dotTime(sched.iceAfter ? sched.iceAfter.start : sched.end)}`), h('span', {}, title));
+    const table = h('table', { class: 'sp' }, withPrev ? cols(6, 50, 9, 13, 7, 6, 9) : cols(6, 56, 10, 15, 13),
+      sched.groups.map((g) => [
+        h('tr', { class: 'sp-wu' }, h('td', { colspan: withPrev ? 7 : 5 }, 'РАЗМИНКА')),
+        rowsOf(g).map(({ x, k }) => {
+          const e = k?.entries.find((y) => y.id === x.entryId);
+          const pr = k && prevResults(k, k.segments.find((y) => y.id === (x.segmentId ?? defaultSegId)))?.[x.entryId];
+          return h('tr', {}, h('td', { class: 'n' }, x.num),
+            h('td', {}, h('div', { class: 'sp-name' }, e ? fullName(e) : x.name), h('div', { class: 'sp-club' }, e?.club ?? x.club)),
+            h('td', { class: 'c' }, rankOf(e)), h('td', { class: 'c' }, (e?.athletes ?? []).map((a) => dateRu(a.birthDate)).filter(Boolean).join(' / ')),
+            h('td', { class: 'c' }, e?.region ?? x.region),
+            withPrev ? h('td', { class: 'n' }, pr?.place ?? '') : null, withPrev ? h('td', { class: 'n' }, pr ? f2(pr.points) : '') : null);
+        }),
+        g.resurface ? h('tr', { class: 'sp-ice' }, h('td', { colspan: withPrev ? 7 : 5 }, `${dotTime(g.resurface.start)} – ${dotTime(g.resurface.end)}   подготовка льда`)) : null,
+      ]));
+    return h('div', { class: 'sp-block' }, head, table, sched.iceAfter ? h('div', { class: 'sp-head sp-icehead' }, h('span', { class: 'sp-time' }, `${dotTime(sched.iceAfter.start)} – ${dotTime(sched.iceAfter.end)}`), h('span', {}, 'подготовка льда')) : null);
+  }
+  const blockTitle = (k, s) => `${k.name}${k.segments.length > 1 ? ' ' + s.short : ''}`;
+  /** Стартовый протокол по дням: каждый сегмент или объединённая разминка — свой блок */
+  function startProtocol(sch, onlyDate, onlyItem) {
+    const days = sch.days.filter((d) => !onlyDate || d.date === onlyDate);
+    return days.map((day) => {
+      const items = day.items.filter((it) => !onlyItem || it === onlyItem || (it.flightId && it.flightId === onlyItem.flightId) || it.segmentId === onlyItem.segmentId);
+      const blocks = items.map((it) => {
+        if (it.flightId) { const f = C.comp.flights.find((x) => x.id === it.flightId); return f ? startBlock(f.name, sch.flights[f.id]) : null; }
+        const { k, s } = findCatSeg(it.segmentId);
+        return k && (s.draw || onlyItem) ? startBlock(blockTitle(k, s), sch.segments[s.id], s.id) : null;
+      }).filter(Boolean);
+      return blocks.length ? h('div', { class: 'sp-day' }, h('div', { class: 'sp-date' }, dateLong(day.date)), blocks) : null;
+    });
+  }
+  function printStartList(k, s) {
+    api('GET', `competition/${C.comp.id}/schedule`).then((sch) => {
+      const f = flightOf(s.id);
+      const item = sch.days.flatMap((d) => d.items).find((it) => (f ? it.flightId === f.id : it.segmentId === s.id));
+      printDoc('Стартовый протокол', startProtocol(sch, item ? undefined : null, item ?? { segmentId: s.id }));
+    });
   }
   async function printAllStartLists() {
     const sch = await api('GET', `competition/${C.comp.id}/schedule`);
-    printDoc('Стартовые листы', C.comp.categories.flatMap((k) => k.segments.filter((s) => s.draw).map((s) => h('div', { class: 'print-block' },
-      h('h2', {}, `${k.name} — ${s.name}`), h('p', {}, `${dateRu(s.date)} ${s.start ?? ''}`), startListTable(k, s, sch.segments[s.id])))));
+    printDoc('Стартовый протокол', startProtocol(sch));
+  }
+  const flightOf = (segId) => (C.comp.flights ?? []).find((f) => f.parts.some((p) => p.segmentId === segId));
+
+  // ---------- Объединённые разминки ----------
+  async function flightEditor(right, f) {
+    const sch = await api('GET', `competition/${C.comp.id}/schedule`);
+    const fs = sch.flights[f.id];
+    const used = new Set((C.comp.flights ?? []).flatMap((x) => x.parts.map((p) => p.segmentId)));
+    const free = C.comp.categories.flatMap((k) => k.segments.filter((s) => !used.has(s.id)).map((s) => ({ k, s })));
+    const add = h('select', {}, h('option', { value: '' }, '— добавить сегмент —'), free.map(({ k, s }) => h('option', { value: `${k.id}|${s.id}` }, `${k.name} — ${s.name}`)));
+    const total = fs.groups.reduce((a, g) => a + g.skaters.length, 0);
+    const first = f.parts[0] && findCatSeg(f.parts[0].segmentId).s;
+    const move = (i, d) => { const j = i + d; if (j < 0 || j >= f.parts.length) return; [f.parts[i], f.parts[j]] = [f.parts[j], f.parts[i]]; dirty(); ctx.render(); };
+    right.append(h('div', { class: 'card' },
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, 'Объединённая разминка'),
+        h('button', { class: 'btn danger', onclick: () => { if (!confirm('Разъединить? Жеребьёвка и результаты категорий не изменятся.')) return; C.comp.flights = C.comp.flights.filter((x) => x !== f); C.flightId = null; dirty(); ctx.render(); } }, 'Разъединить')),
+      h('p', { class: 'hint' }, 'Участники нескольких категорий выходят одним потоком: категория за категорией, разминки делятся по общему списку. Жеребьёвка, стартовые номера и результаты остаются в своих категориях. Дата и время начала — как у первого сегмента (вкладка «Расписание»).'),
+      h('div', { class: 'row' }, field('Название в расписании и протоколе', inp(f, 'name', { style: 'width:320px' }, () => ctx.render()))),
+      h('table', { class: 't fit' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Категория'), h('th', {}, 'Сегмент'), h('th', {}, 'Участн.'), h('th', {}, 'Жеребьёвка'), h('th', {})),
+        f.parts.map((p, i) => { const { k, s } = findCatSeg(p.segmentId); return k ? h('tr', {}, h('td', {}, i + 1), h('td', {}, k.name), h('td', {}, s.name), h('td', { class: 'n' }, k.entries.filter((e) => e.status === 'active').length),
+          h('td', {}, s.draw ? 'проведена' : h('span', { class: 'bad' }, 'нет')),
+          h('td', {}, h('button', { class: 'x', title: 'Раньше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Позже', onclick: () => move(i, 1) }, '↓'),
+            h('button', { class: 'x', title: 'Убрать из объединения', onclick: () => { f.parts.splice(i, 1); dirty(); ctx.render(); } }, '✕'))) : null; })),
+      h('div', { class: 'row', style: 'margin-top:8px' }, add, h('button', { class: 'btn', onclick: () => { if (!add.value) return; const [categoryId, segmentId] = add.value.split('|'); f.parts.push({ categoryId, segmentId }); dirty(); ctx.render(); } }, 'Добавить')),
+      h('div', { class: 'row', style: 'margin-top:8px' },
+        field(`Группы разминки (всего ${total})`, h('input', { style: 'width:160px', value: (f.groups?.length ? f.groups : fs.groups.map((g) => g.skaters.length)).join('+'), onchange: (e) => { f.groups = e.target.value.split(/[+, ]+/).map(Number).filter((n) => n > 0); dirty(); ctx.render(); } })),
+        h('button', { class: 'btn', onclick: () => { f.groups = []; dirty(); ctx.render(); } }, 'По правилам (табл. 5)'),
+        h('button', { class: 'btn', onclick: () => printStartList(...Object.values(findCatSeg(f.parts[0]?.segmentId))) }, 'Печать стартового протокола')),
+      fs.warnings.map((w) => h('p', { class: 'violation' }, w)),
+      first ? h('p', { class: 'hint' }, `Начало: ${dateRu(first.date) || 'дата не указана'} ${first.start ?? ''}. Разминка ${first.timing.warmup} мин.`) : null));
+    right.append(h('div', { class: 'card' }, h('h2', {}, 'Общий стартовый порядок'),
+      h('table', { class: 't' }, h('tr', {}, ['Ст. №', 'Категория', 'Участник', 'Клуб, город', 'Время'].map((t) => h('th', {}, t))),
+        fs.groups.map((g) => [h('tr', { class: 'warmup' }, h('td', { colspan: 5 }, `Разминка ${g.n} · ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)} · ${g.skaters.length} уч.`)),
+          g.skaters.map((x) => { const { k } = findCatSeg(x.segmentId); const e = k?.entries.find((y) => y.id === x.entryId);
+            return h('tr', {}, h('td', { class: 'n' }, x.num), h('td', { class: 'muted' }, k?.name ?? ''), h('td', {}, e ? entryName(e) : x.name), h('td', {}, x.club), h('td', {}, hhmm(x.start))); }),
+          g.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 5 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]))));
+  }
+  function newFlight() {
+    const s = seg(cat());
+    const f = { id: 'f' + Date.now().toString(36), name: cat() ? levelName(cat().level) : 'Объединённая разминка', parts: s && !flightOf(s.id) ? [{ categoryId: cat().id, segmentId: s.id }] : [], groups: [] };
+    C.comp.flights = [...(C.comp.flights ?? []), f];
+    C.flightId = f.id; dirty(); ctx.render();
   }
 
   // ---------- Оценки (ввод по стартовому списку) ----------
@@ -928,6 +1022,60 @@ export function competitionPages(ctx) {
     printDoc('Итоговые результаты', parts.length ? parts : h('p', {}, 'Результатов ещё нет.'));
   }
 
+  // ---------- Расчёт времени ----------
+  async function tabTiming(body) {
+    const sch = await api('GET', `competition/${C.comp.id}/schedule`);
+    const dates = [];
+    for (let d = new Date(C.comp.dateFrom); d <= new Date(C.comp.dateTo || C.comp.dateFrom) && dates.length < 31; d.setDate(d.getDate() + 1)) dates.push(d.toISOString().slice(0, 10));
+    const redraw = async () => { await flush(); ctx.render(); };
+    const num = (obj, key, { scale = 1, step = 1, width = 56, title } = {}) => h('input', { type: 'number', min: 0, step, title, style: `width:${width}px`, value: obj[key] === undefined || obj[key] === null ? '' : +(obj[key] / scale).toFixed(2),
+      onchange: (e) => { obj[key] = e.target.value === '' ? 0 : Math.round(Number(e.target.value) * scale); dirty(); redraw(); } });
+    // значения для всех категорий сразу
+    const all = { between: 20, judging: 30, judgingLast: 60, resurface: 15 };
+    const seg0 = C.comp.categories[0]?.segments[0];
+    if (seg0) Object.assign(all, { between: seg0.timing.between, judging: seg0.timing.judging, judgingLast: seg0.timing.judgingLast, resurface: seg0.timing.resurface / 60 });
+    const allIn = (key, label, w = 60) => field(label, h('input', { type: 'number', min: 0, style: `width:${w}px`, value: all[key], oninput: (e) => (all[key] = Number(e.target.value)) }));
+    body.append(h('div', { class: 'card noprint' },
+      h('p', { class: 'hint', style: 'margin:0 0 6px' }, 'Время выступления участника = выход на старт + время программы (из разряда категории) + работа судей. Последний в разминке — с отдельным временем судей. Перед каждой разминкой — разминка, после указанных разминок и после категории — подготовка льда. Время начала каждой категории задаётся здесь; «Подряд» ставит категории дня одну за другой.'),
+      h('div', { class: 'row' }, allIn('between', 'Выход на старт, с'), allIn('judging', 'Работа судей, с'), allIn('judgingLast', 'Судьи после последнего в разминке, с'), allIn('resurface', 'Подготовка льда, мин'),
+        h('button', { class: 'btn', onclick: () => {
+          if (!confirm('Поставить эти значения всем категориям турнира?')) return;
+          for (const k of C.comp.categories) for (const s of k.segments) Object.assign(s.timing, { between: all.between, judging: all.judging, judgingLast: all.judgingLast, resurface: all.resurface * 60 });
+          dirty(); redraw();
+        } }, 'Применить ко всем категориям'))));
+    for (const day of sch.days) {
+      const first = h('input', { type: 'time', value: day.items[0] ? hhmm(day.items[0].start) : '09:00' });
+      const gap = h('input', { type: 'number', class: 'num', value: 0, title: 'Перерыв между категориями, мин (подготовка льда задаётся в строке категории)' });
+      body.append(h('div', { class: 'card' },
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, day.date ? `${dateRu(day.date)}, ${new Date(day.date).toLocaleDateString('ru', { weekday: 'long' })}` : 'День не указан'),
+          day.date ? h('div', { class: 'row' }, field('Начало дня', first), field('Перерыв, мин', gap),
+            h('button', { class: 'btn', title: 'Поставить категории дня одну за другой в текущем порядке', onclick: async () => { await act('arrange', { date: day.date, first: first.value, gap: Number(gap.value) * 60 }); ctx.render(); } }, 'Подряд')) : null),
+        day.warnings.map((w) => h('p', { class: 'violation' }, w)),
+        h('div', { class: 'scroll' }, h('table', { class: 't timing' },
+          h('tr', {}, ['День', 'Начало', 'Категория', 'Участн.', 'Программа', 'Выход, с', 'Судьи, с', 'Судьи после послед., с', 'Разминка, мин', 'Макс. в разм.', 'Лёд после разминок №', 'Лёд, мин', 'Лёд после категории, мин', 'Конец']
+            .map((t) => h('th', {}, t))),
+          day.items.map((it) => {
+            const { k, s } = findCatSeg(it.segmentId);
+            if (!s) return null;
+            const t = s.timing;
+            const f = it.flightId && C.comp.flights.find((x) => x.id === it.flightId);
+            const times = f ? [...new Set(f.parts.map((p) => findCatSeg(p.segmentId).s?.time).filter(Boolean))].map(mmss).join(', ') : mmss(s.time);
+            return h('tr', {},
+              h('td', {}, sel(s, 'date', { '': '—', ...Object.fromEntries(dates.map((d) => [d, dateRu(d)])) }, redraw)),
+              h('td', {}, inp(s, 'start', { type: 'time' }, redraw)),
+              h('td', { style: 'white-space:normal;min-width:150px' }, f ? h('b', {}, '⇉ ' + f.name) : k.name, h('div', { class: 'muted' }, it.short)),
+              h('td', { class: 'n' }, it.entries),
+              h('td', { class: 'n', title: 'Из разряда категории. Изменить — в окне сегмента.' }, times),
+              h('td', {}, num(t, 'between')), h('td', {}, num(t, 'judging')), h('td', {}, num(t, 'judgingLast')),
+              h('td', {}, num(t, 'warmup', { step: 0.5 })), h('td', {}, num(t, 'maxGroup', { width: 46 })),
+              h('td', {}, h('input', { style: 'width:70px', placeholder: 'нет', value: t.resurfaceAfter.join(', '), title: 'После каких разминок, например 2 или 2, 4', onchange: (e) => { t.resurfaceAfter = e.target.value.split(/[,; ]+/).map(Number).filter((n) => n > 0); dirty(); redraw(); } })),
+              h('td', {}, num(t, 'resurface', { scale: 60 })),
+              h('td', {}, num(t, 'iceAfter', { scale: 60, title: 'Подготовка льда после этой категории (перед следующей)' })),
+              h('td', {}, h('b', {}, hhmm(it.end))));
+          })))));
+    }
+  }
+
   // ---------- Расписание ----------
   async function tabSchedule(body) {
     const sch = await api('GET', `competition/${C.comp.id}/schedule`);
@@ -935,7 +1083,7 @@ export function competitionPages(ctx) {
     const dates = [];
     for (let d = new Date(C.comp.dateFrom); d <= new Date(C.comp.dateTo || C.comp.dateFrom) && dates.length < 31; d.setDate(d.getDate() + 1)) dates.push(d.toISOString().slice(0, 10));
     body.append(h('div', { class: 'card noprint' }, h('p', { class: 'hint', style: 'margin:0' },
-      'Укажите для каждого сегмента день и время начала (или нажмите «Подряд»). Время выступлений считается по жеребьёвке: разминка, выход на старт, программа, оценки, подготовка льда. Параметры — в «Категории и сегменты» → «Подробнее».'),
+      'Общее расписание по дням. Начало категорий, выход на старт, работа судей, разминки и подготовка льда задаются на вкладке «Расчёт времени».'),
       h('div', { class: 'row', style: 'margin-top:8px' },
         h('button', { class: 'btn', onclick: () => printSchedule(sch, false) }, 'Печать расписания'),
         h('button', { class: 'btn', onclick: () => printSchedule(sch, true) }, 'Печать расписания со стартовым порядком'))));
@@ -956,10 +1104,11 @@ export function competitionPages(ctx) {
   }
 
   function printSchedule(sch, withNames) {
+    if (withNames) return printDoc('Расписание и стартовый порядок', startProtocol(sch));
     const segById = new Map(C.comp.categories.flatMap((k) => k.segments.map((s) => [s.id, { k, s }])));
     printDoc(withNames ? 'Расписание и стартовый порядок' : 'Расписание соревнований', sch.days.filter((d) => d.date).map((day) => h('div', { class: 'print-block' },
       h('h2', {}, `${dateRu(day.date)}, ${new Date(day.date).toLocaleDateString('ru', { weekday: 'long' })}`),
-      withNames ? day.items.map((it) => { const { k, s } = segById.get(it.segmentId); return h('div', {}, h('h3', {}, `${hhmm(it.start)}–${hhmm(it.end)} ${it.category}, ${it.segment}`), startListTable(k, s, sch.segments[s.id])); })
+      withNames ? null
         : h('table', { class: 't' }, h('tr', {}, h('th', {}, 'Время'), h('th', {}, 'Категория'), h('th', {}, 'Сегмент'), h('th', {}, 'Участников'), h('th', {}, 'Разминки')),
           day.items.map((it) => h('tr', {}, h('td', {}, `${hhmm(it.start)}–${hhmm(it.end)}`), h('td', {}, it.category), h('td', {}, it.segment), h('td', {}, it.entries),
             h('td', {}, sch.segments[it.segmentId].groups.map((g) => `${g.n}: ${hhmm(g.warmupStart)}`).join(', '))))))));

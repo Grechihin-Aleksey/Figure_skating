@@ -6,7 +6,7 @@ import type { Category, Competition, Entry, Gender, SegmentType } from './model.
 import { newId } from './model.ts';
 import { blankSegment, categoryName, loadRules, presetsFor, rulesVersionFor, segmentFromPreset, segmentsForCategory, type Rules } from './rules.ts';
 import { makeDraw, type DrawOptions } from './draw.ts';
-import { competitionDays, scheduleSegment, arrangeDay } from './schedule.ts';
+import { competitionDays, scheduleSegment, arrangeDay, scheduleFlight, segmentFromFlight, flightOf, syncFlights } from './schedule.ts';
 
 export class UserError extends Error { status = 400; }
 
@@ -84,9 +84,14 @@ export function resetDraw(c: Competition, catId: string, segId: string) {
 
 export function schedule(c: Competition) {
   const segments: Record<string, ReturnType<typeof scheduleSegment>> = {};
-  for (const k of c.categories) for (const s of k.segments) segments[s.id] = scheduleSegment(k, s);
-  return { days: competitionDays(c), segments };
+  const flights: Record<string, ReturnType<typeof scheduleFlight>> = {};
+  for (const f of c.flights ?? []) flights[f.id] = scheduleFlight(c, f);
+  for (const k of c.categories) for (const s of k.segments) {
+    const f = flightOf(c, s.id);
+    segments[s.id] = f ? segmentFromFlight(flights[f.id], s.id) : scheduleSegment(k, s);
+  }
+  return { days: competitionDays(c), segments, flights };
 }
 
-export { arrangeDay };
+export { arrangeDay, syncFlights };
 export type { Rules };

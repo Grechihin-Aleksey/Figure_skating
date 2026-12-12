@@ -45,6 +45,8 @@ export interface Timing {
   resurfaceAfter: number[];
   /** Награждение после сегмента, сек */
   victory: number;
+  /** Подготовка льда после сегмента (перед следующей категорией), сек; 0 — нет */
+  iceAfter?: number;
 }
 
 export type DrawMethod = 'random' | 'alpha' | 'by_results' | 'reverse' | 'manual';
@@ -194,9 +196,25 @@ export interface Competition {
   rules: string;
   officials: Official[];
   categories: Category[];
+  /** Объединённые разминки: сегменты разных категорий (обычно одного разряда, разного возраста) выступают одним потоком */
+  flights?: Flight[];
   created: string;
   updated: string;
   source?: string;
+}
+
+/**
+ * Объединённая разминка (поток): участники нескольких сегментов выходят подряд, категория за категорией,
+ * а группы разминки делятся по общему списку. Жеребьёвка, номера и результаты остаются в своих категориях.
+ */
+export interface Flight {
+  id: string;
+  /** Как печатать в расписании и стартовом протоколе, например «2 юношеский разряд» */
+  name: string;
+  /** Сегменты по порядку выхода */
+  parts: { categoryId: string; segmentId: string }[];
+  /** Размеры групп разминки по общему списку; пусто — по правилам */
+  groups?: number[];
 }
 
 let seq = 0;

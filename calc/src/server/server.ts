@@ -173,6 +173,7 @@ async function competitionApi(m: string, p: string[], json: () => Promise<any>, 
       const b = await json();
       if (b.id !== c.id) throw new HttpError(400, 'Не то соревнование');
       if (b.updated && c.updated && b.updated < c.updated) throw new HttpError(409, 'Соревнование изменено в другом окне. Обновите страницу.');
+      svc.syncFlights(b);
       return { competition: store.save(b) };
     }
     if (m === 'POST' && p[3] === 'category') { const k = svc.addCategory(c, await json()); return done({ categoryId: k.id }); }
