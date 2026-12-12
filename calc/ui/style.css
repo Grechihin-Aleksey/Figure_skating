@@ -119,3 +119,7 @@ td.inv { color: #b42318; }
 @media print { #print .page { break-before: page; } #print .perf-detail { break-inside: avoid-page; } }
 #score-form .grid2 { grid-template-columns: minmax(0, 1fr); }
 #score-form .grid2 table.t td { white-space: normal; }
+/* Разделение групп разминки в стартовом порядке */
+table.t tr.warmup td { background: #dbe7f3; color: #0f3d6b; font-weight: 700; border-top: 3px solid #0f3d6b; padding-top: 6px; }
+table.t tr.warmup.ice td { background: #eef6ee; color: #2f6b34; border-top: 1px dashed #2f6b34; font-weight: 600; }
+table.t tr.group td { border-top: 2px solid #0f3d6b; }

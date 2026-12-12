@@ -208,22 +208,19 @@ export function competitionPages(ctx) {
 
   function newCatForm() {
     const r = C.rules;
-    const b = { discipline: 'singles', level: '6', gender: 'F', ageGroup: '', birthYears: '', name: '' };
+    const b = { discipline: 'singles', level: '6', gender: 'F', who: 'девочки', birthYears: '', name: '' };
     const box = h('div', { class: 'card' });
     const preview = () => {
-      const groups = r.age_groups[b.discipline]?.[b.level] ?? [];
-      const g = groups.find((x) => x.name === b.ageGroup) ?? groups[0];
-      const who = (b.discipline === 'singles' || b.discipline === 'synchro') && g ? (b.gender === 'M' ? g.m : b.gender === 'F' ? g.f : g.name) : '';
+      const who = b.discipline === 'singles' ? b.who : '';
       const disc = { pairs: ' (парное катание)', ice_dance: ' (танцы на льду)', synchro: ' (синхронное катание)' }[b.discipline] ?? '';
       return `${levelName(b.level)}${disc}${who ? ', ' + who : ''}${b.birthYears ? ` ${b.birthYears} гр` : ''}`;
     };
     const draw = () => {
       const levels = r.levels.filter((l) => r.presets.some((p) => p.discipline === b.discipline && p.level === l.code) || r.age_groups[b.discipline]?.[l.code]);
       if (!levels.some((l) => l.code === b.level)) b.level = levels[0]?.code ?? '';
-      const genders = b.discipline === 'singles' ? { F: 'девушки/девочки', M: 'юноши/мальчики' } : { T: 'пары/дуэты/команды' };
-      if (!genders[b.gender]) b.gender = Object.keys(genders)[0];
-      const groups = r.age_groups[b.discipline]?.[b.level] ?? [];
-      if (!groups.some((g) => g.name === b.ageGroup)) b.ageGroup = groups[0]?.name ?? '';
+      // Возраст в правилах разряда не меняет ничего, кроме слова в названии: оно выбирается вместе с полом
+      const genders = b.discipline === 'singles' ? { 'F|девочки': 'девочки', 'F|девушки': 'девушки', 'M|мальчики': 'мальчики', 'M|юноши': 'юноши' } : { 'T|': 'пары/дуэты/команды' };
+      if (!genders[`${b.gender}|${b.who}`]) [b.gender, b.who] = Object.keys(genders)[0].split('|');
       const presets = r.presets.filter((p) => p.type !== 'EL' && p.discipline === b.discipline && p.level === b.level && (p.gender === b.gender || p.gender === 'T'));
       const nameInput = h('input', { style: 'width:440px', value: b.name || preview(), oninput: (e) => (b.name = e.target.value) });
       const local = (k, opts) => { const s = h('select', { onchange: () => { b[k] = s.value; b.name = ''; draw(); } }, Object.entries(opts).map(([v, t]) => h('option', { value: v }, t))); s.value = b[k]; return s; };
@@ -231,13 +228,12 @@ export function competitionPages(ctx) {
         h('div', { class: 'row' },
           field('Дисциплина', local('discipline', DISC)),
           field('Разряд', local('level', Object.fromEntries(levels.map((l) => [l.code, l.name])))),
-          field('Пол', local('gender', genders)),
-          groups.length ? field('Возрастная группа', local('ageGroup', Object.fromEntries(groups.map((g) => [g.name, `${g.name} (${g.ages})`])))) : null,
+          field('Пол', (() => { const x = h('select', { onchange: () => { [b.gender, b.who] = x.value.split('|'); b.name = ''; draw(); } }, Object.entries(genders).map(([v, t]) => h('option', { value: v }, t))); x.value = `${b.gender}|${b.who}`; return x; })()),
           field('Годы рождения', h('input', { style: 'width:110px', placeholder: '2016-2017', value: b.birthYears, oninput: (e) => { b.birthYears = e.target.value; b.name = ''; nameInput.value = preview(); } }))),
         h('div', { class: 'row', style: 'margin-top:8px' }, field('Название категории', nameInput)),
         h('p', { class: 'hint' }, presets.length ? `Сегменты по правилам: ${presets.map((p) => `${p.type === 'PD' ? `${p.count ?? 1}× паттерн-танец` : p.name} (${mmss(p.time)})`).join(', ')}` : 'Для этого разряда нет шаблонов сегментов: добавьте сегменты вручную.'),
         h('button', { class: 'btn primary', id: 'cat-create', onclick: async () => {
-          try { const res = await act('category', { ...b, name: nameInput.value }); C.catId = res.categoryId; save('ccat', C.catId); ctx.render(); toast('Категория создана'); } catch (e) { toast(e.message, true); }
+          try { const { who: _w, ...nb } = b; const res = await act('category', { ...nb, name: nameInput.value }); C.catId = res.categoryId; save('ccat', C.catId); ctx.render(); toast('Категория создана'); } catch (e) { toast(e.message, true); }
         } }, 'Создать категорию'));
     };
     draw();
@@ -646,10 +642,14 @@ export function competitionPages(ctx) {
           h('button', { class: 'btn', onclick: () => printStartList(k, s, sched) }, 'Печать стартового листа'))),
       sched.warnings.length ? h('div', {}, sched.warnings.map((w) => h('p', { class: 'violation' }, w))) : null,
       h('table', { class: 't' }, h('tr', {}, ['Ст. №', 'Группа', 'Участник', 'Клуб, город', 'Регион', 'Время', ''].map((t) => h('th', {}, t))),
-        order.map((id, i) => { const e = byId.get(id); return h('tr', { class: groupOf[i] % 2 ? '' : 'alt' },
+        order.map((id, i) => { const e = byId.get(id); const g = sched.groups[groupOf[i] - 1]; const first = i === 0 || groupOf[i] !== groupOf[i - 1];
+          const last = i === order.length - 1 || groupOf[i] !== groupOf[i + 1];
+          return [first ? h('tr', { class: 'warmup' }, h('td', { colspan: 7 }, `Разминка ${groupOf[i]}`, g ? ` · ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)}` : '', ` · ${s.draw.groups[groupOf[i] - 1] ?? ''} уч.`)) : null,
+          h('tr', { class: (groupOf[i] % 2 ? '' : 'alt') + (last ? ' glast' : '') },
           h('td', { class: 'n' }, i + 1), h('td', { class: 'n' }, groupOf[i]), h('td', {}, e ? entryName(e) : '?'), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''),
           h('td', {}, times.has(id) ? hhmm(times.get(id)) : ''),
-          h('td', {}, h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'))); }))));
+          h('td', {}, h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'))),
+          last && g?.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 7 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]; }))));
   }
 
   function startListTable(k, s, sched, withTimes = true) {
