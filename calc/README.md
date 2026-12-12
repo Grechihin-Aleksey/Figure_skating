@@ -8,7 +8,7 @@
 | Файл | Что в нём | Откуда |
 | --- | --- | --- |
 | `season.json` | Коэффициенты подсчёта: REP 0.8, SEQ 1.0, бонус второй половины 1.1, усечение оценок судей, коэффициенты компонентов | README ФФККР, SOV 2026/27 |
-| `elements/singles_pairs.csv` | 619 элементов одиночного и парного катания: база и GOE −5…+5 | SSPS_SOV_2627.pdf |
+| `elements/singles.csv, pairs.csv` | 619 элементов одиночного и парного катания: база и GOE −5…+5 | SSPS_SOV_2627.pdf |
 | `elements/ice_dance.csv` | 524 элемента танцев (обязательные танцы с ключевыми точками и без, элементы RD/FD) | ID_SOV_2627.pdf |
 | `elements/synchro.csv` | 151 элемент синхронного катания | Коммюнике 2776 |
 | `custom-elements.csv` | Дополнительные элементы со своей стоимостью (855 элементов из базы ФФККР, которых нет в SOV) | ELM.DBF ФФККР |
@@ -23,7 +23,7 @@
 
 ```
 discipline,category,code,name,base,goe_percent,...
-singles_pairs,spin,XSp,Пример вращения,1.00,10,...
+singles,spin,XSp,Пример вращения,1.00,10,...
 ```
 
 ### Верификация
@@ -49,16 +49,25 @@ singles_pairs,spin,XSp,Пример вращения,1.00,10,...
 
 Правила с полем `review` перенесены из ISUCalcFS, где смысл параметров неочевиден, — их нужно проверить.
 
+## Запуск
+
+Двойной щелчок по `Калк.cmd` (Windows) или `Калк.command` (Mac). При первом запуске скачиваются компоненты
+(`npm install`), дальше открывается приложение (Electron). Без Electron: `npm start` открывает тот же интерфейс в браузере.
+
+Разделы: подсчёт выступления с протоколом, элементы и свои элементы по дисциплинам (одиночное, парное, танцы, синхрон),
+верификация по разрядам, новый сезон из PDF ISU со сравнением стоимостей, правила подсчёта сезона, сверка с ISUCalcFS.
+
+- `ui/` — страницы интерфейса (обычный JS без сборки)
+- `src/server/server.ts` — сервер и API (`/api/...`), общий для Electron и браузера
+- `app/` — оболочка Electron
+- `src/import/sov.ts` — чтение PDF шкалы стоимостей через pdf.js (без Python); проверено на трёх таблицах 2026/27,
+  результат совпадает с `season/2026-27/elements/*.csv` до строки
+- `src/disciplines.ts` — дисциплины; общая таблица ISU «одиночное и парное» делится на `singles` и `pairs`
+
 ## Инструкция для пользователя
 
-[Инструкция.pdf](Инструкция.pdf) — пошагово, со скриншотами: установка, подсчёт выступления
-(`npm run score -- examples/1jun-fs.json`), свои элементы, верификация по разрядам, сверка с ISUCalcFS,
-обновление программы и переход на новый сезон.
-
-Инструкция собирается из `docs/guide/guide.html`: `npm run guide` (нужен Playwright с Chromium).
-Скриншоты пересоздаются `docs/guide/shots.mjs` из настоящего вывода команд.
-
-Инструменты сами берут самый новый сезон в `season/`; другой сезон можно указать последним аргументом.
+[Инструкция.pdf](Инструкция.pdf) — пошагово, со скриншотами окон. Собирается из `docs/guide/guide.html`: `npm run guide`;
+скриншоты: `node docs/guide/shots.mjs <PDF шкалы> <папка турнира ISUCalcFS>` (нужен Playwright с Chromium).
 
 ## Запуск тестов
 
@@ -90,10 +99,13 @@ npm run recalc -- C:\ISUCalcFS\NO122026
 
 ## Обновление шкалы из PDF
 
+В интерфейсе: «Сезоны» → «Новый сезон из PDF». Программа читает PDF сама (pdf.js), делит общую таблицу
+одиночного и парного катания на две дисциплины и показывает, какие стоимости изменились.
+
+Старый путь через Python остался для справки (выдаёт общую таблицу `singles_pairs`, загрузчик сезона её тоже понимает):
+
 ```
-python3 tools/sov_import.py singles_pairs SSPS_SOV_2627.pdf season/2026-27/elements/singles_pairs.csv
-python3 tools/sov_import.py ice_dance     ID_SOV_2627.pdf   season/2026-27/elements/ice_dance.csv
-python3 tools/sov_import.py synchro       SYScomm2776.pdf   season/2026-27/elements/synchro.csv
+python3 tools/sov_import.py singles_pairs SSPS_SOV_2627.pdf out.csv
 ```
 
 Нужна утилита `pdftotext` (пакет poppler). Перенос из ISUCalcFS: `tools/import_isucalcfs.py`.

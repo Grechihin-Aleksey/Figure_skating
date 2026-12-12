@@ -2,7 +2,8 @@ import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { parseCsv } from './csv.ts';
 
-export type Discipline = 'singles_pairs' | 'ice_dance' | 'synchro';
+import { splitSinglesPairs, guessCategory, type Discipline } from './disciplines.ts';
+export type { Discipline } from './disciplines.ts';
 export const GOE_STEPS = [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5] as const;
 
 export interface ElementDef {
@@ -102,12 +103,19 @@ export function loadSeason(dir: string): Season {
     } else list.push(e);
     elements.set(key, list);
   };
+  // Строка с discipline=singles_pairs (общая таблица ISU) попадает в одиночное и/или парное катание
+  const addRow = (r: Record<string, string>, source: 'sov' | 'custom') => {
+    const e = elementFromRow(r, source);
+    if ((e.discipline as string) !== 'singles_pairs') return add(e);
+    if (e.category === 'other') e.category = guessCategory(e.code) ?? 'other';
+    for (const d of splitSinglesPairs(e.category, e.code)) add({ ...e, discipline: d });
+  };
   for (const f of cfg.elements as string[]) {
-    for (const r of parseCsv(readFileSync(join(dir, f), 'utf8'))) add(elementFromRow(r, 'sov'));
+    for (const r of parseCsv(readFileSync(join(dir, f), 'utf8'))) addRow(r, 'sov');
   }
   const customPath = join(dir, cfg.custom_elements ?? 'custom-elements.csv');
   if (existsSync(customPath)) {
-    for (const r of parseCsv(readFileSync(customPath, 'utf8'))) add(elementFromRow(r, 'custom'));
+    for (const r of parseCsv(readFileSync(customPath, 'utf8'))) addRow(r, 'custom');
   }
   const verification = new Map<string, VerificationGroup>();
   const vdir = join(dir, cfg.verification_dir ?? 'verification');
