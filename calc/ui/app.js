@@ -54,7 +54,9 @@ const SEGMENTS = { SP: 'Короткая программа', FS: 'Произв�
 const groupDisc = (g) => ({ singles: 'singles', pairs: 'pairs', dance: 'ice_dance', ice_dance: 'ice_dance', synchro: 'synchro' })[g.discipline] ?? g.discipline;
 
 // ---------- состояние ----------
-const S = { seasons: [], id: null, info: null, page: load('page', 'score') };
+import { competitionPages } from './competition.js';
+
+const S = { seasons: [], id: null, info: null, page: load('page', 'comp') };
 
 async function loadSeasonInfo() {
   S.info = await api('GET', 'season/' + S.id);
@@ -78,11 +80,17 @@ async function init() {
   render();
 }
 
+const CP = competitionPages({ h, $, api, toast, S, save, load, DISC, render: () => render() });
+
 function render() {
   for (const b of $('#nav').children) b.classList.toggle('active', b.dataset.page === S.page);
   const main = $('#main');
   main.replaceChildren();
-  ({ score: pageScore, elements: pageElements, verification: pageVerification, seasons: pageSeasons, recalc: pageRecalc })[S.page](main);
+  const pages = { comp: CP.pageCompetition, master: CP.pageMaster, rules: CP.pageRules, score: pageScore, elements: pageElements, verification: pageVerification, seasons: pageSeasons, recalc: pageRecalc };
+  const box = document.createElement('div');
+  main.append(box);
+  const r = (pages[S.page] ?? pageScore)(box);
+  if (r?.catch) r.catch((e) => toast(e.message, true));
 }
 
 // ---------- Подсчёт ----------

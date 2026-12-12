@@ -10,7 +10,12 @@ import { parseCsv } from '../csv.ts';
 import { scoreSegment, type SegmentInput } from '../scoring.ts';
 import { verify } from '../verify.ts';
 import { recalcCompetition } from '../isucalcfs/recalc.ts';
+import { readDbf } from '../isucalcfs/dbf.ts';
 import { DISCIPLINES, DISCIPLINE_NAMES, type Discipline } from '../disciplines.ts';
+import { Store, mergeMaster } from '../competition/store.ts';
+import { listRules, loadRules, saveRules, deleteRules, createRulesVersion, rulesVersionFor } from '../competition/rules.ts';
+import { importIsuCalcFs } from '../competition/import-isucalcfs.ts';
+import * as svc from '../competition/service.ts';
 import { pdfLines, parseSov, guessTable, byDiscipline, toCsv, SOV_COLUMNS, type SovTable } from '../import/sov.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -124,6 +129,66 @@ function saveVerification(id: string, file: string, group: Record<string, unknow
   invalidate(id);
 }
 
+const store = new Store();
+
+/** API соревнований, справочников и редакций правил. undefined — запрос не отсюда. */
+async function competitionApi(m: string, p: string[], json: () => Promise<any>, url: URL): Promise<unknown> {
+  if (p[1] === 'rules') {
+    if (m === 'GET' && !p[2]) return { versions: listRules(), current: listRules().length ? rulesVersionFor(new Date().toISOString().slice(0, 10)) : null };
+    if (m === 'GET') return loadRules(p[2]);
+    if (m === 'POST' && !p[2]) { const b = await json(); return createRulesVersion(b.from, b.valid_from, b.title); }
+    if (m === 'DELETE' && p[2]) { deleteRules(p[2]); return { ok: true }; }
+    if (m === 'PUT') { const b = await json(); if (b.valid_from !== p[2]) throw new HttpError(400, 'Дату редакции менять нельзя: создайте новую редакцию'); saveRules(b); return { ok: true }; }
+  }
+  if (p[1] === 'master') {
+    if (m === 'GET') return store.master();
+    if (m === 'PUT') { store.saveMaster(await json()); return { ok: true }; }
+  }
+  if (p[1] === 'competitions') {
+    if (m === 'GET') return store.list();
+    if (m === 'POST') return store.save(svc.newCompetition(await json(), listSeasons()[0]?.id ?? ''));
+  }
+  if (m === 'POST' && p[1] === 'import-isucalcfs') {
+    const b = await json();
+    if (!b.dir || !existsSync(join(b.dir, 'EVT.DBF'))) throw new HttpError(400, 'В папке нет EVT.DBF. Укажите папку соревнования ISUCalcFS (например, NO122026).');
+    const evt = readDbfFirst(b.dir);
+    const rules = loadRules(rulesVersionFor(evt));
+    const r = importIsuCalcFs(b.dir, rules, listSeasons()[0]?.id ?? '');
+    const master = store.master();
+    const added = mergeMaster(master, r.persons, r.clubs);
+    store.saveMaster(master);
+    store.save(r.competition);
+    return { id: r.competition.id, stats: r.stats, master: added };
+  }
+  if (p[1] === 'competition' && p[2]) {
+    const c = store.get(p[2]);
+    const done = (extra: object = {}) => ({ competition: store.save(c), ...extra });
+    if (m === 'GET' && !p[3]) return c;
+    if (m === 'GET' && p[3] === 'schedule') return svc.schedule(c);
+    if (m === 'DELETE' && !p[3]) { store.remove(c.id); return { ok: true }; }
+    if (m === 'PUT' && !p[3]) {
+      const b = await json();
+      if (b.id !== c.id) throw new HttpError(400, 'Не то соревнование');
+      if (b.updated && c.updated && b.updated < c.updated) throw new HttpError(409, 'Соревнование изменено в другом окне. Обновите страницу.');
+      return { competition: store.save(b) };
+    }
+    if (m === 'POST' && p[3] === 'category') { const k = svc.addCategory(c, await json()); return done({ categoryId: k.id }); }
+    if (m === 'POST' && p[3] === 'segment') { const b = await json(); const s = svc.addSegment(c, b.categoryId, b.type); return done({ segmentId: s.id }); }
+    if (m === 'POST' && p[3] === 'entry') { const b = await json(); const e = svc.addEntry(c, b.categoryId, b.entry); return done({ entryId: e.id }); }
+    if (m === 'POST' && p[3] === 'draw') { const b = await json(); const r = svc.drawSegment(c, b.categoryId, b.segmentId, b); return done({ warnings: r.warnings }); }
+    if (m === 'POST' && p[3] === 'reset-draw') { const b = await json(); svc.resetDraw(c, b.categoryId, b.segmentId); return done(); }
+    if (m === 'POST' && p[3] === 'arrange') { const b = await json(); svc.arrangeDay(c, b.date, b.first || '09:00', Number(b.gap ?? 900)); return done(); }
+  }
+  void url;
+  return undefined;
+}
+
+function readDbfFirst(dir: string): string {
+  const e = readDbf(join(dir, 'EVT.DBF'))[0] ?? {};
+  const d = e.EVT_BEGDAT ?? '';
+  return /^\d{8}$/.test(d) ? `${d.slice(0, 4)}-${d.slice(4, 6)}-${d.slice(6)}` : new Date().toISOString().slice(0, 10);
+}
+
 async function body(req: IncomingMessage): Promise<Buffer> {
   const chunks: Buffer[] = [];
   for await (const c of req) chunks.push(c as Buffer);
@@ -170,6 +235,8 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
           return send(200, recalcCompetition(season(id), dir));
         }
       }
+      const r = await competitionApi(m!, p, json, url);
+      if (r !== undefined) return send(200, r);
       if (m === 'POST' && p[1] === 'import-pdf') {
         const t = url.searchParams.get('table') as SovTable | null;
         return send(200, await importPdf(new Uint8Array(await body(req)), t ?? undefined));

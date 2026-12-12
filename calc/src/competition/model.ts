@@ -1,0 +1,155 @@
+/**
+ * Модель соревнования нового калка: турнир → категории → сегменты, участники, жеребьёвка, разминки, расписание.
+ * Соревнование хранится одним JSON-файлом и не зависит от справочников: имена, клубы и параметры сегментов
+ * копируются в него при добавлении, поэтому смена правил или справочника не меняет прошедшие турниры.
+ */
+import type { Discipline } from '../disciplines.ts';
+
+export type Gender = 'F' | 'M' | 'T';
+/** SP — короткая, FS — произвольная, RD — ритм-танец, FD — произвольный танец, PD — паттерн (обязательный) танец, EL — элементы */
+export type SegmentType = 'SP' | 'FS' | 'RD' | 'FD' | 'PD' | 'EL';
+export const SEGMENT_TYPES: Record<SegmentType, string> = {
+  SP: 'Короткая программа', FS: 'Произвольная программа', RD: 'Ритм-танец', FD: 'Произвольный танец', PD: 'Паттерн-танец', EL: 'Элементы',
+};
+
+export interface Official { role: string; name: string; region?: string; qualification?: string }
+
+export interface Component { name: string; short: string; factor: number }
+export interface Deduction { name: string; factor: number }
+
+export interface Timing {
+  /** Разминка, минуты */
+  warmup: number;
+  /** Максимум участников в разминке */
+  maxGroup: number;
+  /** Представление участников/бригады перед первой разминкой, сек */
+  intro: number;
+  /** Выход на старт, сек */
+  between: number;
+  /** Выставление оценок после участника, сек */
+  judging: number;
+  /** Оценки последнего участника группы, сек */
+  judgingLast: number;
+  /** Подготовка льда, сек */
+  resurface: number;
+  /** После каких групп разминки (номера с 1) подготовка льда */
+  resurfaceAfter: number[];
+  /** Награждение после сегмента, сек */
+  victory: number;
+}
+
+export type DrawMethod = 'random' | 'alpha' | 'by_results' | 'reverse' | 'manual';
+export const DRAW_METHODS: Record<DrawMethod, string> = {
+  random: 'Жеребьёвка (случайный порядок)',
+  alpha: 'По алфавиту с вытянутой буквы (п. 12.1)',
+  by_results: 'По результатам предыдущего сегмента, жеребьёвка в группах (п. 12.2)',
+  reverse: 'В обратном порядке мест (п. 12.5)',
+  manual: 'Вручную',
+};
+
+export interface Draw {
+  method: DrawMethod;
+  /** Порядок выступлений: id участников */
+  order: string[];
+  /** Размеры групп разминки по порядку */
+  groups: number[];
+  /** Буква для п. 12.1 */
+  letter?: string;
+  at?: string;
+}
+
+export interface SegmentResult { points: number; place: number }
+
+export interface Segment {
+  id: string;
+  type: SegmentType;
+  name: string;
+  short: string;
+  factor: number;
+  /** Длительность программы, сек */
+  time: number;
+  time2ndHalf: number;
+  factor2ndHalf: number;
+  verification: string;
+  /** Название паттерн-танца */
+  dance?: string;
+  components: Component[];
+  deductions: Deduction[];
+  date?: string;
+  /** Начало, HH:MM */
+  start?: string;
+  timing: Timing;
+  draw?: Draw;
+  panel: Official[];
+  results?: Record<string, SegmentResult>;
+  status: 'planned' | 'drawn' | 'running' | 'done';
+}
+
+export type EntryStatus = 'active' | 'withdrawn' | 'dns' | 'dsq';
+export const ENTRY_STATUS: Record<EntryStatus, string> = { active: 'участвует', withdrawn: 'снят(а)', dns: 'не вышел(а)', dsq: 'дисквалифицирован(а)' };
+
+export interface Athlete { lastName: string; firstName: string; birthDate?: string; rank?: string; personId?: string }
+
+export interface Entry {
+  id: string;
+  num: number;
+  status: EntryStatus;
+  /** Один спортсмен, пара/дуэт — два, команда — список */
+  athletes: Athlete[];
+  /** Название команды синхронного катания */
+  team?: string;
+  club: string;
+  region: string;
+  coach: string;
+}
+
+export interface Category {
+  id: string;
+  name: string;
+  discipline: Discipline;
+  /** Код разряда (как в ISUCalcFS): S, J, 1..6, u, m, s */
+  level: string;
+  gender: Gender;
+  ageGroup?: string;
+  birthYears?: string;
+  segments: Segment[];
+  entries: Entry[];
+}
+
+export interface Competition {
+  id: string;
+  name: string;
+  longName: string;
+  place: string;
+  rink: string;
+  dateFrom: string;
+  dateTo: string;
+  /** Сезон стоимостей элементов, например 2026-27 */
+  season: string;
+  /** Редакция правил/ЕВСК (valid_from) */
+  rules: string;
+  officials: Official[];
+  categories: Category[];
+  created: string;
+  updated: string;
+  source?: string;
+}
+
+let seq = 0;
+export const newId = (p: string) => `${p}${Date.now().toString(36)}${(seq++ % 1296).toString(36).padStart(2, '0')}`;
+
+export function entryName(e: Entry): string {
+  if (e.team) return e.team;
+  return e.athletes.map((a) => `${a.firstName} ${a.lastName.toUpperCase()}`.trim()).join(' / ');
+}
+/** Фамилия для сортировки по алфавиту */
+export const sortName = (e: Entry) => (e.team ?? e.athletes[0]?.lastName ?? '').toUpperCase();
+
+export const activeEntries = (c: Category) => c.entries.filter((e) => e.status === 'active');
+
+/** Латинские буквы-двойники в русских словах (в базах ISUCalcFS встречается «ФИГУРИCТ» с латинской C) */
+const LOOKALIKE: Record<string, string> = { A: 'А', B: 'В', C: 'С', E: 'Е', H: 'Н', K: 'К', M: 'М', O: 'О', P: 'Р', T: 'Т', X: 'Х', Y: 'У', a: 'а', c: 'с', e: 'е', o: 'о', p: 'р', x: 'х', y: 'у' };
+export function fixLookalikes(s: string): string {
+  return s.replace(/[\p{L}]+/gu, (w) => (/[а-яё]/i.test(w) || /^[ABCEHKMOPTXYaceopxy]+$/.test(w) && w.length <= 3 && /[А-ЯЁ]/i.test(s)
+    ? [...w].map((ch) => LOOKALIKE[ch] ?? ch).join('') : w));
+}
