@@ -4,8 +4,11 @@
   "private": true,
   "type": "module",
   "description": "Калк ФФККР: движок подсчёта и пакет сезона",
-  "engines": { "node": ">=22.18" },
+  "engines": {
+    "node": ">=22.18"
+  },
   "scripts": {
-    "test": "node --test tests/*.test.ts"
+    "test": "node --test tests/*.test.ts",
+    "recalc": "node tools/recalc-isucalcfs.ts"
   }
 }

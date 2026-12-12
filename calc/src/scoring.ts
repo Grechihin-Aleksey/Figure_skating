@@ -1,5 +1,5 @@
 import { type Discipline, type ElementDef, type Season, findElement } from './season.ts';
-import { parseElement, type ParsedElement } from './notation.ts';
+import { isJumpCode, parseElement, type ParsedElement } from './notation.ts';
 
 export interface ExecutedElement {
   /** Запись элемента: "3Lz+3T", "2A+REP", "FCSp4" */
@@ -25,9 +25,11 @@ export interface ElementResult {
   errors: string[];
 }
 
+/** Округление «половина вверх» без ошибок двоичной арифметики (9.345 -> 9.35, как в ISUCalcFS). */
 export function roundTo(x: number, d: number): number {
   const f = 10 ** d;
-  return Math.round((x + Math.sign(x) * Number.EPSILON) * f) / f;
+  const scaled = Number((Math.abs(x) * f).toPrecision(12));
+  return (Math.sign(x) * Math.round(scaled)) / f;
 }
 
 /** Усечённое среднее: убираем по `trim` самых высоких и низких оценок, если судей не меньше minJudges. */
@@ -43,6 +45,8 @@ export interface ScoreOptions {
   discipline: Discipline;
   /** Предпочтительные таблицы SOV, например ['pattern_kp'] */
   prefer?: string[];
+  /** Коэффициент бонуса второй половины для сегмента (по умолчанию из season.json) */
+  secondHalfFactor?: number;
 }
 
 export function scoreElement(season: Season, el: ExecutedElement, opt: ScoreOptions): ElementResult {
@@ -66,7 +70,10 @@ export function scoreElement(season: Season, el: ExecutedElement, opt: ScoreOpti
   let factor = 1;
   if (parsed.markers.has('SEQ') && p.seq_factor !== 1) { factor *= p.seq_factor; factors.push(`SEQ ×${p.seq_factor}`); }
   if (parsed.markers.has('REP')) { factor *= p.rep_factor; factors.push(`REP ×${p.rep_factor}`); }
-  if (el.secondHalf && p.second_half_factor !== 1) { factor *= p.second_half_factor; factors.push(`x ×${p.second_half_factor}`); }
+  // Бонус второй половины — только прыжковым элементам
+  const shf = opt.secondHalfFactor ?? p.second_half_factor;
+  const isJumpElement = parsed.parts.some((x) => isJumpCode(x.code));
+  if (el.secondHalf && isJumpElement && shf !== 1) { factor *= shf; factors.push(`x ×${shf}`); }
   const base = roundTo(baseRaw * factor, d);
 
   // GOE считается по самому дорогому засчитанному прыжку (с учётом <, e, V — у них своя строка SOV).
@@ -77,9 +84,12 @@ export function scoreElement(season: Season, el: ExecutedElement, opt: ScoreOpti
     if (!part.invalid && def && (!ref || def.base > ref.base)) ref = def;
   });
 
+  const mode = typeof p.combo_goe_from === 'string' ? p.combo_goe_from : (p.combo_goe_from[opt.discipline] ?? 'highest_base_part');
+  const counted = parsed.parts.map((part, i) => (!part.invalid ? defs[i] : undefined)).filter((x): x is ElementDef => !!x);
   const judgeValues = el.judges.map((g) => {
     if (g === null || g === undefined) return null;
     if (!Number.isInteger(g) || g < -5 || g > 5) { errors.push(`Недопустимая оценка GOE: ${g}`); return null; }
+    if (mode === 'sum_of_parts' && counted.length > 1) return roundTo(counted.reduce((a, x) => a + x.goe[g], 0), d);
     return ref ? ref.goe[g] : 0;
   });
   const valid = judgeValues.filter((v): v is number => v !== null);
@@ -100,7 +110,12 @@ export interface Component {
 
 export interface SegmentInput {
   discipline: Discipline;
+  /** Коэффициент сегмента (Scp_Factor), например 0.5 для паттерн-танца */
+  segmentFactor?: number;
+  /** Тип сегмента: SP, FS и т. п. Нужен для бонуса второй половины */
+  segmentType?: string;
   prefer?: string[];
+  secondHalfFactor?: number;
   elements: ExecutedElement[];
   components: Component[];
   deductions?: { name: string; points: number }[];
@@ -118,7 +133,13 @@ export interface SegmentResult {
 
 export function scoreSegment(season: Season, input: SegmentInput): SegmentResult {
   const d = season.scoring.rounding_decimals;
-  const elements = input.elements.map((e) => scoreElement(season, e, { discipline: input.discipline, prefer: input.prefer }));
+  // Бонус второй половины: только последние N прыжковых элементов программы (N из season.json по типу сегмента)
+  const lastN = input.segmentType ? season.scoring.second_half_last_jumps?.[input.segmentType] : undefined;
+  const jumpIdx = input.elements.map((e, i) => (parseElement(e.code, season.scoring.invalid_marker).parts.some((x) => isJumpCode(x.code)) ? i : -1)).filter((i) => i >= 0);
+  const eligible = new Set(lastN === undefined ? jumpIdx : jumpIdx.slice(-lastN));
+  const elements = input.elements.map((e, i) =>
+    scoreElement(season, { ...e, secondHalf: !!e.secondHalf && eligible.has(i) },
+      { discipline: input.discipline, prefer: input.prefer, secondHalfFactor: input.secondHalfFactor }));
   const tes = roundTo(elements.reduce((a, e) => a + e.score, 0), d);
   const components = input.components.map((c) => {
     const marks = c.marks.filter((m): m is number => m !== null);
@@ -129,7 +150,7 @@ export function scoreSegment(season: Season, input: SegmentInput): SegmentResult
   const deductions = roundTo((input.deductions ?? []).reduce((a, x) => a + Math.abs(x.points), 0), d);
   return {
     elements, tes, components, pcs, deductions,
-    total: roundTo(tes + pcs - deductions, d),
+    total: roundTo((tes + pcs - deductions) * (input.segmentFactor ?? 1), d),
     errors: elements.flatMap((e) => e.errors),
   };
 }
