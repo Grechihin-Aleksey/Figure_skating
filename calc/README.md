@@ -65,6 +65,13 @@ singles,spin,XSp,Пример вращения,1.00,10,...
 Новая ЕВСК — новая редакция (окно «Правила и ЕВСК» → «Новая редакция»). Первичный перенос:
 `node tools/build-rules.ts <Segment_Setup.xml> 2024-10-31`.
 
+## Обновление
+
+`Обновить Калк.cmd` (Windows) / `Обновить Калк.command` (Mac) → `tools/update.mjs`: git pull, если папка — клон,
+иначе скачивание ZIP ветки main. `data/` не трогается; `season/` и `rules/` копируются в `backup/`, изменённые
+пользователем файлы остаются его (сравнение с `tools/shipped-hashes.json`). Перед выпуском версии:
+`npm run release-hashes` и `CALC_RELEASE_CHECK=1 npm test`.
+
 ## Запуск
 
 Двойной щелчок по `Калк.cmd` (Windows) или `Калк.command` (Mac). При первом запуске скачиваются компоненты
