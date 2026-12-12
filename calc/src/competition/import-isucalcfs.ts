@@ -76,7 +76,7 @@ export function importIsuCalcFs(dir: string, rules: Rules, season: string): Impo
   const genderFix = new Map<string, Gender>();
 
   const officials: Official[] = [];
-  const offName = (id?: string) => { const p = pct.get(id ?? ''); return p ? `${fx(p.PCT_GNAME)} ${fx(p.PCT_FNAMEC)}`.trim() : ''; };
+  const offName = (id?: string) => { const p = pct.get(id ?? ''); return p ? [fx(p.PCT_GNAME), middle(p), fx(p.PCT_FNAMEC)].filter(Boolean).join(' ') : ''; };
   // В ISUCalcFS ФФККР: Referee — главный судья, Technical Delegate 1 — главный секретарь
   const offRegion = (id?: string) => pct.get(id ?? '')?.PCT_NAT || undefined;
   const offCat = (id?: string) => fx(pct.get(id ?? '')?.PCT_SPMNAM ?? '') || undefined;
@@ -97,8 +97,8 @@ export function importIsuCalcFs(dir: string, rules: Rules, season: string): Impo
     const entries: Entry[] = (parsByCat.get(c.CAT_ID) ?? []).sort((a, b) => num(a.PAR_ENTNUM) - num(b.PAR_ENTNUM)).map((par) => {
       const p = pct.get(par.PCT_ID) ?? {};
       const athletes = p.PCT_TYPE === 'COU'
-        ? [p.PCT_PCTID, p.PCT_PPCTID].map((id) => [id, pct.get(id) ?? {}] as const).map(([id, x]) => ({ lastName: cap(fx(x.PCT_FNAMEC || x.PCT_FNAME || '')), firstName: fx(x.PCT_GNAME || ''), birthDate: date(x.PCT_BDAY) || undefined, personId: personOf.get(id) }))
-        : [{ lastName: cap(fx(p.PCT_FNAMEC || p.PCT_FNAME || '')), firstName: fx(p.PCT_GNAME || ''), birthDate: date(p.PCT_BDAY) || undefined, rank: fx(p.PCT_COMENT || '') || undefined, personId: personOf.get(par.PCT_ID) }];
+        ? [p.PCT_PCTID, p.PCT_PPCTID].map((id) => [id, pct.get(id) ?? {}] as const).map(([id, x]) => ({ lastName: cap(fx(x.PCT_FNAMEC || x.PCT_FNAME || '')), firstName: fx(x.PCT_GNAME || ''), middleName: middle(x), rank: fx(x.PCT_COMENT || '') || undefined, birthDate: date(x.PCT_BDAY) || undefined, personId: personOf.get(id) }))
+        : [{ lastName: cap(fx(p.PCT_FNAMEC || p.PCT_FNAME || '')), firstName: fx(p.PCT_GNAME || ''), middleName: middle(p), birthDate: date(p.PCT_BDAY) || undefined, rank: fx(p.PCT_COMENT || '') || undefined, personId: personOf.get(par.PCT_ID) }];
       if (p.PCT_TYPE === 'PER' && gender !== 'T') genderFix.set(`${athletes[0].lastName}|${athletes[0].firstName}|${athletes[0].birthDate ?? ''}`, gender);
       const e: Entry = {
         id: newId('e'), num: num(par.PAR_ENTNUM), status: par.PAR_STAT === 'A' ? 'active' : 'withdrawn', athletes,

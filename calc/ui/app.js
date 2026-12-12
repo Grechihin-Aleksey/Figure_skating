@@ -81,6 +81,43 @@ async function init() {
 }
 
 // ---------- Предпросмотр печати ----------
+/** Документ Word (HTML-формат .doc, открывается в Word и LibreOffice): содержимое предпросмотра со стилями таблиц */
+function wordDoc(el, title, landscape) {
+  const box = el.cloneNode(true);
+  box.querySelectorAll('button, input, select, .noprint').forEach((x) => x.remove());
+  box.querySelectorAll('.page').forEach((x) => x.setAttribute('style', 'page-break-before:always'));
+  // Word и LibreOffice понимают ширины у ячеек первой строки и рамки атрибутами таблицы
+  box.querySelectorAll('table').forEach((t) => {
+    Object.entries({ border: '1', cellspacing: '0', cellpadding: '3', width: '100%' }).forEach(([k, v]) => t.setAttribute(k, v));
+    const widths = [...t.querySelectorAll('col')].map((c) => c.style.width);
+    const head = t.querySelector('tr');
+    if (head && widths.length) [...head.children].forEach((cell, i) => { if (widths[i]) { cell.setAttribute('width', widths[i]); cell.style.width = widths[i]; } });
+    t.querySelectorAll('colgroup').forEach((c) => c.remove());
+  });
+  box.querySelectorAll('td.n, th.n').forEach((c) => c.setAttribute('align', 'right'));
+  box.querySelectorAll('td.c, th.c').forEach((c) => c.setAttribute('align', 'center'));
+  const esc = (t) => t.replace(/[&<>]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
+  const size = landscape ? '841.9pt 595.3pt' : '595.3pt 841.9pt';
+  return `<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:w="urn:schemas-microsoft-com:office:word" xmlns="http://www.w3.org/TR/REC-html40">
+<head><meta charset="utf-8"><title>${esc(title)}</title>
+<!--[if gte mso 9]><xml><w:WordDocument><w:View>Print</w:View><w:Zoom>100</w:Zoom></w:WordDocument></xml><![endif]-->
+<style>
+@page Section1 { size: ${size}; ${landscape ? 'mso-page-orientation: landscape;' : ''} margin: 34pt 28pt 34pt 28pt; }
+div.Section1 { page: Section1; }
+body { font-family: Arial, sans-serif; font-size: 9pt; }
+h1, h2, h3 { font-family: Arial, sans-serif; } h1 { font-size: 14pt; margin: 6pt 0; } h2 { font-size: 12pt; margin: 8pt 0 4pt; } h3 { font-size: 10pt; margin: 8pt 0 3pt; }
+p { margin: 2pt 0; }
+table { border-collapse: collapse; width: 100%; table-layout: fixed; margin-bottom: 6pt; }
+th, td { border: 0.5pt solid #999999; padding: 1.5pt 3pt; font-size: 8.5pt; vertical-align: top; text-align: left; }
+th { background: #eef3f8; font-weight: bold; }
+.n { text-align: right; } .c { text-align: center; } .muted { color: #555555; } .inv { color: #b42318; }
+tr.group td, tr.warmup td { background: #dbe7f3; font-weight: bold; }
+.ev { font-weight: bold; font-size: 11pt; }
+</style></head>
+<body><div class="Section1">${box.innerHTML}</div></body></html>`;
+}
+
+
 /** Показать содержимое #print листом A4 с кнопками «Печать / PDF», ориентацией и масштабом. */
 function printPreview() {
   const style = $('#page-size') ?? document.head.appendChild(h('style', { id: 'page-size' }));
@@ -95,14 +132,33 @@ function printPreview() {
   const close = () => { document.body.classList.remove('previewing', 'landscape'); $('#print').style.zoom = ''; $('#print-bar')?.remove(); document.removeEventListener('keydown', onKey); };
   const onKey = (e) => { if (e.key === 'Escape') close(); };
   const doPrint = () => { document.body.classList.add('printing'); window.print(); setTimeout(() => document.body.classList.remove('printing'), 300); };
+  const name = () => `${$('#print').dataset.title || 'Протокол'} ${new Date().toLocaleDateString('ru')}`;
+  const savePdf = async () => {
+    if (!window.calc?.savePdf) { toast('В окне печати выберите принтер «Сохранить как PDF» и папку'); return doPrint(); }
+    document.body.classList.add('printing');
+    try { const p = await window.calc.savePdf(name(), st.orient === 'landscape'); if (p) toast('Сохранено: ' + p); }
+    catch (e) { toast(e.message, true); } finally { document.body.classList.remove('printing'); }
+  };
+  const saveWord = async () => {
+    const text = wordDoc($('#print'), $('#print').dataset.title || 'Протокол', st.orient === 'landscape');
+    try {
+      if (window.calc?.saveText) { const p = await window.calc.saveText(name(), text, 'doc', 'Документ Word'); if (p) toast('Сохранено: ' + p); return; }
+      if (window.showSaveFilePicker) {
+        const fh = await window.showSaveFilePicker({ suggestedName: name() + '.doc', types: [{ description: 'Документ Word', accept: { 'application/msword': ['.doc'] } }] });
+        const w = await fh.createWritable(); await w.write(new Blob(['\ufeff', text], { type: 'application/msword' })); await w.close(); toast('Сохранено'); return;
+      }
+      download(name() + '.doc', '\ufeff' + text, 'application/msword');
+    } catch (e) { if (e.name !== 'AbortError') toast(e.message, true); }
+  };
   $('#print-bar')?.remove();
   document.body.append(h('div', { id: 'print-bar' },
     h('b', {}, 'Предпросмотр печати'),
     h('label', {}, 'Лист ', pick({ portrait: 'A4 книжный', landscape: 'A4 альбомный' }, 'orient')),
     h('label', {}, 'Масштаб ', pick({ 60: '60%', 75: '75%', 90: '90%', 100: '100%', 125: '125%' }, 'zoom')),
-    h('span', { class: 'muted' }, 'В окне печати можно выбрать принтер или «Сохранить как PDF».'),
     h('span', { style: 'flex:1' }),
-    h('button', { class: 'btn primary', onclick: doPrint }, 'Печать / PDF'),
+    h('button', { class: 'btn primary', onclick: doPrint }, 'Печать'),
+    h('button', { class: 'btn', onclick: savePdf, title: 'Сохранить в файл PDF: программа спросит, куда' }, 'Сохранить PDF…'),
+    h('button', { class: 'btn', onclick: saveWord, title: 'Сохранить документ Word (.doc), его можно править' }, 'Сохранить Word…'),
     h('button', { class: 'btn', onclick: close }, 'Закрыть')));
   document.addEventListener('keydown', onKey);
   document.body.classList.add('previewing');
@@ -226,7 +282,7 @@ function pageScore(main) {
     box.replaceChildren(h('div', { class: 'card protocol' },
       h('div', { class: 'row', style: 'justify-content:space-between' },
         h('div', {}, h('h1', {}, P.name || 'Протокол'), h('div', { class: 'muted' }, `${DISC[P.discipline]} · ${SEGMENTS[P.segmentType] ?? P.segmentType}${P.verification ? ' · ' + P.verification : ''} · ${S.info.config.title}`)),
-        h('button', { class: 'btn noprint', onclick: () => { $('#print').replaceChildren(box.firstElementChild.cloneNode(true)); printPreview(); } }, 'Печать')),
+        h('button', { class: 'btn noprint', onclick: () => { $('#print').replaceChildren(box.firstElementChild.cloneNode(true)); $('#print').dataset.title = P.name ? `Протокол: ${P.name}` : 'Протокол'; printPreview(); } }, 'Печать')),
       input.verification ? h('div', { style: 'margin:8px 0' }, r.violations.length
         ? r.violations.map((v) => h('div', { class: 'violation' }, `${v.invalidated ? '* ' : '! '}${v.element !== undefined ? `элемент ${v.element + 1}: ` : ''}${v.message}`))
         : h('div', { class: 'ok' }, '✓ Содержание программы соответствует разряду')) : null,
