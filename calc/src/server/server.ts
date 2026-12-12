@@ -16,6 +16,8 @@ import { Store, mergeMaster } from '../competition/store.ts';
 import { listRules, loadRules, saveRules, deleteRules, createRulesVersion, rulesVersionFor } from '../competition/rules.ts';
 import { importIsuCalcFs } from '../competition/import-isucalcfs.ts';
 import * as svc from '../competition/service.ts';
+import { recalcSegment, scorePerformance, categoryResults, judgeCount, startNumbers } from '../competition/results.ts';
+import { entryName, type Performance } from '../competition/model.ts';
 import { pdfLines, parseSov, guessTable, byDiscipline, toCsv, SOV_COLUMNS, type SovTable } from '../import/sov.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -178,6 +180,31 @@ async function competitionApi(m: string, p: string[], json: () => Promise<any>, 
     if (m === 'POST' && p[3] === 'entry') { const b = await json(); const e = svc.addEntry(c, b.categoryId, b.entry); return done({ entryId: e.id }); }
     if (m === 'POST' && p[3] === 'draw') { const b = await json(); const r = svc.drawSegment(c, b.categoryId, b.segmentId, b); return done({ warnings: r.warnings }); }
     if (m === 'POST' && p[3] === 'reset-draw') { const b = await json(); svc.resetDraw(c, b.categoryId, b.segmentId); return done(); }
+    if (m === 'POST' && p[3] === 'score') {
+      const b = await json() as { categoryId: string; segmentId: string; entryId: string; performance: Performance | null };
+      const k = svc.findCat(c, b.categoryId); const s = svc.findSeg(k, b.segmentId);
+      if (!k.entries.some((e) => e.id === b.entryId)) throw new HttpError(400, 'Участник не найден');
+      if (s.status === 'done') throw new HttpError(409, 'Сегмент завершён (официально). Чтобы исправить оценки, смените его статус.');
+      s.scores ??= {};
+      if (b.performance) { s.scores[b.entryId] = { ...b.performance, enteredAt: new Date().toISOString() }; if (s.status === 'planned' || s.status === 'drawn') s.status = 'running'; }
+      else delete s.scores[b.entryId];
+      const sn = season(c.season);
+      const r = recalcSegment(sn, k, s);
+      const scored = b.performance && b.performance.status === 'ok' ? scorePerformance(sn, k, s, b.performance) : null;
+      return done({ scored, warnings: r.warnings });
+    }
+    if (m === 'POST' && p[3] === 'recalc') { const b = await json(); const k = svc.findCat(c, b.categoryId); const s = svc.findSeg(k, b.segmentId); const r = recalcSegment(season(c.season), k, s); return done({ warnings: r.warnings }); }
+    if (m === 'GET' && p[3] === 'protocol' && p[4] && p[5]) {
+      const k = svc.findCat(c, p[4]); const s = svc.findSeg(k, p[5]); const sn = season(c.season);
+      const start = startNumbers(s);
+      const rows = k.entries.filter((e) => s.scores?.[e.id] || s.results?.[e.id]).map((e) => {
+        const perf = s.scores?.[e.id];
+        return { entryId: e.id, name: entryName(e), club: e.club, region: e.region, start: start.get(e.id) ?? null, status: perf?.status ?? 'ok',
+          result: s.results?.[e.id] ?? null, perf: perf ?? null, scored: perf?.status === 'ok' ? scorePerformance(sn, k, s, perf) : null };
+      }).sort((a, b) => (a.result?.place ?? 1e9) - (b.result?.place ?? 1e9) || (a.start ?? 0) - (b.start ?? 0));
+      return { judges: judgeCount(s), rows };
+    }
+    if (m === 'GET' && p[3] === 'results' && p[4]) { const k = svc.findCat(c, p[4]); const r = categoryResults(k); return { segments: r.segments.map((s) => ({ id: s.id, name: s.name, short: s.short })), rows: r.rows }; }
     if (m === 'POST' && p[3] === 'arrange') { const b = await json(); svc.arrangeDay(c, b.date, b.first || '09:00', Number(b.gap ?? 900)); return done(); }
   }
   void url;

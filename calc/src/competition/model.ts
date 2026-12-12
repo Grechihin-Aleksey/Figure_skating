@@ -67,7 +67,35 @@ export interface Draw {
   at?: string;
 }
 
-export interface SegmentResult { points: number; place: number }
+export interface SegmentResult {
+  points: number;
+  place: number;
+  tes?: number;
+  pcs?: number;
+  /** Снижения, баллы (положительное число) */
+  ded?: number;
+  /** Стартовый номер в сегменте */
+  start?: number;
+  /** Перенесено из ISUCalcFS без оценок: участвует в местах, пока не введены свои оценки */
+  imported?: boolean;
+}
+
+/** Выступление: dns — не вышел(а), wd — снялся (снялась) по ходу, dsq — дисквалифицирован(а) */
+export type PerfStatus = 'ok' | 'dns' | 'wd' | 'dsq';
+export const PERF_STATUS: Record<PerfStatus, string> = { ok: 'выступил(а)', dns: 'не вышел(а)', wd: 'снялся(лась)', dsq: 'дисквалифицирован(а)' };
+
+/** Введённые оценки одного участника в сегменте */
+export interface Performance {
+  status: PerfStatus;
+  /** Число судей, оценки которых введены */
+  judges: number;
+  elements: { code: string; judges: (number | null)[]; secondHalf?: boolean; info?: string }[];
+  /** Оценки за компоненты: [номер компонента сегмента][судья] */
+  components: (number | null)[][];
+  /** Снижения по номерам снижений сегмента: число (падений, нарушений) или баллы до коэффициента */
+  deductions: number[];
+  enteredAt?: string;
+}
 
 export interface Segment {
   id: string;
@@ -91,6 +119,8 @@ export interface Segment {
   draw?: Draw;
   panel: Official[];
   results?: Record<string, SegmentResult>;
+  /** Оценки по id участника */
+  scores?: Record<string, Performance>;
   status: SegmentStatus;
   /** Название для ТВ/табло */
   tvName?: string;

@@ -7,7 +7,7 @@ import { join } from 'node:path';
 import { existsSync } from 'node:fs';
 import { readDbf } from '../isucalcfs/dbf.ts';
 import type { Discipline } from '../disciplines.ts';
-import type { Category, Competition, Entry, Gender, Official, Segment, SegmentType } from './model.ts';
+import type { Category, Competition, Entry, Gender, Official, Segment, SegmentResult, SegmentType } from './model.ts';
 import { fixLookalikes as fx, newId } from './model.ts';
 import type { Club, Person } from './store.ts';
 import type { Rules } from './rules.ts';
@@ -127,8 +127,8 @@ export function importIsuCalcFs(dir: string, rules: Rules, season: string): Impo
       const perfs = prf.filter((p) => p.SCP_ID === s.SCP_ID && num(p.PRF_STNUM) > 0).sort((a, b) => num(a.PRF_STNUM) - num(b.PRF_STNUM));
       const order = perfs.map((p) => byPar.get(p.PAR_ID)?.id).filter((x): x is string => !!x);
       const groups = Array.from({ length: 25 }, (_, i) => num(s[`SCP_WUG${pad(i + 1)}`])).filter((n) => n > 0);
-      const results: Record<string, { points: number; place: number }> = {};
-      for (const p of perfs) { const e = byPar.get(p.PAR_ID); if (e && num(p.PRF_PLACE) > 0) results[e.id] = { points: num(p.PRF_POINTS) / 100, place: num(p.PRF_PLACE) }; }
+      const results: Record<string, SegmentResult> = {};
+      for (const p of perfs) { const e = byPar.get(p.PAR_ID); if (e && num(p.PRF_PLACE) > 0) { const pts = num(p.PRF_POINTS) / 100, tes = num(p.PRF_M1RES) / 100, pcs = num(p.PRF_M2RES) / 100; results[e.id] = { points: pts, place: num(p.PRF_PLACE), tes, pcs, ded: Math.max(0, Math.round((tes + pcs - pts) * 100) / 100), start: num(p.PRF_STNUM) || undefined, imported: true }; } }
       const first = perfs.find((p) => p.PRF_STRTIM && p.PRF_STRTIM !== '00:00:00')?.PRF_STRTIM;
       const panel: Official[] = jps.filter((j) => j.SCP_ID === s.SCP_ID && j.JPS_TYPE && num(j.PCT_ID) > 0)
         .sort((a, b) => a.JPS_SORT.localeCompare(b.JPS_SORT)).map((j) => ({ role: role(j.JPS_TYPE), name: offName(j.PCT_ID), region: j.JPS_NAT || undefined }));
