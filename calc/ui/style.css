@@ -123,3 +123,22 @@ td.inv { color: #b42318; }
 table.t tr.warmup td { background: #dbe7f3; color: #0f3d6b; font-weight: 700; border-top: 3px solid #0f3d6b; padding-top: 6px; }
 table.t tr.warmup.ice td { background: #eef6ee; color: #2f6b34; border-top: 1px dashed #2f6b34; font-weight: 600; }
 table.t tr.group td { border-top: 2px solid #0f3d6b; }
+/* Предпросмотр печати: лист A4 на сером фоне */
+body.previewing { background: #8d97a3; }
+body.previewing > header, body.previewing #main { display: none !important; }
+body.previewing #print { display: block; background: #fff; width: 210mm; min-height: 297mm; box-sizing: border-box; padding: 12mm 10mm; margin: 70px auto 30px; box-shadow: 0 4px 24px rgba(0,0,0,.35); }
+body.previewing.landscape #print { width: 297mm; min-height: 210mm; }
+body.previewing #print .noprint { display: none !important; }
+body.previewing #print table.t th, body.previewing #print table.t td { white-space: normal; border-bottom: 1px solid #999; }
+body.previewing #print .page { border-top: 2px dashed #b9c4d1; margin-top: 14px; padding-top: 10px; }
+#print-bar { position: fixed; top: 0; left: 0; right: 0; z-index: 40; display: flex; gap: 14px; align-items: center; padding: 10px 18px; background: #0f3d6b; color: #fff; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+#print-bar .muted { color: #c9d6e4; font-size: 12px; }
+#print-bar select { margin-left: 4px; }
+@media print {
+  #print-bar { display: none !important; }
+  body.previewing { background: #fff; }
+  body.previewing #print, body.previewing.landscape #print { width: auto; min-height: 0; padding: 0; margin: 0; box-shadow: none; }
+  body.previewing #print .page { border-top: 0; margin-top: 0; padding-top: 0; }
+}
+#print-bar select { color: #1d2733; background: #fff; }
+#print-bar .btn.primary { background: #f2c94c; border-color: #f2c94c; color: #1d2733; font-weight: 700; }

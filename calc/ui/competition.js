@@ -78,8 +78,7 @@ export function competitionPages(ctx) {
     fill(p, h('div', { class: 'print-head' }, h('div', { class: 'ev' }, C.comp?.name ?? ''),
       h('div', { class: 'muted' }, [C.comp?.place, [dateRu(C.comp?.dateFrom), dateRu(C.comp?.dateTo)].filter(Boolean).join(' – ')].filter(Boolean).join(', ')),
       h('h1', {}, title)), ...content);
-    document.body.classList.add('printing');
-    setTimeout(() => { window.print(); document.body.classList.remove('printing'); }, 50);
+    ctx.printPreview();
   }
 
   async function ensureRules(v) {

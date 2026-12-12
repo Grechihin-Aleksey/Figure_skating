@@ -139,6 +139,9 @@ await p.screenshot({ path: out('65-schedule') });
   await (await p.$('#score-form')).screenshot({ path: out('67b-score-form') });
   await setLs({ ctab: 'results', ccat: k2 }); await go('comp'); await p.waitForTimeout(800);
   await p.screenshot({ path: out('68-results') });
+  await p.click('button:has-text("Печать всех протоколов категории")'); await p.waitForSelector('#print-bar'); await p.waitForTimeout(500);
+  await p.screenshot({ path: out('69-print-preview') });
+  await p.click('#print-bar button:has-text("Закрыть")');
 }
 await setLs({ comp: null }); await go('comp');
 await (await p.$('.card:has-text("Перенести турнир")')).screenshot({ path: out('66-import') });
