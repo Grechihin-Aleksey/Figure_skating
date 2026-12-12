@@ -33,6 +33,19 @@ export function competitionPages(ctx) {
   const mmss = (sec) => `${Math.floor(sec / 60)}:${two(Math.round(sec % 60))}`;
   const dateRu = (d) => (d ? d.split('-').reverse().join('.') : '');
   const entryName = (e) => e.team || e.athletes.map((a) => `${a.firstName} ${(a.lastName || '').toUpperCase()}`.trim()).join(' / ');
+  // Для протоколов: полное имя с отчеством (из заявки или из справочника) и разряд
+  const personOf = (a) => (a.personId && C.master?.persons.find((p) => p.id === a.personId)) || null;
+  const athFull = (a) => [a.firstName, a.middleName || personOf(a)?.middleName, (a.lastName || '').toUpperCase()].filter(Boolean).join(' ');
+  const fullName = (e) => (e ? e.team || e.athletes.map(athFull).join(' / ') : '');
+  const rankOf = (e) => (e ? e.athletes.map((a) => a.rank || personOf(a)?.rank || '').filter(Boolean).join(' / ') : '');
+  const officialName = (p) => [p.firstName, p.middleName, (p.lastName || '').toUpperCase()].filter(Boolean).join(' ');
+  /** Имя судьи/должностного лица с отчеством: если в протоколе записано «Имя ФАМИЛИЯ», отчество берётся из справочника */
+  const offFull = (name) => {
+    const n = (name ?? '').trim();
+    const p = n && C.master?.persons.find((x) => x.kind === 'official' && x.middleName && `${x.firstName} ${(x.lastName || '').toUpperCase()}` === n);
+    return p ? officialName(p) : n;
+  };
+  const cols = (...w) => h('colgroup', {}, w.map((x) => h('col', { style: `width:${x}%` })));
   const levelName = (code) => C.rules?.levels.find((l) => l.code === code)?.name ?? code;
   const cat = () => C.comp?.categories.find((k) => k.id === C.catId);
   const seg = (k = cat()) => k?.segments.find((s) => s.id === C.segId);
@@ -75,6 +88,7 @@ export function competitionPages(ctx) {
 
   function printDoc(title, ...content) {
     const p = $('#print');
+    p.dataset.title = title;
     fill(p, h('div', { class: 'print-head' }, h('div', { class: 'ev' }, C.comp?.name ?? ''),
       h('div', { class: 'muted' }, [C.comp?.place, [dateRu(C.comp?.dateFrom), dateRu(C.comp?.dateTo)].filter(Boolean).join(' – ')].filter(Boolean).join(', ')),
       h('h1', {}, title)), ...content);
@@ -96,6 +110,7 @@ export function competitionPages(ctx) {
     }
     if (!C.comp) return pageList(main);
     await ensureRules(C.comp.rules);
+    await loadMaster().catch(() => null);
     const tabs = { event: 'Турнир', cats: 'Категории и сегменты', entries: 'Участники', draw: 'Жеребьёвка и разминки', schedule: 'Расписание', score: 'Оценки', results: 'Результаты и протоколы' };
     main.append(
       h('div', { class: 'row noprint', style: 'justify-content:space-between;align-items:center' },
@@ -186,7 +201,7 @@ export function competitionPages(ctx) {
             h('td', {}, inp(o, 'region', { style: 'width:80px' })), h('td', {}, inp(o, 'qualification', { style: 'width:80px' })),
             h('td', {}, h('button', { class: 'x', title: 'Убрать', onclick: () => { list.splice(i, 1); dirty(); draw(); } }, '✕'))))),
         h('button', { class: 'btn', style: 'margin-top:8px', onclick: () => { list.push({ role: ROLES[list.length] ?? '', name: '' }); dirty(); draw(); } }, '+ Добавить'));
-      loadMaster().then((m) => box.append(h('datalist', { id: 'officials' }, m.persons.filter((p) => p.kind === 'official').map((p) => h('option', { value: `${p.firstName} ${p.lastName.toUpperCase()}` })))));
+      loadMaster().then((m) => box.append(h('datalist', { id: 'officials' }, m.persons.filter((p) => p.kind === 'official').map((p) => h('option', { value: officialName(p) })))));
     };
     draw();
     return box;
@@ -335,7 +350,7 @@ export function competitionPages(ctx) {
       return h('tr', {}, h('td', {}, label),
         h('td', {}, h('input', { list: 'officials', style: 'width:240px', value: o.name ?? '', placeholder: 'не назначен', onchange: (e) => {
           set(role, 'name', e.target.value.trim());
-          const p = C.master?.persons.find((x) => x.kind === 'official' && `${x.firstName} ${x.lastName.toUpperCase()}` === e.target.value.trim());
+          const p = C.master?.persons.find((x) => x.kind === 'official' && (officialName(x) === e.target.value.trim() || `${x.firstName} ${x.lastName.toUpperCase()}` === e.target.value.trim()));
           if (p) { set(role, 'region', p.region ?? ''); set(role, 'qualification', p.qualification ?? ''); draw(); }
         } })),
         h('td', {}, h('input', { style: 'width:60px', value: o.region ?? '', onchange: (e) => set(role, 'region', e.target.value) })),
@@ -358,7 +373,7 @@ export function competitionPages(ctx) {
         h('button', { class: 'btn', onclick: () => { if (confirm('Скопировать эту бригаду во все сегменты категории?')) copyTo(allSegs.filter((x) => x.kk === k)); } }, 'Копировать на все сегменты категории'),
         h('button', { class: 'btn', onclick: () => { if (confirm('Скопировать эту бригаду во все сегменты соревнования?')) copyTo(allSegs); } }, 'Копировать на все сегменты соревнования'),
         allSegs.length ? h('span', { class: 'row' }, imp, h('button', { class: 'btn', onclick: () => { const x = allSegs[Number(imp.value)]; if (x) { s.panel = x.ss.panel.map((o) => ({ ...o })); dirty(); draw(); } } }, 'Импорт бригады из сегмента')) : null));
-    loadMaster().then((m) => box.prepend(h('datalist', { id: 'officials' }, m.persons.filter((p) => p.kind === 'official').map((p) => h('option', { value: `${p.firstName} ${p.lastName.toUpperCase()}` }, p.qualification ?? '')))));
+    loadMaster().then((m) => box.prepend(h('datalist', { id: 'officials' }, m.persons.filter((p) => p.kind === 'official').map((p) => h('option', { value: officialName(p) }, p.qualification ?? '')))));
     draw();
     return box;
   }
@@ -469,7 +484,7 @@ export function competitionPages(ctx) {
     const fromMaster = (i, txt) => {
       const p = athletes.find((x) => label(x) === txt);
       if (!p) return false;
-      Object.assign(e.athletes[i], { lastName: p.lastName, firstName: p.firstName, birthDate: p.birthDate ?? '', rank: p.rank ?? '', personId: p.id });
+      Object.assign(e.athletes[i], { lastName: p.lastName, firstName: p.firstName, middleName: p.middleName ?? '', birthDate: p.birthDate ?? '', rank: p.rank ?? '', personId: p.id });
       if (i === 0) { e.club = p.club ?? e.club; e.region = p.region ?? e.region; e.coach = p.coach ?? e.coach; }
       return true;
     };
@@ -479,6 +494,7 @@ export function competitionPages(ctx) {
         field(n === 2 ? (i ? 'Партнёр' : 'Партнёрша') : 'Фамилия (можно выбрать из справочника)', h('input', { list: 'athletes', style: 'width:300px', value: e.athletes[i].lastName,
           onchange: (ev) => { if (!fromMaster(i, ev.target.value)) e.athletes[i].lastName = ev.target.value; draw(); } })),
         field('Имя', h('input', { style: 'width:120px', value: e.athletes[i].firstName, oninput: (ev) => (e.athletes[i].firstName = ev.target.value) })),
+        field('Отчество', h('input', { style: 'width:130px', value: e.athletes[i].middleName ?? '', oninput: (ev) => (e.athletes[i].middleName = ev.target.value) })),
         field('Дата рождения', h('input', { type: 'date', value: e.athletes[i].birthDate, onchange: (ev) => (e.athletes[i].birthDate = ev.target.value) })),
         field('Разряд', h('input', { style: 'width:70px', value: e.athletes[i].rank, oninput: (ev) => (e.athletes[i].rank = ev.target.value) })));
       fill(box, h('h3', {}, 'Добавить участника'),
@@ -490,7 +506,7 @@ export function competitionPages(ctx) {
           h('button', { class: 'btn primary', id: 'entry-add', onclick: async () => {
             if (n && !e.athletes[0].lastName.trim()) return toast('Укажите фамилию', true);
             try {
-              e.athletes = e.athletes.map((a) => ({ ...a, lastName: a.lastName.trim(), firstName: a.firstName.trim(), birthDate: a.birthDate || undefined, rank: a.rank || undefined }));
+              e.athletes = e.athletes.map((a) => ({ ...a, lastName: a.lastName.trim(), firstName: a.firstName.trim(), middleName: a.middleName?.trim() || undefined, birthDate: a.birthDate || undefined, rank: a.rank || undefined }));
               await act('entry', { categoryId: k.id, entry: e });
               await rememberPeople(e);
               ctx.render();
@@ -507,7 +523,7 @@ export function competitionPages(ctx) {
     let changed = false;
     for (const a of e.athletes) {
       if (!a.lastName || m.persons.some((p) => p.kind === 'athlete' && p.lastName.toUpperCase() === a.lastName.toUpperCase() && p.firstName.toUpperCase() === a.firstName.toUpperCase() && (p.birthDate ?? '') === (a.birthDate ?? ''))) continue;
-      m.persons.push({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: 'athlete', lastName: a.lastName, firstName: a.firstName, gender: cat()?.gender === 'M' ? 'M' : 'F', birthDate: a.birthDate, rank: a.rank, club: e.club || undefined, region: e.region || undefined, coach: e.coach || undefined });
+      m.persons.push({ id: 'p' + Date.now().toString(36) + Math.random().toString(36).slice(2, 5), kind: 'athlete', lastName: a.lastName, firstName: a.firstName, middleName: a.middleName || undefined, gender: cat()?.gender === 'M' ? 'M' : 'F', birthDate: a.birthDate, rank: a.rank, club: e.club || undefined, region: e.region || undefined, coach: e.coach || undefined });
       changed = true;
     }
     if (e.club && !m.clubs.some((c) => c.name.toUpperCase() === e.club.toUpperCase())) { m.clubs.push({ id: 'c' + Date.now().toString(36), name: e.club, region: e.region || undefined }); changed = true; }
@@ -592,10 +608,10 @@ export function competitionPages(ctx) {
   function printEntries() {
     const cats = C.comp.categories;
     printDoc('Списки участников', cats.map((k) => h('div', { class: 'print-block' }, h('h2', {}, k.name),
-      h('table', { class: 't' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Участник'), h('th', {}, 'Год рожд.'), h('th', {}, 'Разряд'), h('th', {}, 'Клуб, город'), h('th', {}, 'Регион'), h('th', {}, 'Тренер')),
-        k.entries.filter((e) => e.status === 'active').map((e) => h('tr', {}, h('td', {}, e.num), h('td', {}, entryName(e)),
-          h('td', {}, e.athletes.map((a) => a.birthDate?.slice(0, 4) ?? '').join(' / ')), h('td', {}, e.athletes.map((a) => a.rank ?? '').filter(Boolean).join(' / ')),
-          h('td', {}, e.club), h('td', {}, e.region), h('td', {}, e.coach)))))));
+      h('table', { class: 't proto' }, cols(5, 27, 7, 7, 27, 7, 20), h('tr', {}, h('th', { class: 'n' }, '№'), h('th', {}, 'Участник'), h('th', { class: 'c' }, 'Год рожд.'), h('th', { class: 'c' }, 'Разряд'), h('th', {}, 'Клуб, город'), h('th', { class: 'c' }, 'Регион'), h('th', {}, 'Тренер')),
+        k.entries.filter((e) => e.status === 'active').map((e) => h('tr', {}, h('td', { class: 'n' }, e.num), h('td', {}, fullName(e)),
+          h('td', { class: 'c' }, e.athletes.map((a) => a.birthDate?.slice(0, 4) ?? '').join(' / ')), h('td', { class: 'c' }, rankOf(e)),
+          h('td', {}, e.club), h('td', { class: 'c' }, e.region), h('td', {}, e.coach)))))));
   }
 
   // ---------- Жеребьёвка и разминки ----------
@@ -653,11 +669,12 @@ export function competitionPages(ctx) {
 
   function startListTable(k, s, sched, withTimes = true) {
     const byId = new Map(k.entries.map((e) => [e.id, e]));
-    return h('table', { class: 't' }, h('tr', {}, h('th', {}, 'Ст. №'), h('th', {}, 'Участник'), h('th', {}, 'Клуб, город'), h('th', {}, 'Регион'), withTimes ? h('th', {}, 'Время') : null),
+    const nc = withTimes ? 6 : 5;
+    return h('table', { class: 't proto' }, withTimes ? cols(7, 33, 8, 36, 8, 8) : cols(7, 35, 8, 40, 10), h('tr', {}, h('th', { class: 'n' }, 'Ст. №'), h('th', {}, 'Участник'), h('th', { class: 'c' }, 'Разряд'), h('th', {}, 'Клуб, город'), h('th', { class: 'c' }, 'Регион'), withTimes ? h('th', { class: 'c' }, 'Время') : null),
       sched.groups.map((g) => [
-        h('tr', { class: 'group' }, h('td', { colspan: withTimes ? 5 : 4 }, `Разминка ${g.n}: ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)}`)),
-        g.skaters.map((x) => { const e = byId.get(x.entryId); return h('tr', {}, h('td', {}, x.num), h('td', {}, x.name), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''), withTimes ? h('td', {}, hhmm(x.start)) : null); }),
-        g.resurface ? h('tr', { class: 'group' }, h('td', { colspan: withTimes ? 5 : 4 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null,
+        h('tr', { class: 'group' }, h('td', { colspan: nc }, `Разминка ${g.n}: ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)}`)),
+        g.skaters.map((x) => { const e = byId.get(x.entryId); return h('tr', {}, h('td', { class: 'n' }, x.num), h('td', {}, e ? fullName(e) : x.name), h('td', { class: 'c' }, rankOf(e)), h('td', {}, e?.club ?? ''), h('td', { class: 'c' }, e?.region ?? ''), withTimes ? h('td', { class: 'c' }, hhmm(x.start)) : null); }),
+        g.resurface ? h('tr', { class: 'group' }, h('td', { colspan: nc }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null,
       ]));
   }
   function printStartList(k, s, sched) {
@@ -842,53 +859,62 @@ export function competitionPages(ctx) {
     const r = await api('GET', `competition/${C.comp.id}/results/${k.id}`);
     right.append(h('div', { class: 'card' },
       h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, `${k.name}: итоговые результаты`),
-        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => printDoc(`Итоговый протокол: ${k.name}`, finalTable(r), panelSign(k)) }, 'Печать итогового протокола'),
+        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => printDoc(`Итоговый протокол: ${k.name}`, finalTable(r, k), panelSign(k)) }, 'Печать итогового протокола'),
           h('button', { class: 'btn', onclick: () => printCategoryAll(k) }, 'Печать всех протоколов категории'))),
-      r.rows.length ? finalTable(r) : h('p', { class: 'muted' }, 'Результатов ещё нет: введите оценки на вкладке «Оценки».')));
+      r.rows.length ? finalTable(r, k) : h('p', { class: 'muted' }, 'Результатов ещё нет: введите оценки на вкладке «Оценки».')));
     for (const s of k.segments) {
       right.append(h('div', { class: 'card' },
         h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, `${s.name}`, h('span', { class: 'muted' }, ` · ${SEG_STATUS[s.status] ?? ''}`)),
           h('div', { class: 'row' },
-            h('button', { class: 'btn', onclick: async () => printDoc(`${k.name} — ${s.name}: результаты`, segTable(s, await protocol(k, s)), panelSign(k, s)) }, 'Печать результатов сегмента'),
+            h('button', { class: 'btn', onclick: async () => printDoc(`${k.name} — ${s.name}: результаты`, segTable(s, await protocol(k, s), k), panelSign(k, s)) }, 'Печать результатов сегмента'),
             h('button', { class: 'btn', onclick: async () => printDoc(`${k.name} — ${s.name}: судейский протокол`, judgesProtocol(k, s, await protocol(k, s))) }, 'Печать судейского протокола'))),
-        Object.keys(s.scores ?? {}).length ? segTable(s, await protocol(k, s)) : h('p', { class: 'muted' }, 'Оценок нет.')));
+        Object.keys(s.scores ?? {}).length ? segTable(s, await protocol(k, s), k) : h('p', { class: 'muted' }, 'Оценок нет.')));
     }
   }
   const protocol = (k, s) => api('GET', `competition/${C.comp.id}/protocol/${k.id}/${s.id}`);
-  function finalTable(r) {
-    return h('table', { class: 't' }, h('tr', {}, h('th', { class: 'n' }, 'Место'), h('th', {}, 'Участник'), h('th', {}, 'Клуб, город'), h('th', {}, 'Регион'), h('th', { class: 'n' }, 'Сумма'),
-      r.segments.map((s) => h('th', { class: 'n' }, `${s.short || s.name}`)), h('th', {}, '')),
-      r.rows.map((x) => h('tr', {}, h('td', { class: 'n' }, x.place ?? ''), h('td', {}, x.name), h('td', {}, x.club), h('td', {}, x.region), h('td', { class: 'n' }, h('b', {}, x.place ? f2(x.points) : '')),
-        r.segments.map((s) => { const v = x.segments[s.id]; return h('td', { class: 'n' }, v ? `${f2(v.points)} (${v.place})` : ''); }), h('td', { class: 'muted' }, x.note ?? ''))));
+  function finalTable(r, k) {
+    const byId = new Map((k?.entries ?? []).map((e) => [e.id, e]));
+    const notes = r.rows.some((x) => x.note);
+    const nseg = r.segments.length;
+    const segW = 9, fixed = 6 + 7 + 7 + 8 + nseg * segW + (notes ? 12 : 0);
+    const rest = Math.max(30, 100 - fixed);
+    return h('table', { class: 't proto' }, cols(6, rest * 0.55, 7, rest * 0.45, 7, 8, ...Array(nseg).fill(segW), ...(notes ? [12] : [])),
+      h('tr', {}, h('th', { class: 'n' }, 'Место'), h('th', {}, 'Участник'), h('th', { class: 'c' }, 'Разряд'), h('th', {}, 'Клуб, город'), h('th', { class: 'c' }, 'Регион'), h('th', { class: 'n' }, 'Сумма'),
+        r.segments.map((s) => h('th', { class: 'n' }, `${s.short || s.name} (место)`)), notes ? h('th', {}, 'Примечание') : null),
+      r.rows.map((x) => { const e = byId.get(x.entryId); return h('tr', {}, h('td', { class: 'n' }, x.place ?? ''), h('td', {}, e ? fullName(e) : x.name), h('td', { class: 'c' }, rankOf(e)), h('td', {}, x.club), h('td', { class: 'c' }, x.region), h('td', { class: 'n' }, h('b', {}, x.place ? f2(x.points) : '')),
+        r.segments.map((s) => { const v = x.segments[s.id]; return h('td', { class: 'n' }, v ? `${f2(v.points)} (${v.place})` : ''); }), notes ? h('td', { class: 'muted' }, x.note ?? '') : null); }));
   }
-  function segTable(s, pr) {
-    return h('table', { class: 't' }, h('tr', {}, ['Место', 'Участник', 'Клуб, город', 'Регион', 'Баллы', 'TES', 'PCS', 'Сниж.', 'Ст. №'].map((t, i) => h('th', { class: i === 0 || i > 3 ? 'n' : '' }, t))),
-      pr.rows.map((x) => h('tr', {}, h('td', { class: 'n' }, x.result?.place ?? ''), h('td', {}, x.name), h('td', {}, x.club), h('td', {}, x.region),
+  function segTable(s, pr, k) {
+    const byId = new Map((k?.entries ?? []).map((e) => [e.id, e]));
+    return h('table', { class: 't proto' }, cols(6, 25, 7, 23, 7, 8, 7, 7, 5, 5),
+      h('tr', {}, ['Место', 'Участник', 'Разряд', 'Клуб, город', 'Регион', 'Баллы', 'TES', 'PCS', 'Сниж.', 'Ст. №'].map((t, i) => h('th', { class: i === 0 || i > 4 ? 'n' : i === 2 || i === 4 ? 'c' : '' }, t))),
+      pr.rows.map((x) => h('tr', {}, h('td', { class: 'n' }, x.result?.place ?? ''), h('td', {}, byId.get(x.entryId) ? fullName(byId.get(x.entryId)) : x.name), h('td', { class: 'c' }, rankOf(byId.get(x.entryId))), h('td', {}, x.club), h('td', { class: 'c' }, x.region),
         h('td', { class: 'n' }, h('b', {}, x.result ? f2(x.result.points) : PERF_STATUS[x.status] ?? '')), h('td', { class: 'n' }, f2(x.result?.tes)), h('td', { class: 'n' }, f2(x.result?.pcs)),
         h('td', { class: 'n' }, x.result?.ded ? '-' + f2(x.result.ded) : ''), h('td', { class: 'n' }, x.start ?? ''))));
   }
   function panelSign(k, s) {
     const offs = C.comp.officials.filter((o) => ['Главный судья', 'Главный секретарь'].includes(o.role) && o.name);
     const ref = s?.panel.find((o) => o.role === 'Рефери' && o.name);
-    return h('div', { class: 'signs' }, [ref, ...offs].filter(Boolean).map((o) => h('p', {}, `${o.role}: ____________ ${o.name}${o.qualification ? ` (${o.qualification})` : ''}${o.region ? `, ${o.region}` : ''}`)));
+    return h('div', { class: 'signs' }, [ref, ...offs].filter(Boolean).map((o) => h('p', {}, `${o.role}: ____________ ${offFull(o.name)}${o.qualification ? ` (${o.qualification})` : ''}${o.region ? `, ${o.region}` : ''}`)));
   }
   function panelTable(s) {
     const list = s.panel.filter((o) => o.name);
-    return list.length ? h('table', { class: 't panel' }, list.map((o) => h('tr', {}, h('td', {}, o.role), h('td', {}, o.name), h('td', {}, o.region ?? ''), h('td', {}, o.qualification ?? '')))) : null;
+    return list.length ? h('table', { class: 't proto panel' }, cols(32, 44, 12, 12), h('tr', {}, h('th', {}, 'Должность'), h('th', {}, 'Фамилия, имя, отчество'), h('th', { class: 'c' }, 'Регион'), h('th', { class: 'c' }, 'Категория')),
+      list.map((o) => h('tr', {}, h('td', {}, o.role), h('td', {}, offFull(o.name)), h('td', { class: 'c' }, o.region ?? ''), h('td', { class: 'c' }, o.qualification ?? '')))) : null;
   }
   function judgesProtocol(k, s, pr) {
     return [h('p', { class: 'muted' }, [dateRu(s.date), s.verification ? `верификация: ${s.verification}` : ''].filter(Boolean).join(' · ')),
       pr.rows.filter((x) => x.scored).map((x) => perfDetail(s, x.scored, x.perf, x.result,
-        h('h3', {}, `${x.result?.place ?? ''}. ${x.name}`, h('span', { class: 'muted' }, ` · ${x.club}${x.region ? ', ' + x.region : ''}`)))),
+        h('h3', {}, `${x.result?.place ?? ''}. ${fullName(k.entries.find((e) => e.id === x.entryId)) || x.name}`, h('span', { class: 'muted' }, [rankOf(k.entries.find((e) => e.id === x.entryId)), x.club, x.region].filter(Boolean).map((t) => ' · ' + t).join(''))))),
       h('div', { class: 'print-block' }, h('h3', {}, 'Судейская бригада'), panelTable(s)), panelSign(k, s)];
   }
   async function printCategoryAll(k) {
     const r = await api('GET', `competition/${C.comp.id}/results/${k.id}`);
-    const parts = [h('div', { class: 'print-block' }, h('h2', {}, `${k.name}: итоговые результаты`), finalTable(r), panelSign(k))];
+    const parts = [h('div', { class: 'print-block' }, h('h2', {}, `${k.name}: итоговые результаты`), finalTable(r, k), panelSign(k))];
     for (const s of k.segments) {
       if (!Object.keys(s.scores ?? {}).length) continue;
       const pr = await protocol(k, s);
-      parts.push(h('div', { class: 'print-block page' }, h('h2', {}, `${s.name}: результаты`), segTable(s, pr)));
+      parts.push(h('div', { class: 'print-block page' }, h('h2', {}, `${s.name}: результаты`), segTable(s, pr, k)));
       parts.push(h('div', { class: 'page' }, h('h2', {}, `${s.name}: судейский протокол`), judgesProtocol(k, s, pr)));
     }
     printDoc(k.name, parts);
@@ -897,7 +923,7 @@ export function competitionPages(ctx) {
     const parts = [];
     for (const k of C.comp.categories) {
       const r = await api('GET', `competition/${C.comp.id}/results/${k.id}`);
-      if (r.rows.length) parts.push(h('div', { class: 'print-block' }, h('h2', {}, k.name), finalTable(r)));
+      if (r.rows.length) parts.push(h('div', { class: 'print-block' }, h('h2', {}, k.name), finalTable(r, k)));
     }
     printDoc('Итоговые результаты', parts.length ? parts : h('p', {}, 'Результатов ещё нет.'));
   }

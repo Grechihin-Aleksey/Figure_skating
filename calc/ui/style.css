@@ -142,3 +142,9 @@ body.previewing #print .page { border-top: 2px dashed #b9c4d1; margin-top: 14px;
 }
 #print-bar select { color: #1d2733; background: #fff; }
 #print-bar .btn.primary { background: #f2c94c; border-color: #f2c94c; color: #1d2733; font-weight: 700; }
+/* Протоколы: колонки фиксированной ширины, текст переносится, числа справа, короткие поля по центру */
+table.t.proto { table-layout: fixed; width: 100%; }
+table.t.proto th, table.t.proto td { white-space: normal; overflow-wrap: anywhere; vertical-align: top; }
+table.t th.c, table.t td.c { text-align: center; }
+#print table.t { font-size: 11px; }
+#print table.t th { font-size: 10px; }
