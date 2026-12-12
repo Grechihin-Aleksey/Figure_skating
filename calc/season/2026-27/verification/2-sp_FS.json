@@ -1,0 +1,140 @@
+{
+  "name": "2-sp FS",
+  "discipline": "singles",
+  "segment": "FS",
+  "source": "verif.xml WBG_ID=9",
+  "rules": [
+    {
+      "name": "max 6 jump elem",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination",
+        "sequence"
+      ],
+      "max": 6
+    },
+    {
+      "name": "need A",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1A",
+        "2A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max combo",
+      "type": "max_elements",
+      "element_types": [
+        "combination",
+        "sequence"
+      ],
+      "max": 2
+    },
+    {
+      "name": "max sub elem",
+      "type": "max_jumps_in_combination",
+      "max": 5
+    },
+    {
+      "name": "rep of jump",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz"
+      ],
+      "max": 2,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    },
+    {
+      "name": "restrict of jump",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "1A",
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "2A",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A"
+      ],
+      "max": 2,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=2"
+    },
+    {
+      "name": "max 2 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 2
+    },
+    {
+      "name": "need ccosp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CCoSp",
+        "FCCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "max ChSq",
+      "type": "max_elements",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "max": 1,
+      "elements": [
+        "ChSq"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "illegal elem",
+      "type": "forbidden",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "StSq",
+        "ChSpl"
+      ],
+      "match": "family"
+    }
+  ]
+}

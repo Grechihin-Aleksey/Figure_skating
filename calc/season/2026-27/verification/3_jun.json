@@ -1,0 +1,122 @@
+{
+  "name": "3 jun",
+  "discipline": "singles",
+  "segment": "FS",
+  "source": "verif.xml WBG_ID=3",
+  "rules": [
+    {
+      "name": "Max 3 jumps",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination",
+        "sequence"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Need 1Lo",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1Lo"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max sub elem",
+      "type": "max_jumps_in_combination",
+      "max": 3
+    },
+    {
+      "name": "illegal jumps",
+      "type": "forbidden",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "2A",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A"
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "max 2 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 2
+    },
+    {
+      "name": "need SSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "SSp",
+        "SSpB"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need CSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CSp",
+        "CSpB"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max spiral",
+      "type": "max_elements",
+      "element_types": [
+        "choreo"
+      ],
+      "max": 1,
+      "elements": [
+        "ChSpl"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "iilegal StSq, ChSq",
+      "type": "forbidden",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "StSq",
+        "ChSq"
+      ],
+      "match": "family"
+    }
+  ]
+}

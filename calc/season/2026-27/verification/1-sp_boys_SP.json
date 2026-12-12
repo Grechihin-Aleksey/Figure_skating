@@ -1,0 +1,201 @@
+{
+  "name": "1-sp boys SP",
+  "discipline": "singles",
+  "segment": "SP",
+  "source": "verif.xml WBG_ID=11",
+  "rules": [
+    {
+      "name": "max 3 jump elem",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "max": 3
+    },
+    {
+      "name": "need 2a",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need 1 solo",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need combo",
+      "type": "required",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "3A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max sub elem",
+      "type": "max_jumps_in_combination",
+      "max": 2
+    },
+    {
+      "name": "rep jump elem",
+      "type": "max_repeats",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "max": 1,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    },
+    {
+      "name": "rep in combo",
+      "type": "max_repeats",
+      "element_types": [
+        "combination"
+      ],
+      "max": 2,
+      "scope": "combination"
+    },
+    {
+      "name": "max 3 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 3
+    },
+    {
+      "name": "need ccosp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need fly",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "FCSp",
+        "FSSp",
+        "FUSp",
+        "FLSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "max step",
+      "type": "max_elements",
+      "element_types": [
+        "step",
+        "choreo"
+      ],
+      "max": 1,
+      "elements": [
+        "StSq"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "spin restrict 1",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 1,
+      "elements": [
+        "CSSp",
+        "FSSp"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "spin restrict 2",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 1,
+      "elements": [
+        "CCSp",
+        "FCSp"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "illegal elem",
+      "type": "forbidden",
+      "element_types": [
+        "jump",
+        "combination",
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "1A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A",
+        "ChSq",
+        "ChSq1",
+        "ChSpl",
+        "ChSpl1"
+      ],
+      "match": "exact"
+    }
+  ]
+}

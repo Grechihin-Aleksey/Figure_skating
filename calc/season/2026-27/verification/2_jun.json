@@ -1,0 +1,145 @@
+{
+  "name": "2 jun",
+  "discipline": "singles",
+  "segment": "FS",
+  "source": "verif.xml WBG_ID=4",
+  "rules": [
+    {
+      "name": "Max 4 jump elem",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination",
+        "sequence"
+      ],
+      "max": 4
+    },
+    {
+      "name": "need Lz",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "Lz"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "Need axel",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need 2 rev jump",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max sub elems",
+      "type": "max_jumps_in_combination",
+      "max": 3
+    },
+    {
+      "name": "illegal jumps",
+      "type": "forbidden",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2A",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A"
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "max 2 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 2
+    },
+    {
+      "name": "need spin in one pos",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CCSp",
+        "CSSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need CoSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CoSp",
+        "CCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "max spirals",
+      "type": "max_elements",
+      "element_types": [
+        "choreo"
+      ],
+      "max": 1,
+      "elements": [
+        "ChSpl"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "illegal StSq, ChSq",
+      "type": "forbidden",
+      "element_types": [
+        "step",
+        "choreo"
+      ],
+      "elements": [
+        "StSq",
+        "ChSq"
+      ],
+      "match": "family"
+    }
+  ]
+}

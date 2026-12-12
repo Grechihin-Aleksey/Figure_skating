@@ -1,0 +1,150 @@
+{
+  "name": "MS Men SP",
+  "discipline": "singles",
+  "segment": "SP",
+  "source": "verif.xml WBG_ID=20",
+  "rules": [
+    {
+      "name": "max 3 jump elem",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "max": 3
+    },
+    {
+      "name": "need combo",
+      "type": "required",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "elements": [
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "rep jump elem",
+      "type": "max_repeats",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "max": 1,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    },
+    {
+      "name": "rep in combo",
+      "type": "max_repeats",
+      "element_types": [
+        "combination"
+      ],
+      "max": 2,
+      "scope": "combination"
+    },
+    {
+      "name": "max sub elem",
+      "type": "max_jumps_in_combination",
+      "max": 2
+    },
+    {
+      "name": "max 3 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 3
+    },
+    {
+      "name": "need Fly Spin",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "FSSp",
+        "FCSp",
+        "FLSp",
+        "FUSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need Ch. Foot Spin",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CSSp",
+        "CCSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need CCoSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "max StSq",
+      "type": "max_elements",
+      "element_types": [
+        "step",
+        "choreo"
+      ],
+      "max": 1,
+      "elements": [
+        "StSq"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "iilegal elem",
+      "type": "forbidden",
+      "element_types": [
+        "jump",
+        "combination",
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "1A",
+        "ChSq",
+        "ChSq1",
+        "ChSpl",
+        "ChSpl1"
+      ],
+      "match": "exact"
+    }
+  ]
+}

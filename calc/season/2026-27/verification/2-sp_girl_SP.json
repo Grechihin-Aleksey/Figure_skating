@@ -1,0 +1,174 @@
+{
+  "name": "2-sp girl SP",
+  "discipline": "singles",
+  "segment": "SP",
+  "source": "verif.xml WBG_ID=7",
+  "rules": [
+    {
+      "name": "max 3 jump elem",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "max": 3
+    },
+    {
+      "name": "need A",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1A",
+        "2A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need 1 solo",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need combo",
+      "type": "required",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max sub elem",
+      "type": "max_jumps_in_combination",
+      "max": 2
+    },
+    {
+      "name": "rep in jump combo",
+      "type": "max_repeats",
+      "element_types": [
+        "combination"
+      ],
+      "max": 2,
+      "scope": "combination"
+    },
+    {
+      "name": "rep jump elem",
+      "type": "max_repeats",
+      "element_types": [
+        "jump",
+        "combination"
+      ],
+      "max": 1,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    },
+    {
+      "name": "max 2 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 2
+    },
+    {
+      "name": "need LSp,SSp,CSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "LSp",
+        "CSp",
+        "SSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need CCoSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "illegal elem",
+      "type": "forbidden",
+      "element_types": [
+        "jump",
+        "combination",
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A",
+        "ChSq",
+        "ChSq1",
+        "ChSpl",
+        "ChSpl1"
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "Axel in combo forbidden",
+      "type": "forbidden",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1A",
+        "2A",
+        "3A"
+      ],
+      "match": "exact"
+    }
+  ]
+}

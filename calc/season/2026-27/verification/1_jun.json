@@ -1,0 +1,194 @@
+{
+  "name": "1 jun",
+  "discipline": "singles",
+  "segment": "FS",
+  "source": "verif.xml WBG_ID=5",
+  "rules": [
+    {
+      "name": "max 4 jump",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination",
+        "sequence"
+      ],
+      "max": 4
+    },
+    {
+      "name": "need axel",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "max sub elem",
+      "type": "max_jumps_in_combination",
+      "max": 3
+    },
+    {
+      "name": "каскад 2+2: все прыжки в каскаде двойные",
+      "type": "jump_rotations",
+      "scope": "combination",
+      "min_rotations": 2,
+      "max_rotations": 2,
+      "comment": "Правило ФФККР: в 2Lo+1T одинарный тулуп получает *"
+    },
+    {
+      "name": "rep of jump",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "1A",
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz"
+      ],
+      "max": 2,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=2"
+    },
+    {
+      "name": "illegal jump",
+      "type": "forbidden",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2A",
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A"
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "illegals in combo",
+      "type": "forbidden",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz"
+      ],
+      "match": "exact"
+    },
+    {
+      "name": "max 2 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 2
+    },
+    {
+      "name": "need spin in one pos",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CSp",
+        "SSp",
+        "LSp",
+        "USp",
+        "CCSp",
+        "CSSp",
+        "CLSp",
+        "CUSp",
+        "FCSp",
+        "FSSp",
+        "FLSp",
+        "FUSp",
+        "FCCSp",
+        "FCSSp",
+        "FCLSp",
+        "FCUSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need ccosp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CCoSp",
+        "CoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "max choreo",
+      "type": "max_elements",
+      "element_types": [
+        "step",
+        "choreo"
+      ],
+      "max": 1,
+      "elements": [
+        "ChSq"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "illegal StSq, ChSpl",
+      "type": "forbidden",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "StSq",
+        "ChSpl"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "need 3 double jumps",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz"
+      ],
+      "min": 3,
+      "match": "exact"
+    }
+  ]
+}

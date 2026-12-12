@@ -1,0 +1,185 @@
+{
+  "name": "KMS FS",
+  "discipline": "singles",
+  "segment": "FS",
+  "source": "verif.xml WBG_ID=19",
+  "rules": [
+    {
+      "name": "max 7 jump elem",
+      "type": "max_elements",
+      "element_types": [
+        "jump",
+        "combination",
+        "sequence"
+      ],
+      "max": 7
+    },
+    {
+      "name": "need Axel Type Jump",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "A",
+        "1A",
+        "2A",
+        "3A",
+        "4A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "repetion jump",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "3A",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz",
+        "4A"
+      ],
+      "max": 2,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    },
+    {
+      "name": "restriction jump",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "1A",
+        "2T",
+        "2S",
+        "2Lo",
+        "2F",
+        "2Lz",
+        "2A"
+      ],
+      "max": 2,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=2"
+    },
+    {
+      "name": "max spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 3
+    },
+    {
+      "name": "need (C)CoSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CoSp",
+        "FCoSp",
+        "CCoSp",
+        "FCCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need fly",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "FSSp",
+        "FCSp",
+        "FLSp",
+        "FUSp",
+        "FCSSp",
+        "FCCSp",
+        "FCLSp",
+        "FCUSp",
+        "FCoSp",
+        "FCCoSp"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "need ChSp",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "ChSp",
+        "ChSp1"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "max ChSq",
+      "type": "max_elements",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "max": 1,
+      "elements": [
+        "ChSq"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "illegal StSq, ChSpl",
+      "type": "forbidden",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "StSq",
+        "ChSpl"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "rep of spin",
+      "type": "max_repeats",
+      "element_types": [
+        "spin"
+      ],
+      "max": 1,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    },
+    {
+      "name": "max 1 SEQ",
+      "type": "max_repeats",
+      "elements": [
+        "SЕQ"
+      ],
+      "max": 1,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    }
+  ]
+}

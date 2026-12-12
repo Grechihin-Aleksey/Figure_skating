@@ -1,0 +1,107 @@
+{
+  "name": "JunFig",
+  "discipline": "singles",
+  "segment": "FS",
+  "source": "verif.xml WBG_ID=13",
+  "rules": [
+    {
+      "name": "Maximum 3 jumps",
+      "type": "max_elements",
+      "element_types": [
+        "jump"
+      ],
+      "max": 3
+    },
+    {
+      "name": "Need 1W",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1W"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "need 2 single jump",
+      "type": "required",
+      "element_types": [
+        "jump"
+      ],
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz"
+      ],
+      "min": 2,
+      "match": "exact"
+    },
+    {
+      "name": "max 1 spin",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 1
+    },
+    {
+      "name": "need spins (only Base Level)",
+      "type": "required",
+      "element_types": [
+        "spin"
+      ],
+      "elements": [
+        "CSp",
+        "SSp",
+        "USp",
+        "LSp",
+        "CSpB",
+        "SSpB",
+        "USpB",
+        "LSpB"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "illegal StSq, ChSpl",
+      "type": "forbidden",
+      "element_types": [
+        "choreo",
+        "step"
+      ],
+      "elements": [
+        "StSq",
+        "ChSpl"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "Req ChSq",
+      "type": "required",
+      "element_types": [
+        "step",
+        "choreo"
+      ],
+      "elements": [
+        "ChSq"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "Repetition",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "max": 1,
+      "scope": "program",
+      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+    }
+  ]
+}

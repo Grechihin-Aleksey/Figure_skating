@@ -1,0 +1,103 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { join } from 'node:path';
+import { loadSeason, findElement, elementFromRow } from '../src/season.ts';
+import { scoreElement, scoreSegment } from '../src/scoring.ts';
+import { verify } from '../src/verify.ts';
+
+const season = loadSeason(join(import.meta.dirname, '..', 'season', '2026-27'));
+const sp = { discipline: 'singles_pairs' as const };
+const el = (code: string, judges: (number | null)[] = [], secondHalf = false) =>
+  scoreElement(season, { code, judges, secondHalf }, sp);
+
+test('шкала 2026/27: новые стоимости из README ФФККР', () => {
+  for (const [code, base] of [['FCSp4', 3.8], ['CCoSp4', 4.2], ['StSq4', 4.1], ['3Lz', 5.9], ['3Lz<', 4.72]] as const) {
+    assert.equal(findElement(season, 'singles_pairs', code)?.base, base, code);
+  }
+});
+
+test('пример ФФККР: 3Lz+3T+2A с SEQ и REP', () => {
+  assert.equal(el('3Lz+3T+2A').base, 13.4);
+  assert.equal(el('3Lz+3T+2A+REP').base, 10.72);
+  assert.equal(el('3Lz+3T+2A+SEQ').base, 13.4);
+  assert.equal(el('3Lz+3T+2A+SEQ+REP').base, 10.72);
+});
+
+test('GOE: усечённое среднее значений SOV', () => {
+  const r = el('3Lz', [2, 2, 2, 1, 3]);
+  assert.equal(r.goe, 1.18);
+  assert.equal(r.score, 7.08);
+});
+
+test('GOE каскада по самому дорогому прыжку с учётом «<»', () => {
+  const r = el('3Lo<+3T', [1, 1, 1]);
+  assert.equal(r.goeFrom, '3T'); // 3T = 4.20 дороже 3Lo< = 3.92
+  assert.equal(r.goe, 0.42);
+});
+
+test('REP не уменьшает GOE', () => {
+  assert.equal(el('3Lz+REP', [2, 2, 2]).goe, 1.18);
+});
+
+test('бонус второй половины ×1.1', () => {
+  assert.equal(el('3Lz', [], true).base, 6.49);
+});
+
+test('«*» — прыжок не засчитан', () => {
+  assert.equal(el('2Lo+1T*').base, 1.7);
+  assert.equal(el('2A*', [3, 3, 3]).score, 0);
+});
+
+test('неизвестный элемент — ошибка, а не тихий ноль', () => {
+  assert.match(el('7Lz').errors[0], /не найден/);
+});
+
+test('дополнительный элемент: GOE по проценту от базы', () => {
+  const e = elementFromRow({ discipline: 'singles_pairs', category: 'spin', code: 'XSp', base: '1.00', goe_percent: '10' }, 'custom');
+  assert.equal(e.goe[3], 0.3);
+  assert.equal(e.goe[-5], -0.5);
+});
+
+test('дополнительные элементы ФФККР загружены', () => {
+  const custom = [...season.elements.values()].flat().filter((e) => e.source === 'custom');
+  assert.ok(custom.length > 800);
+});
+
+test('танцы: таблица с ключевыми точками и без', () => {
+  assert.equal(findElement(season, 'ice_dance', 'FT1SqB', ['pattern_kp'])?.base, 5);
+  assert.equal(findElement(season, 'ice_dance', 'FT1SqB', ['pattern'])?.base, 2.5);
+});
+
+test('верификация 1 юн.: каскад 2+2, в 2Lo+1T тулуп получает «*»', () => {
+  const g = season.verification.get('1 jun')!;
+  const v = verify(season, 'singles_pairs', g, ['2Lo+1T', '1A', '2T', '2S', '2F', 'CCoSp2', 'SSp1']);
+  assert.equal(v.elements[0], '2Lo+1T*');
+  assert.ok(v.violations.some((x) => x.element === 0 && x.part === 1 && x.invalidated));
+  assert.equal(el(v.elements[0]).base, 1.7);
+});
+
+test('верификация: запрещённый прыжок и отсутствие обязательного', () => {
+  const g = season.verification.get('1 jun')!;
+  const v = verify(season, 'singles_pairs', g, ['3T', '2T', '2S', '2F', 'CCoSp2', 'SSp1']);
+  assert.equal(v.elements[0], '3T*');
+  assert.ok(v.violations.some((x) => x.type === 'required' && x.rule === 'need axel' && !x.invalidated));
+});
+
+test('верификация: лишний элемент сверх лимита получает «*»', () => {
+  const g = season.verification.get('1 jun')!;
+  const v = verify(season, 'singles_pairs', g, ['1A', '2T', '2S', '2F', '2Lo', 'CCoSp2', 'SSp1']);
+  assert.equal(v.elements[4], '2Lo*'); // пятый прыжковый элемент при лимите 4
+});
+
+test('сегмент: TES + PCS − снижения', () => {
+  const r = scoreSegment(season, {
+    discipline: 'singles_pairs',
+    elements: [{ code: '3Lz', judges: [2, 2, 2, 1, 3] }, { code: 'FCSp4', judges: [0, 0, 0, 0, 0] }],
+    components: [{ name: 'Композиция', factor: 1.33, marks: [5, 5.25, 5.5, 4.75, 5] }],
+    deductions: [{ name: 'Падение', points: -1 }],
+  });
+  assert.equal(r.tes, 10.88);
+  assert.equal(r.components[0].mean, 5.08);
+  assert.equal(r.pcs, 6.76);
+  assert.equal(r.total, 16.64);
+});

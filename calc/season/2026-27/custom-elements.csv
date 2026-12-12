@@ -1,0 +1,856 @@
+discipline,category,code,name,base,goe_percent,goe-5,goe-4,goe-3,goe-2,goe-1,goe+1,goe+2,goe+3,goe+4,goe+5,comment
+ice_dance,other,OW1Sq1Se,Austrian Waltz 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,OW1Sq2Se,Austrian Waltz 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,OW2Sq1Se,Austrian Waltz 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,OW2Sq2Se,Austrian Waltz 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SD1Sq,Swing Dance 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SD2Sq,Swing Dance 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RW1Sq1Se,Ravensburger Waltz 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RW1Sq2Se,Ravensburger Waltz 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RW2Sq1Se,Ravensburger Waltz 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RW2Sq2Se,Ravensburger Waltz 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,DW1Sq,Dutch Waltz 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,DW2Sq,Dutch Waltz 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,YP1Sq1Se,Yankee Polka 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,YP1Sq2Se,Yankee Polka 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,YP2Sq1Se,Yankee Polka 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,YP2Sq2Se,Yankee Polka 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WiW1Sq,Willow Waltz 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WiW2Sq,Willow Waltz 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WiW2Sq1,Willow Waltz 2nd Seq 1,5.00,,-3.75,-3.00,-2.25,-1.50,-0.75,0.75,1.50,2.25,3.00,3.75,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MB1Sq1Se,Midnight Blues 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MB1Sq2Se,Midnight Blues 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MB2Sq1Se,Midnight Blues 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MB2Sq2Se,Midnight Blues 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RB1Sq,Rhythm Blues 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RB2Sq,Rhythm Blues 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FO1Sq,Fourteenstep 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FO2Sq,Fourteenstep 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FO3Sq,Fourteenstep 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FO4Sq,Fourteenstep 4th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AT1Sq,Argentine Tango 1st Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AT2Sq,Argentine Tango 2nd Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FT1Sq,Foxtrot 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FT2Sq,Foxtrot 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FT3Sq,Foxtrot 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FT4Sq,Foxtrot 4th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TTF1Sq1Se,Tea-Time Foxtrot 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TTF1Sq2Se,Tea-Time Foxtrot 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TTF2Sq1Se,Tea-Time Foxtrot 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TTF2Sq2Se,Tea-Time Foxtrot 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RF1Sq,Rocker Foxtrot 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RF2Sq,Rocker Foxtrot 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RF3Sq,Rocker Foxtrot 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RF4Sq,Rocker Foxtrot 4th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TFO1Sq,Ten Fox 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TFO2Sq,Ten Fox 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TTF1Sq,Tea-Time Foxtrot 1st Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TTF2Sq,Tea-Time Foxtrot 2nd Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,EW1Sq,European Waltz 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,EW2Sq,European Waltz 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,HHO1Sq,Hickory Hoedown 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,HHO2Sq,Hickory Hoedown 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FS1Sq,Finnstep 1st Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FS2Sq,Finnstep 2nd Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AW1Sq,American Waltz 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AW2Sq,American Waltz 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq1Se,Westminster Waltz 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq2Se,Westminster Waltz 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq1Se,Westminster Waltz 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq2Se,Westminster Waltz 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW1Sq,Viennese Waltz 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW2Sq,Viennese Waltz 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW3Sq,Viennese Waltz 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SW1Sq1Se,Starlight Waltz 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SW1Sq2Se,Starlight Waltz 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SW2Sq1Se,Starlight Waltz 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SW2Sq2Se,Starlight Waltz 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SW1Sq,Starlight Waltz 1st Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SW2Sq,Starlight Waltz 2nd Seq.,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Sq1Se,Golden Waltz 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Sq2Se,Golden Waltz 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Sq1Se,Golden Waltz 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Sq2Se,Golden Waltz 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,KI1Sq,Kilian 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,KI2Sq,Kilian 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,KI3Sq,Kilian 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,KI4Sq,Kilian 4th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,KI5Sq,Kilian 5th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,KI6Sq,Kilian 6th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,QS1Sq,Quickstep 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,QS2Sq,Quickstep 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,QS3Sq,Quickstep 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,QS4Sq,Quickstep 4th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,PD1Sq,Paso Doble 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,PD2Sq,Paso Doble 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,PD3Sq,Paso Doble 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RH1Sq,Rhumba 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RH2Sq,Rhumba 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RH3Sq,Rhumba 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RH4Sq,Rhumba 4th Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC1Sq,Cha-Cha Congelado 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC2Sq,Cha-Cha Congelado 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SS1Sq1Se,Silver Samba 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SS1Sq2Se,Silver Samba 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SS2Sq1Se,Silver Samba 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SS2Sq2Se,Silver Samba 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TA1Sq,Tango 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TA2Sq,Tango 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AT1Sq1Se,Argentine Tango 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AT1Sq2Se,Argentine Tango 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AT2Sq1Se,Argentine Tango 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,AT2Sq2Se,Argentine Tango 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TR1Sq1Se,Tango Romantica 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TR1Sq2Se,Tango Romantica 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TR2Sq1Se,Tango Romantica 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TR2Sq2Se,Tango Romantica 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,BL1Sq,Blues 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,BL2Sq,Blues 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,BL3Sq,Blues 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FS1Sq1Se,Finnstep 1st Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FS1Sq2Se,Finnstep 1st Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FS2Sq1Se,Finnstep 2nd Seq 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,FS2Sq2Se,Finnstep 2nd Seq 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TF1Sq,Tango Fiesta 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TF2Sq,Tango Fiesta 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TC1Sq,Tango Canasta 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TC2Sq,Tango Canasta 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TC3Sq,Tango Canasta 3rd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChLi,Choreographic Dance Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChSp,Choreographic Spinning Movement,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChTw,Choreographic Twizzling Movement,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChSl,Choreographic Sliding Movement,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChSt,Choreographic Character Step Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,TRANS,Transition,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FiDs,Forward Inside Death Spiral,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FiDs2b,Forward Inside Death Spiral 2,3.20,,-1.60,-1.28,-0.96,-0.64,-0.32,0.32,0.64,0.96,1.28,1.60,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FiDs3b,Forward Inside Death Spiral 3,3.50,,-1.75,-1.40,-1.05,-0.70,-0.35,0.35,0.70,1.05,1.40,1.75,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,BiDs,Backward Inside Death Spiral,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,BiDs2b,Backward Inside Death Spiral 2,3.40,,-1.70,-1.36,-1.02,-0.68,-0.34,0.34,0.68,1.02,1.36,1.70,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,BiDs3b,Backward Inside Death Spiral 3,3.70,,-1.85,-1.48,-1.11,-0.74,-0.37,0.37,0.74,1.11,1.48,1.85,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FoDs,Forward Outside Death Spiral,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FoDs2b,Forward Outside Death Spiral 2,4.30,,-2.15,-1.72,-1.29,-0.86,-0.43,0.43,0.86,1.29,1.72,2.15,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FoDs3b,Forward Outside Death Spiral 3,4.70,,-2.35,-1.88,-1.41,-0.94,-0.47,0.47,0.94,1.41,1.88,2.35,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,BoDs,Backward Outside Death Spiral,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,BoDs2b,Backward Outside Death Spiral 2,4.00,,-2.00,-1.60,-1.20,-0.80,-0.40,0.40,0.80,1.20,1.60,2.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,BoDs3b,Backward Outside Death Spiral 3,4.40,,-2.20,-1.76,-1.32,-0.88,-0.44,0.44,0.88,1.32,1.76,2.20,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,PiF,Pivot Figure,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1FS,Finnstep 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1FSB,Finnstep 1st Sec B,4.00,,-3.00,-2.40,-1.80,-1.20,-0.60,0.60,1.20,1.80,2.40,3.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1FS1,Finnstep 1st Sec 1,5.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1FS2,Finnstep 1st Sec 2,5.85,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1FS3,Finnstep 1st Sec 3,6.60,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1FS4,Finnstep 1st Sec 4,7.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1PD,Paso Doble 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1PDB,Paso Doble 1st Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1PD1,Paso Doble 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1PD2,Paso Doble 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1PD3,Paso Doble 1st Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1PD4,Paso Doble 1st Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2PD,Paso Doble 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2PDB,Paso Doble 2nd Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2PD1,Paso Doble 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2PD2,Paso Doble 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2PD3,Paso Doble 2nd Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2PD4,Paso Doble 2nd Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SW,Starlight Waltz 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SW1,Starlight Waltz 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SW2,Starlight Waltz 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SW3,Starlight Waltz 1st Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SW4,Starlight Waltz 1st Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SW,Starlight Waltz 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SW1,Starlight Waltz 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SW2,Starlight Waltz 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SW3,Starlight Waltz 2nd Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SW4,Starlight Waltz 2nd Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RW,Ravensburger Waltz 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RW1,Ravensburger Waltz 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RW2,Ravensburger Waltz 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RW3,Ravensburger Waltz 1st Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RW4,Ravensburger Waltz 1st Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RW,Ravensburger Waltz 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RW1,Ravensburger Waltz 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RW2,Ravensburger Waltz 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RW3,Ravensburger Waltz 2nd Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RW4,Ravensburger Waltz 2nd Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1QS,Quickstep 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1QSB,Quickstep 1st Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1QS1,Quickstep 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1QS2,Quickstep 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1QS3,Quickstep 1st Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1QS4,Quickstep 1st Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SS,Silver Samba 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SS1,Silver Samba 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SS2,Silver Samba 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SS3,Silver Samba 1st Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1SS4,Silver Samba 1st Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SS,Silver Samba 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SS1,Silver Samba 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SS2,Silver Samba 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SS3,Silver Samba 2nd Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2SS4,Silver Samba 2nd Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1BL,Blues 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1BLB,Blues 1st Seq B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1BL1,Blues 1st Seq 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1BL2,Blues 1st Seq 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1BL3,Blues 1st Seq 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1BL4,Blues 1st Seq 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2BL,Blues 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2BLB,Blues 2nd Seq B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2BL1,Blues 2nd Seq 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2BL2,Blues 2nd Seq 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2BL3,Blues 2nd Seq 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2BL4,Blues 2nd Seq 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1YP,Yankee Polka 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1YP1,Yankee Polka 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1YP2,Yankee Polka 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1YP3,Yankee Polka 1st Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1YP4,Yankee Polka 1st Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2YP,Yankee Polka 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2YP1,Yankee Polka 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2YP2,Yankee Polka 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2YP3,Yankee Polka 2nd Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2YP4,Yankee Polka 2nd Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1MB,Midnight Blues 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1MBB,Midnight Blues 1st Sec B,4.00,,-3.00,-2.40,-1.80,-1.20,-0.60,0.60,1.20,1.80,2.40,3.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1MB1,Midnight Blues 1st Sec 1,5.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1MB2,Midnight Blues 1st Sec 2,5.85,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1MB3,Midnight Blues 1st Sec 3,6.60,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1MB4,Midnight Blues 1st Sec 4,7.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1CC,Cha Cha Congelado 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1CC1,Cha Cha Congelado 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1CC2,Cha Cha Congelado 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1CC3,Cha Cha Congelado 1st Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1CC4,Cha Cha Congelado 1st Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2CC,Cha Cha Congelado 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2CC1,Cha Cha Congelado 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2CC2,Cha Cha Congelado 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2CC3,Cha Cha Congelado 2nd Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2CC4,Cha Cha Congelado 2nd Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RH,Rhumba 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RHB,Rhumba 1st Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RH1,Rhumba 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RH2,Rhumba 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RH3,Rhumba 1st Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RH4,Rhumba 1st Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1AT,Argentine Tango 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1ATB,Argentine Tango 1st Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1AT1,Argentine Tango 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1AT2,Argentine Tango 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1AT3,Argentine Tango 1st Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1AT4,Argentine Tango 1st Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2AT,Argentine Tango 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2ATB,Argentine Tango 2nd Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2AT1,Argentine Tango 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2AT2,Argentine Tango 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2AT3,Argentine Tango 2nd Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2AT4,Argentine Tango 2nd Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TR,Tango Romantica 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TRB,Tango Romantica 1st Sec B,4.00,,-3.00,-2.40,-1.80,-1.20,-0.60,0.60,1.20,1.80,2.40,3.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TR1,Tango Romantica 1st Sec 1,5.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TR2,Tango Romantica 1st Sec 2,5.85,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TR3,Tango Romantica 1st Sec 3,6.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TR4,Tango Romantica 1st Sec 4,6.85,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TR,Tango Romantica 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TRB,Tango Romantica 2nd Sec B,4.00,,-3.00,-2.40,-1.80,-1.20,-0.60,0.60,1.20,1.80,2.40,3.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TR1,Tango Romantica 2nd Sec 1,5.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TR2,Tango Romantica 2nd Sec 2,5.85,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TR3,Tango Romantica 2nd Sec 3,6.35,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TR4,Tango Romantica 2nd Sec 4,6.85,,-4.01,-3.21,-2.41,-1.61,-0.80,0.80,1.61,2.41,3.21,4.01,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Se,Golden Waltz 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Se1,Golden Waltz 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Se2,Golden Waltz 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Se3,Golden Waltz 1st Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW1Se4,Golden Waltz 1st Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Se,Golden Waltz 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Se1,Golden Waltz 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Se2,Golden Waltz 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Se3,Golden Waltz 2nd Sec 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,GW2Se4,Golden Waltz 2nd Sec 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R1Sq,Rumba Seq Judges Side,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R1Sq1,Rumba Seq Judges Side 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R1Sq2,Rumba Seq Judges Side 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R1Sq3,Rumba Seq Judges Side 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R1Sq4,Rumba Seq Judges Side 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R2Sq,Rumba Seq Opposite Side,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R2Sq1,Rumba Seq Opposite Side 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R2Sq2,Rumba Seq Opposite Side 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R2Sq3,Rumba Seq Opposite Side 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,R2Sq4,Rumba Seq Opposite Side 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC1Sq2,Cha Cha Congelado Seq Judges Side 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC1Sq3,Cha Cha Congelado Seq Judges Side 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC1Sq4,Cha Cha Congelado Seq Judges Side 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC2Sq2,Cha Cha Congelado Seq Opposite Side 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC2Sq3,Cha Cha Congelado Seq Opposite Side 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CC2Sq4,Cha Cha Congelado Seq Opposite Side 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW1Sq2,Viennese Waltz 1st Seq 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW1Sq3,Viennese Waltz 1st Seq 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW1Sq4,Viennese Waltz 1st Seq 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW2Sq2,Viennese Waltz 2nd Seq 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW2Sq3,Viennese Waltz 2nd Seq 3,4.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,VW2Sq4,Viennese Waltz 2nd Seq 4,5.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TTF,Tea Time Foxtrot 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TTFB,Tea Time Foxtrot 1st Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TTF1,Tea Time Foxtrot 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TTF2,Tea Time Foxtrot 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TTF3,Tea Time Foxtrot 1st Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1TTF4,Tea Time Foxtrot 1st Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TTF,Tea Time Foxtrot 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TTFB,Tea Time Foxtrot 2nd Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TTF1,Tea Time Foxtrot 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TTF2,Tea Time Foxtrot 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TTF3,Tea Time Foxtrot 2nd Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2TTF4,Tea Time Foxtrot 2nd Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1WW,Westminster Waltz 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2WW,Westminster Waltz 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1GW,Golden Waltz 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CDE,Creative Dance Element,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RF,Rocker Foxtrot 1st Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RFB,Rocker Foxtrot 1st Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RF1,Rocker Foxtrot 1st Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RF2,Rocker Foxtrot 1st Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RF3,Rocker Foxtrot 1st Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,1RF4,Rocker Foxtrot 1st Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RF,Rocker Foxtrot 2nd Sec,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RFB,Rocker Foxtrot 2nd Sec B,2.50,,-1.88,-1.50,-1.13,-0.75,-0.38,0.38,0.75,1.13,1.50,1.88,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RF1,Rocker Foxtrot 2nd Sec 1,3.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RF2,Rocker Foxtrot 2nd Sec 2,4.00,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RF3,Rocker Foxtrot 2nd Sec 3,4.75,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+ice_dance,other,2RF4,Rocker Foxtrot 2nd Sec 4,5.50,,-2.63,-2.10,-1.58,-1.05,-0.53,0.53,1.05,1.58,2.10,2.63,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,T,Toeloop,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,S,Salchow,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,Lo,Loop,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,F,Flip,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,Lz,Lutz,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,A,Axel,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,COMBO,COMBO,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,SEQ,SEQ,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,REP,REP,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CoLi,Combo Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,Li,Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,StaLi,Stationary Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SlLi,Straight Line Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CuLi,Curve Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,RoLi,Rotational Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,LoLi,Long Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,LoLi1,Long Lift 1,3.00,,-2.25,-1.80,-1.35,-0.90,-0.45,0.45,0.90,1.35,1.80,2.25,из ELM.DBF ФФККР 2026/27
+ice_dance,other,LoLi2,Long Lift 2,5.00,,-2.25,-1.80,-1.35,-0.90,-0.45,0.45,0.90,1.35,1.80,2.25,из ELM.DBF ФФККР 2026/27
+ice_dance,other,LoLi3,Long Lift 3,7.00,,-2.25,-1.80,-1.35,-0.90,-0.45,0.45,0.90,1.35,1.80,2.25,из ELM.DBF ФФККР 2026/27
+ice_dance,other,LoLi4,Long Lift 4,8.00,,-2.25,-1.80,-1.35,-0.90,-0.45,0.45,0.90,1.35,1.80,2.25,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChAJ,Choreographic Assisted Jump/Lifting Movement,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,ChHy,Choreographic Hydroblading Movement,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,COMBO,COMBO,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,Li,Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,1Li,Group 1 Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,2Li,Group 2 Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,3Li,Group 3 Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,4Li,Group 4 Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,5Li,Group 5 Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,5TLi,Group 5 Toe Lasso Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,5SLi,Group 5 Step in Lasso Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,5ALi,Group 5 Axel Lasso Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,5BLi,Group 5 Backward Lasso Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,5RLi,Group 5 Reverse Lasso Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,Tw,Twist Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,1Tw,Single Twist Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,2Tw,Double Twist Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,3Tw,Triple Twist Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,4Tw,Quad Twist Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,Tw<<,Twist Lift (downgraded),0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,1Tw<<,Single Twist Lift (downgraded),0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,2Tw<<,Double Twist Lift (downgraded),0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,3Tw<<,Triple Twist Lift (downgraded),0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,4Tw<<,Quad Twist Lift (downgraded),0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,spin,DSp,Dance Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,Sp,Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FSp,Fly. Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,USp,Upright Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,LSp,Layback Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CSp,Camel Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,SSp,Sit Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FUSp,Fly. Upright Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FLSp,Fly. Layback Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCSp,Fly. Camel Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FSSp,Fly. Sit Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CUSp,Change Foot Upright Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CLSp,Change Foot Layback Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CCSp,Change Foot Camel Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CSSp,Change Foot Sit Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCUSp,Fly. Change Foot Upright Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCLSp,Fly. Change Foot Layback Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCCSp,Fly. Change Foot Camel Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCSSp,Fly. Change Foot Sit Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CoSp,Combination Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCoSp,Fly. Combination Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CCoSp,Change Foot Comb. Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCCoSp,Fly. Change Foot Comb. Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CCoSpV,Change Foot Comb. Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCCoSpV,Fly. Change Foot Comb. Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FUSpV,Fly. Upright Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FLSpV,Fly. Layback Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCSpV,Fly. Camel Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FSSpV,Fly. Sit Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CoSpV,Combination Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCoSpV,Fly. Combination Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CUSpV,Change Foot Upright Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CLSpV,Change Foot Layback Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CCSpV,Change Foot Camel Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,CSSpV,Change Foot Sit Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCUSpV,Fly. Change Foot Upright Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCLSpV,Fly. Change Foot Layback Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCCSpV,Fly. Change Foot Camel Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,FCSSpV,Fly. Change Foot Sit Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,PSp,Pair Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,PCoSp,Pair Combination Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,PCoSpV,Pair Combination Spin V,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,DiSt,Diagonal Step Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,DiStW,Diagonal Step Sequence Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,DiStM,Diagonal Step Sequence Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MiSt,Midline Step Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MiStW,Midline Step Sequence Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,MiStM,Midline Step Sequence Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CiSt,Circular Step Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CiStW,Circular Step Sequence Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CiStM,Circular Step Sequence Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeSt,Serpentine Step Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeStW,Serpentine Step Sequence Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeStM,Serpentine Step Sequence Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,OFT,One Foot Turns Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,OFTW,One Foot Turns Sequence Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,OFTM,One Foot Turns Sequence Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,step,St,Steps,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,step,StSq,Step Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,step,ChSq,Choreo Sequence,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,ChPSp,Choreo Pair Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,ChPLi,Choreo Pair Lift,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,spin,ChSp,Choreo Spin,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SyTw,Synchronized Twizzles,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SyTwW,Synchronized Twizzles Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SyTwM,Synchronized Twizzles Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTw,Sequential Twizzles,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTwW,Sequential Twizzles Woman,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTwM,Sequential Twizzles Man,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,TTh,Throw Toeloop,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,STh,Throw Salchow,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,LoTh,Throw Loop,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,FTh,Throw Flip,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,LzTh,Throw Lutz,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,ATh,Throw Axel,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,EXEL,Extra Element,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,other,TBC,to be clarified,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kp,kp,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpN,kpN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpY,kpY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpT,kpT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpX,kpX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNN,kpNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYY,kpYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTT,kpTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXX,kpXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYN,kpYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTN,kpTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXN,kpXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNY,kpNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNT,kpNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNX,kpNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTY,kpTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXY,kpXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYT,kpYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYX,kpYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXT,kpXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTX,kpTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYY,kpYYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNN,kpNNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTT,kpTTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXX,kpXXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYY,kpNYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYY,kpTYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYY,kpXYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNN,kpYNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNN,kpTNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNN,kpXNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTT,kpYTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTT,kpNTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTT,kpXTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXX,kpYXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXX,kpNXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXX,kpTXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNY,kpYNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTY,kpYTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXY,kpYXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYN,kpNYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTN,kpNTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXN,kpNXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNT,kpTNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYT,kpTYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXT,kpTXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNX,kpXNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYX,kpXYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTX,kpXTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNY,kpNNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNT,kpNNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNX,kpNNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYN,kpYYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYT,kpYYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYX,kpYYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTN,kpTTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTY,kpTTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTX,kpTTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXN,kpXXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXY,kpXXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXT,kpXXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNT,kpYNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYT,kpNYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNT,kpXNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXT,kpNXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXT,kpYXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYT,kpXYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTY,kpNTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNY,kpTNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTY,kpXTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXY,kpTXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXY,kpNXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNY,kpXNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYN,kpTYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTN,kpYTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXN,kpYXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYN,kpXYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXN,kpTXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTN,kpXTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTX,kpNTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNX,kpTNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTX,kpYTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYX,kpTYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYX,kpNYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNX,kpYNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYYY,kpYYYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNNY,kpNNNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTTY,kpTTTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYYY,kpNYYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYYY,kpTYYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNNY,kpYNNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNNY,kpTNNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTTY,kpNTTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTTY,kpYTTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNYY,kpYNYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTYY,kpYTYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYNY,kpNYNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTNY,kpNTNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNTY,kpTNTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYTY,kpTYTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNYY,kpNNYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNTY,kpNNTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYNY,kpYYNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYTY,kpYYTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTNY,kpTTNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTYY,kpTTYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNTY,kpYNTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTYY,kpNTYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYTY,kpNYTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNYY,kpTNYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYNY,kpTYNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTNY,kpYTNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYYN,kpYYYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNNN,kpNNNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTTN,kpTTTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYYN,kpNYYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYYN,kpTYYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNNN,kpYNNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNNN,kpTNNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTTN,kpNTTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTTN,kpYTTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNYN,kpYNYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTYN,kpYTYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYNN,kpNYNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTNN,kpNTNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNTN,kpTNTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYTN,kpTYTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNYN,kpNNYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNTN,kpNNTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYNN,kpYYNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYTN,kpYYTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTNN,kpTTNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTYN,kpTTYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNTN,kpYNTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTYN,kpNTYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYTN,kpNYTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNYN,kpTNYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYNN,kpTYNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTNN,kpYTNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYYT,kpYYYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNNT,kpNNNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTTT,kpTTTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYYT,kpNYYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYYT,kpTYYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNNT,kpYNNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNNT,kpTNNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTTT,kpNTTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTTT,kpYTTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNYT,kpYNYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTYT,kpYTYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYNT,kpNYNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTNT,kpNTNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNTT,kpTNTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYTT,kpTYTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNYT,kpNNYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNTT,kpNNTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYNT,kpYYNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYTT,kpYYTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTNT,kpTTNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTYT,kpTTYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNTT,kpYNTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTYT,kpNTYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYTT,kpNYTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNYT,kpTNYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYNT,kpTYNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTNT,kpYTNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYYX,kpYYYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYXY,kpYYXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXYY,kpYXYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYYY,kpXYYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYNX,kpYYNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYXN,kpYYXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNYX,kpYNYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNXY,kpYNXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXYN,kpYXYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXNY,kpYXNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYYX,kpNYYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYXY,kpNYXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXYY,kpNXYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYYN,kpXYYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYNY,kpXYNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNYY,kpXNYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYTX,kpYYTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYXT,kpYYXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTYX,kpYTYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTXY,kpYTXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXYT,kpYXYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXTY,kpYXTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYYX,kpTYYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYXY,kpTYXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXYY,kpTXYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYYT,kpXYYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYTY,kpXYTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTYY,kpXTYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYYXX,kpYYXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXYX,kpYXYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXXY,kpYXXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYYX,kpXYYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYXY,kpXYXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXYY,kpXXYY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNNX,kpYNNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNXN,kpYNXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXNN,kpYXNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYNX,kpNYNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYXN,kpNYXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNYX,kpNNYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNXY,kpNNXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXYN,kpNXYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXNY,kpNXNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYNN,kpXYNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNYN,kpXNYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNNY,kpXNNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNTX,kpYNTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNXT,kpYNXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTNX,kpYTNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTXN,kpYTXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXNT,kpYXNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXTN,kpYXTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYTX,kpNYTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYXT,kpNYXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTYX,kpNTYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTXY,kpNTXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXYT,kpNXYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXTY,kpNXTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYNX,kpTYNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYXN,kpTYXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNYX,kpTNYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNXY,kpTNXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXYN,kpTXYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXNY,kpTXNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYNT,kpXYNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYTN,kpXYTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNYT,kpXNYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNTY,kpXNTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTYN,kpXTYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTNY,kpXTNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYNXX,kpYNXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXNX,kpYXNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXXN,kpYXXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNYXX,kpNYXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXYX,kpNXYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXXY,kpNXXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYNX,kpXYNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYXN,kpXYXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNYX,kpXNYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNXY,kpXNXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXYN,kpXXYN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXNY,kpXXNY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTTX,kpYTTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTXT,kpYTXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXTT,kpYXTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYTX,kpTYTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYXT,kpTYXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTYX,kpTTYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTXY,kpTTXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXYT,kpTXYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXTY,kpTXTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYTT,kpXYTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTYT,kpXTYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTTY,kpXTTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYTXX,kpYTXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXTX,kpYXTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXXT,kpYXXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTYXX,kpTYXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXYX,kpTXYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXXY,kpTXXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYTX,kpXYTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYXT,kpXYXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTYX,kpXTYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTXY,kpXTXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXYT,kpXXYT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXTY,kpXXTY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpYXXX,kpYXXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXYXX,kpXYXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXYX,kpXXYX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXXY,kpXXXY,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNNX,kpNNNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNXN,kpNNXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXNN,kpNXNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNNN,kpXNNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNTX,kpNNTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNXT,kpNNXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTNX,kpNTNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTXN,kpNTXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXNT,kpNXNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXTN,kpNXTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNNX,kpTNNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNXN,kpTNXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXNN,kpTXNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNNT,kpXNNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNTN,kpXNTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTNN,kpXTNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNNXX,kpNNXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXNX,kpNXNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXXN,kpNXXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNNX,kpXNNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNXN,kpXNXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXNN,kpXXNN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTTX,kpNTTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTXT,kpNTXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXTT,kpNXTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNTX,kpTNTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNXT,kpTNXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTNX,kpTTNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTXN,kpTTXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXNT,kpTXNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXTN,kpTXTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNTT,kpXNTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTNT,kpXTNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTTN,kpXTTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNTXX,kpNTXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXTX,kpNXTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXXT,kpNXXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTNXX,kpTNXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXNX,kpTXNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXXN,kpTXXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNTX,kpXNTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNXT,kpXNXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTNX,kpXTNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTXN,kpXTXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXNT,kpXXNT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXTN,kpXXTN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpNXXX,kpNXXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXNXX,kpXNXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXNX,kpXXNX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXXN,kpXXXN,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTTX,kpTTTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTXT,kpTTXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXTT,kpTXTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTTT,kpXTTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTTXX,kpTTXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXTX,kpTXTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXXT,kpTXXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTTX,kpXTTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTXT,kpXTXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXTT,kpXXTT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpTXXX,kpTXXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXTXX,kpXTXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXTX,kpXXTX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXXT,kpXXXT,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,kpXXXX,kpXXXX,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq,Westminster Waltz 1st Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1SqB,Westminster Waltz 1st Seq B,5.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq1,Westminster Waltz 1st Seq 1,7.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq2,Westminster Waltz 1st Seq 2,8.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq3,Westminster Waltz 1st Seq 3,9.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW1Sq4,Westminster Waltz 1st Seq 4,10.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq,Westminster Waltz 2nd Seq,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2SqB,Westminster Waltz 2nd Seq B,5.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq1,Westminster Waltz 2nd Seq 1,7.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq2,Westminster Waltz 2nd Seq 2,8.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq3,Westminster Waltz 2nd Seq 3,9.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,WW2Sq4,Westminster Waltz 2nd Seq 4,10.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SpEe,Spiral Edge Element,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SpEeB,Spiral Edge Element B,1.15,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SpEe1,Spiral Edge Element 1,3.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SpEe2,Spiral Edge Element 2,3.95,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SpEe3,Spiral Edge Element 3,4.70,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SpEe4,Spiral Edge Element 4,5.45,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CrEe,Crouch Edge Element,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CrEeB,Crouch Edge Element B,1.15,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CrEe1,Crouch Edge Element 1,3.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CrEe2,Crouch Edge Element 2,3.95,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CrEe3,Crouch Edge Element 3,4.70,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,CrEe4,Crouch Edge Element 4,5.45,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeEe,Spread Eagle Edge Element,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeEeB,Spread Eagle Edge Element B,1.15,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeEe1,Spread Eagle Edge Element 1,3.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeEe2,Spread Eagle Edge Element 2,3.95,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeEe3,Spread Eagle Edge Element 3,4.70,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SeEe4,Spread Eagle Edge Element 4,5.45,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,IBEe,Ina Bauer Type Edge Element,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,IBEeB,Ina Bauer Type Edge Element B,1.15,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,IBEe1,Ina Bauer Type Edge Element 1,3.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,IBEe2,Ina Bauer Type Edge Element 2,3.95,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,IBEe3,Ina Bauer Type Edge Element 3,4.70,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,IBEe4,Ina Bauer Type Edge Element 4,5.45,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,DiStB,Diagonal Step Sequence B,4.50,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,DiSt1,Diagonal Step Sequence 1,6.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,DiSt2,Diagonal Step Sequence 2,7.46,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,DiSt3,Diagonal Step Sequence 3,8.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,DiSt4,Diagonal Step Sequence 4,8.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,MiStB,Midline Step Sequence B,4.50,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,MiSt1,Midline Step Sequence 1,6.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,MiSt2,Midline Step Sequence 2,7.46,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,MiSt3,Midline Step Sequence 3,8.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,MiSt4,Midline Step Sequence 4,8.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,CiStB,Circular Step Sequence B,4.50,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,CiSt1,Circular Step Sequence 1,6.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,CiSt2,Circular Step Sequence 2,7.46,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,CiSt3,Circular Step Sequence 3,8.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,CiSt4,Circular Step Sequence 4,8.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,SeStB,Serpentine Step Sequence B,4.50,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,SeSt1,Serpentine Step Sequence 1,6.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,SeSt2,Serpentine Step Sequence 2,7.46,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,SeSt3,Serpentine Step Sequence 3,8.20,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,SeSt4,Serpentine Step Sequence 4,8.96,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTwB,Sequential Twizzles B,2.10,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTw1,Sequential Twizzles 1,5.34,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTw2,Sequential Twizzles 2,5.84,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTw3,Sequential Twizzles 3,6.60,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SqTw4,Sequential Twizzles 4,7.34,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SoTw,Solo Twizzles,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SoTwB,Solo Twizzles B,1.60,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SoTw1,Solo Twizzles 1,4.84,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SoTw2,Solo Twizzles 2,5.34,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SoTw3,Solo Twizzles 3,6.10,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,other,SoTw4,Solo Twizzles 4,6.84,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,OFTB,One Foot Turns Sequence B,1.60,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,OFT1,One Foot Turns Sequence 1,4.84,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,OFT2,One Foot Turns Sequence 2,5.34,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,OFT3,One Foot Turns Sequence 3,6.10,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+ice_dance,step,OFT4,One Foot Turns Sequence 4,6.84,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,jump,1W,Single Waltz,0.20,,-0.10,-0.08,-0.06,-0.04,-0.02,0.02,0.04,0.06,0.08,0.10,из ELM.DBF ФФККР 2026/27
+singles_pairs,choreo,ChSpl,Choreo Spiral,0.00,,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,0.00,из ELM.DBF ФФККР 2026/27
+singles_pairs,choreo,ChSpl1,Choreo Spiral 1,1.50,,-0.75,-0.60,-0.45,-0.30,-0.15,0.15,0.30,0.45,0.60,0.75,из ELM.DBF ФФККР 2026/27
