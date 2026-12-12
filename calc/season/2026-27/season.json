@@ -3,7 +3,8 @@
   "title": "Сезон 2026/27 (ISU + ФФККР)",
   "valid_from": "2026-07-01",
   "elements": [
-    "elements/singles_pairs.csv",
+    "elements/singles.csv",
+    "elements/pairs.csv",
     "elements/ice_dance.csv",
     "elements/synchro.csv"
   ],
@@ -24,7 +25,8 @@
     },
     "combo_goe_from": {
       "_comment": "GOE составного элемента: по самому дорогому прыжку (одиночное/пары) или сумма частей партнёров (танцы: W+M)",
-      "singles_pairs": "highest_base_part",
+      "singles": "highest_base_part",
+      "pairs": "highest_base_part",
       "ice_dance": "sum_of_parts",
       "synchro": "highest_base_part"
     },

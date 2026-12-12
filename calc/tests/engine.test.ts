@@ -6,13 +6,13 @@ import { scoreElement, scoreSegment } from '../src/scoring.ts';
 import { verify } from '../src/verify.ts';
 
 const season = loadSeason(join(import.meta.dirname, '..', 'season', '2026-27'));
-const sp = { discipline: 'singles_pairs' as const };
+const sp = { discipline: 'singles' as const };
 const el = (code: string, judges: (number | null)[] = [], secondHalf = false) =>
   scoreElement(season, { code, judges, secondHalf }, sp);
 
 test('шкала 2026/27: новые стоимости из README ФФККР', () => {
   for (const [code, base] of [['FCSp4', 3.8], ['CCoSp4', 4.2], ['StSq4', 4.1], ['3Lz', 5.9], ['3Lz<', 4.72]] as const) {
-    assert.equal(findElement(season, 'singles_pairs', code)?.base, base, code);
+    assert.equal(findElement(season, 'singles', code)?.base, base, code);
   }
 });
 
@@ -53,7 +53,7 @@ test('неизвестный элемент — ошибка, а не тихий
 });
 
 test('дополнительный элемент: GOE по проценту от базы', () => {
-  const e = elementFromRow({ discipline: 'singles_pairs', category: 'spin', code: 'XSp', base: '1.00', goe_percent: '10' }, 'custom');
+  const e = elementFromRow({ discipline: 'singles', category: 'spin', code: 'XSp', base: '1.00', goe_percent: '10' }, 'custom');
   assert.equal(e.goe[3], 0.3);
   assert.equal(e.goe[-5], -0.5);
 });
@@ -70,7 +70,7 @@ test('танцы: таблица с ключевыми точками и без'
 
 test('верификация 1 юн.: каскад 2+2, в 2Lo+1T тулуп получает «*»', () => {
   const g = season.verification.get('1 jun')!;
-  const v = verify(season, 'singles_pairs', g, ['2Lo+1T', '1A', '2T', '2S', '2F', 'CCoSp2', 'SSp1']);
+  const v = verify(season, 'singles', g, ['2Lo+1T', '1A', '2T', '2S', '2F', 'CCoSp2', 'SSp1']);
   assert.equal(v.elements[0], '2Lo+1T*');
   assert.ok(v.violations.some((x) => x.element === 0 && x.part === 1 && x.invalidated));
   assert.equal(el(v.elements[0]).base, 1.7);
@@ -78,20 +78,20 @@ test('верификация 1 юн.: каскад 2+2, в 2Lo+1T тулуп п�
 
 test('верификация: запрещённый прыжок и отсутствие обязательного', () => {
   const g = season.verification.get('1 jun')!;
-  const v = verify(season, 'singles_pairs', g, ['3T', '2T', '2S', '2F', 'CCoSp2', 'SSp1']);
+  const v = verify(season, 'singles', g, ['3T', '2T', '2S', '2F', 'CCoSp2', 'SSp1']);
   assert.equal(v.elements[0], '3T*');
   assert.ok(v.violations.some((x) => x.type === 'required' && x.rule === 'need axel' && !x.invalidated));
 });
 
 test('верификация: лишний элемент сверх лимита получает «*»', () => {
   const g = season.verification.get('1 jun')!;
-  const v = verify(season, 'singles_pairs', g, ['1A', '2T', '2S', '2F', '2Lo', 'CCoSp2', 'SSp1']);
+  const v = verify(season, 'singles', g, ['1A', '2T', '2S', '2F', '2Lo', 'CCoSp2', 'SSp1']);
   assert.equal(v.elements[4], '2Lo*'); // пятый прыжковый элемент при лимите 4
 });
 
 test('сегмент: TES + PCS − снижения', () => {
   const r = scoreSegment(season, {
-    discipline: 'singles_pairs',
+    discipline: 'singles',
     elements: [{ code: '3Lz', judges: [2, 2, 2, 1, 3] }, { code: 'FCSp4', judges: [0, 0, 0, 0, 0] }],
     components: [{ name: 'Композиция', factor: 1.33, marks: [5, 5.25, 5.5, 4.75, 5] }],
     deductions: [{ name: 'Падение', points: -1 }],
@@ -115,7 +115,7 @@ test('3 судьи — без усечения', () => {
 
 test('бонус второй половины: только последние прыжковые элементы', () => {
   const r = scoreSegment(season, {
-    discipline: 'singles_pairs', segmentType: 'SP', components: [],
+    discipline: 'singles', segmentType: 'SP', components: [],
     elements: [
       { code: '2A', judges: [], secondHalf: true },
       { code: 'FCSp4', judges: [], secondHalf: true },
@@ -134,7 +134,7 @@ test('танцы: GOE элемента W+M — сумма частей', () => {
 
 test('коэффициент сегмента (паттерн-танец ×0.5)', () => {
   const r = scoreSegment(season, {
-    discipline: 'singles_pairs', segmentFactor: 0.5, components: [],
+    discipline: 'singles', segmentFactor: 0.5, components: [],
     elements: [{ code: '3Lz', judges: [] }],
   });
   assert.equal(r.total, 2.95);

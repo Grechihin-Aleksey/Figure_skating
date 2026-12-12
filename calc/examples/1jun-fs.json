@@ -1,6 +1,6 @@
 {
   "_comment": "Пример: произвольная программа, 1 юношеский разряд. Судей 3. Элементы — как вводит техническая бригада.",
-  "discipline": "singles_pairs",
+  "discipline": "singles",
   "segmentType": "FS",
   "verification": "1 jun",
   "elements": [

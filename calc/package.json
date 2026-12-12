@@ -1,6 +1,6 @@
 {
   "name": "ffkkr-calc",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "private": true,
   "type": "module",
   "description": "Калк ФФККР: движок подсчёта и пакет сезона",
@@ -11,6 +11,15 @@
     "test": "node --test tests/*.test.ts",
     "recalc": "node tools/recalc-isucalcfs.ts",
     "score": "node tools/score.ts",
-    "guide": "node docs/guide/build-pdf.mjs"
-  }
+    "guide": "node docs/guide/build-pdf.mjs",
+    "start": "node src/server/cli.ts",
+    "app": "electron ."
+  },
+  "dependencies": {
+    "pdfjs-dist": "^6.5.438"
+  },
+  "devDependencies": {
+    "electron": "^45.7.0"
+  },
+  "main": "app/main.mjs"
 }

@@ -1,0 +1,539 @@
+// Интерфейс калка ФФККР. Обычный JS без сборки: страница общается с сервером через /api.
+
+// ---------- помощники ----------
+const $ = (s, el = document) => el.querySelector(s);
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs ?? {})) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'class') el.className = v;
+    else if (k === 'value') el.value = v;
+    else if (k === 'checked') el.checked = !!v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const c of kids.flat(Infinity)) if (c !== null && c !== undefined && c !== false) el.append(c instanceof Node ? c : String(c));
+  return el;
+}
+async function api(method, path, body, raw = false) {
+  const r = await fetch('/api/' + path, {
+    method, body: raw ? body : body === undefined ? undefined : JSON.stringify(body),
+    headers: raw ? { 'content-type': 'application/octet-stream' } : { 'content-type': 'application/json' },
+  });
+  const v = await r.json();
+  if (!r.ok) throw new Error(v.error ?? r.statusText);
+  return v;
+}
+let toastTimer;
+function toast(msg, err = false) {
+  const t = $('#toast');
+  t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
+  clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.className = ''), err ? 6000 : 2500);
+}
+const fmt = (x) => (typeof x === 'number' ? x.toFixed(2) : x ?? '');
+const save = (k, v) => localStorage.setItem('calc.' + k, JSON.stringify(v));
+const load = (k, d) => { try { return JSON.parse(localStorage.getItem('calc.' + k)) ?? d; } catch { return d; } };
+function download(name, text, type = 'application/json') {
+  const a = h('a', { href: URL.createObjectURL(new Blob([text], { type })), download: name });
+  document.body.append(a); a.click(); a.remove();
+}
+function pickFile(accept) {
+  return new Promise((res) => { const i = h('input', { type: 'file', accept, onchange: () => res(i.files[0]) }); i.click(); });
+}
+
+const DISC = { singles: 'Одиночное катание', pairs: 'Парное катание', ice_dance: 'Танцы на льду', synchro: 'Синхронное катание' };
+const GOE = ['goe-5', 'goe-4', 'goe-3', 'goe-2', 'goe-1', 'goe+1', 'goe+2', 'goe+3', 'goe+4', 'goe+5'];
+const CATEGORY = {
+  jump: 'прыжок', spin: 'вращение', step: 'дорожка', choreo: 'хорео', twist: 'подкрутка', throw: 'выброс', lift: 'поддержка',
+  death_spiral: 'тодес', pair_spin: 'парное вращение', pivot: 'обводка', pattern_kp: 'паттерн (ключ. точки)', pattern: 'паттерн',
+  dance: 'танцевальный элемент', other: 'другое',
+};
+const catName = (c) => CATEGORY[c] ?? c;
+const SEGMENTS = { SP: 'Короткая программа', FS: 'Произвольная программа', RD: 'Ритм-танец', FD: 'Произвольный танец', PD: 'Паттерн-танец' };
+// Дисциплина в файлах верификации (из ISUCalcFS там «singles») -> дисциплина программы
+const groupDisc = (g) => ({ singles: 'singles', pairs: 'pairs', dance: 'ice_dance', ice_dance: 'ice_dance', synchro: 'synchro' })[g.discipline] ?? g.discipline;
+
+// ---------- состояние ----------
+const S = { seasons: [], id: null, info: null, page: load('page', 'score') };
+
+async function loadSeasonInfo() {
+  S.info = await api('GET', 'season/' + S.id);
+  S.codes = {};
+  for (const d of Object.keys(DISC)) {
+    const all = [...S.info.elements[d], ...S.info.custom.filter((r) => r.discipline === d)];
+    S.codes[d] = [...new Set(all.map((r) => r.code))];
+  }
+}
+
+async function init() {
+  S.seasons = await api('GET', 'seasons');
+  const sel = $('#season');
+  const fill = () => { sel.replaceChildren(...S.seasons.map((s) => h('option', { value: s.id }, s.title || s.id))); sel.value = S.id; };
+  S.id = S.seasons.some((s) => s.id === load('season')) ? load('season') : S.seasons[0]?.id;
+  fill();
+  sel.onchange = async () => { S.id = sel.value; save('season', S.id); await loadSeasonInfo(); render(); };
+  S.refreshSeasons = async (id) => { S.seasons = await api('GET', 'seasons'); if (id) S.id = id; save('season', S.id); fill(); await loadSeasonInfo(); };
+  for (const b of $('#nav').children) b.onclick = () => { S.page = b.dataset.page; save('page', S.page); render(); };
+  await loadSeasonInfo();
+  render();
+}
+
+function render() {
+  for (const b of $('#nav').children) b.classList.toggle('active', b.dataset.page === S.page);
+  const main = $('#main');
+  main.replaceChildren();
+  ({ score: pageScore, elements: pageElements, verification: pageVerification, seasons: pageSeasons, recalc: pageRecalc })[S.page](main);
+}
+
+// ---------- Подсчёт ----------
+function newPerformance(n = 5) {
+  return {
+    name: '', discipline: 'singles', segmentType: 'FS', verification: '', judges: n,
+    elements: Array.from({ length: 7 }, () => ({ code: '', judges: Array(n).fill(0), secondHalf: false })),
+    components: [
+      { name: 'Композиция', factor: 1, marks: Array(n).fill(null) },
+      { name: 'Представление', factor: 1, marks: Array(n).fill(null) },
+      { name: 'Мастерство катания', factor: 1, marks: Array(n).fill(null) },
+    ],
+    deductions: [{ name: 'Падения', points: 0 }],
+  };
+}
+
+function pageScore(main) {
+  const P = load('perf', null) ?? newPerformance();
+  const persist = () => save('perf', P);
+  const resize = (n) => {
+    n = Math.max(1, Math.min(15, n | 0));
+    const fit = (a, fill) => (a.length > n ? a.slice(0, n) : [...a, ...Array(n - a.length).fill(fill)]);
+    P.judges = n;
+    P.elements.forEach((e) => (e.judges = fit(e.judges, 0)));
+    P.components.forEach((c) => (c.marks = fit(c.marks, null)));
+  };
+  const groups = () => S.info.verification.filter((g) => groupDisc(g) === P.discipline);
+  const out = h('div');
+
+  const draw = () => {
+    persist();
+    const dl = h('datalist', { id: 'codes' }, (S.codes[P.discipline] ?? []).map((c) => h('option', { value: c })));
+    const judgesHead = Array.from({ length: P.judges }, (_, i) => h('th', { class: 'n' }, 'С' + (i + 1)));
+    const elRows = P.elements.map((e, i) => h('tr', {},
+      h('td', {}, i + 1),
+      h('td', {}, h('input', { class: 'code', list: 'codes', value: e.code, placeholder: 'например 3Lz+3T', oninput: (ev) => { e.code = ev.target.value.trim(); persist(); } })),
+      h('td', { title: 'Вторая половина программы' }, h('input', { type: 'checkbox', checked: e.secondHalf, onchange: (ev) => { e.secondHalf = ev.target.checked; persist(); } })),
+      e.judges.map((g, j) => h('td', {}, h('input', { class: 'goe', type: 'number', min: -5, max: 5, step: 1, value: g ?? '', oninput: (ev) => { e.judges[j] = ev.target.value === '' ? null : Number(ev.target.value); persist(); } }))),
+      h('td', {}, h('button', { class: 'x', title: 'Удалить', onclick: () => { P.elements.splice(i, 1); draw(); } }, '✕')),
+    ));
+    const compRows = P.components.map((c, i) => h('tr', {},
+      h('td', {}, h('input', { value: c.name, oninput: (ev) => { c.name = ev.target.value; persist(); } })),
+      h('td', {}, h('input', { class: 'num', type: 'number', step: 0.01, value: c.factor, oninput: (ev) => { c.factor = Number(ev.target.value); persist(); } })),
+      c.marks.map((m, j) => h('td', {}, h('input', { class: 'mark', type: 'number', min: 0, max: 10, step: 0.25, value: m ?? '', oninput: (ev) => { c.marks[j] = ev.target.value === '' ? null : Number(ev.target.value); persist(); } }))),
+      h('td', {}, h('button', { class: 'x', onclick: () => { P.components.splice(i, 1); draw(); } }, '✕')),
+    ));
+    const dedRows = P.deductions.map((d, i) => h('div', { class: 'row', style: 'margin-bottom:4px' },
+      h('input', { value: d.name, oninput: (ev) => { d.name = ev.target.value; persist(); } }),
+      h('input', { class: 'num', type: 'number', step: 0.5, value: d.points, oninput: (ev) => { d.points = Number(ev.target.value); persist(); } }),
+      h('button', { class: 'x', onclick: () => { P.deductions.splice(i, 1); draw(); } }, '✕')));
+    const vsel = h('select', { onchange: (ev) => { P.verification = ev.target.value; persist(); } },
+      h('option', { value: '' }, '— без проверки —'),
+      groups().map((g) => h('option', { value: g.name }, `${g.name} (${g.segment})`)));
+    vsel.value = P.verification;
+
+    out.replaceChildren(
+      h('h1', {}, 'Подсчёт выступления'),
+      h('p', { class: 'hint' }, 'Введите элементы, как их называет техническая бригада, и оценки судей. Программа проверит содержание по разряду и посчитает протокол.'),
+      h('div', { class: 'card noprint' },
+        h('div', { class: 'row' },
+          h('label', { class: 'f' }, 'Спортсмен / заметка', h('input', { value: P.name, style: 'width:220px', oninput: (ev) => { P.name = ev.target.value; persist(); } })),
+          h('label', { class: 'f' }, 'Дисциплина', sel(DISC, P.discipline, (v) => { P.discipline = v; P.verification = ''; draw(); })),
+          h('label', { class: 'f' }, 'Программа', sel(SEGMENTS, P.segmentType, (v) => { P.segmentType = v; draw(); })),
+          h('label', { class: 'f' }, 'Разряд (верификация)', vsel),
+          h('label', { class: 'f' }, 'Судей', h('input', { class: 'num', type: 'number', min: 1, max: 15, value: P.judges, onchange: (ev) => { resize(Number(ev.target.value)); draw(); } })),
+        ),
+        h('h2', {}, 'Элементы'), dl,
+        h('table', { class: 't fit' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Элемент'), h('th', { title: 'Вторая половина' }, '2-я пол.'), judgesHead, h('th', {})), elRows),
+        h('div', { class: 'row', style: 'margin-top:6px' }, h('button', { class: 'btn', onclick: () => { P.elements.push({ code: '', judges: Array(P.judges).fill(0), secondHalf: false }); draw(); } }, '+ элемент')),
+        h('div', { class: 'grid2' },
+          h('div', {}, h('h2', {}, 'Компоненты'),
+            h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Компонент'), h('th', {}, 'Коэфф.'), judgesHead.map((x) => x.cloneNode(true)), h('th', {})), compRows),
+            h('button', { class: 'btn', style: 'margin-top:6px', onclick: () => { P.components.push({ name: '', factor: 1, marks: Array(P.judges).fill(null) }); draw(); } }, '+ компонент')),
+          h('div', {}, h('h2', {}, 'Снижения (баллы, со знаком минус)'), dedRows,
+            h('button', { class: 'btn', onclick: () => { P.deductions.push({ name: '', points: -1 }); draw(); } }, '+ снижение'))),
+        h('div', { class: 'row', style: 'margin-top:14px' },
+          h('button', { class: 'btn primary', onclick: calc }, 'Посчитать'),
+          h('button', { class: 'btn', onclick: () => download((P.name || 'выступление') + '.json', JSON.stringify(P, null, 2)) }, 'Сохранить в файл'),
+          h('button', { class: 'btn', onclick: async () => { const f = await pickFile('.json'); if (!f) return; Object.assign(P, fromFile(JSON.parse(await f.text()))); draw(); } }, 'Открыть файл'),
+          h('button', { class: 'btn danger', onclick: () => { Object.assign(P, newPerformance(P.judges), { discipline: P.discipline, segmentType: P.segmentType, verification: P.verification }); draw(); } }, 'Очистить')),
+      ),
+      h('div', { id: 'protocol' }),
+    );
+  };
+  // файл из examples/ или старого формата
+  const fromFile = (v) => {
+    const n = v.judges ?? v.elements?.[0]?.judges?.length ?? 5;
+    return { ...newPerformance(n), ...v, discipline: v.discipline === 'singles_pairs' ? 'singles' : v.discipline, judges: n,
+      components: (v.components ?? []).map((c) => ({ ...c, marks: c.marks.length < n ? [...c.marks, ...Array(n - c.marks.length).fill(null)] : c.marks })) };
+  };
+  async function calc() {
+    const input = {
+      discipline: P.discipline, segmentType: P.segmentType, verification: P.verification || undefined,
+      elements: P.elements.filter((e) => e.code).map((e) => ({ code: e.code, judges: e.judges, secondHalf: e.secondHalf })),
+      components: P.components.filter((c) => c.name && c.marks.some((m) => m !== null)),
+      deductions: P.deductions.filter((d) => d.points),
+    };
+    try { protocol(await api('POST', `season/${S.id}/score`, input), input); } catch (e) { toast(e.message, true); }
+  }
+  function protocol(r, input) {
+    const res = r.result;
+    const box = $('#protocol');
+    box.replaceChildren(h('div', { class: 'card protocol' },
+      h('div', { class: 'row', style: 'justify-content:space-between' },
+        h('div', {}, h('h1', {}, P.name || 'Протокол'), h('div', { class: 'muted' }, `${DISC[P.discipline]} · ${SEGMENTS[P.segmentType] ?? P.segmentType}${P.verification ? ' · ' + P.verification : ''} · ${S.info.config.title}`)),
+        h('button', { class: 'btn noprint', onclick: () => window.print() }, 'Печать')),
+      input.verification ? h('div', { style: 'margin:8px 0' }, r.violations.length
+        ? r.violations.map((v) => h('div', { class: 'violation' }, `${v.invalidated ? '* ' : '! '}${v.element !== undefined ? `элемент ${v.element + 1}: ` : ''}${v.message}`))
+        : h('div', { class: 'ok' }, '✓ Содержание программы соответствует разряду')) : null,
+      h('table', { class: 't', style: 'margin-top:8px' },
+        h('tr', {}, h('th', {}, '№'), h('th', {}, 'Элемент'), h('th', {}, 'Инфо'), h('th', { class: 'n' }, 'База'), h('th', { class: 'n' }, 'GOE'),
+          Array.from({ length: P.judges }, (_, i) => h('th', { class: 'n' }, 'С' + (i + 1))), h('th', { class: 'n' }, 'Оценка')),
+        res.elements.map((e, i) => h('tr', {},
+          h('td', {}, i + 1), h('td', { class: e.code.includes('*') ? 'inv' : '' }, e.code),
+          h('td', {}, e.factors.filter((f) => f.startsWith('x')).length ? 'x' : ''),
+          h('td', { class: 'n' }, fmt(e.base)), h('td', { class: 'n' }, fmt(e.goe)),
+          input.elements[i].judges.map((g) => h('td', { class: 'n' }, g === null ? '' : g > 0 ? '+' + g : g)),
+          h('td', { class: 'n' }, h('b', {}, fmt(e.score))))),
+        h('tr', {}, h('td', { colspan: 5 + P.judges }, h('b', {}, 'Техника (TES)')), h('td', { class: 'n' }, h('b', {}, fmt(res.tes))))),
+      res.components.length ? h('table', { class: 't', style: 'margin-top:10px' },
+        h('tr', {}, h('th', {}, 'Компонент'), h('th', { class: 'n' }, 'Коэфф.'), h('th', { class: 'n' }, 'Среднее'), h('th', { class: 'n' }, 'Баллы')),
+        res.components.map((c) => h('tr', {}, h('td', {}, c.name), h('td', { class: 'n' }, c.factor), h('td', { class: 'n' }, fmt(c.mean)), h('td', { class: 'n' }, fmt(c.score)))),
+        h('tr', {}, h('td', { colspan: 3 }, h('b', {}, 'Компоненты (PCS)')), h('td', { class: 'n' }, h('b', {}, fmt(res.pcs))))) : null,
+      h('div', { class: 'row', style: 'margin-top:12px;justify-content:flex-end;gap:24px' },
+        h('div', {}, 'Снижения: ', h('b', {}, fmt(-res.deductions))),
+        h('div', { class: 'total' }, 'ИТОГО: ', fmt(res.total))),
+      res.errors.length ? h('div', { style: 'margin-top:8px' }, res.errors.map((e) => h('div', { class: 'violation' }, e))) : null,
+    ));
+    box.scrollIntoView({ behavior: 'smooth' });
+  }
+  draw();
+  main.append(out);
+}
+
+function sel(options, value, onchange) {
+  const s = h('select', { onchange: (ev) => onchange(ev.target.value) }, Object.entries(options).map(([k, v]) => h('option', { value: k }, v)));
+  s.value = value;
+  return s;
+}
+
+// ---------- Элементы ----------
+function pageElements(main) {
+  const st = load('elements', { disc: 'singles', source: 'all', q: '', cat: '' });
+  const info = S.info;
+  let dirtySov = new Set();
+  let dirtyCustom = false;
+  const out = h('div');
+
+  const draw = () => {
+    save('elements', st);
+    const d = st.disc;
+    const sov = info.elements[d].map((r) => ({ r, custom: false }));
+    const custom = info.custom.filter((r) => r.discipline === d).map((r) => ({ r, custom: true }));
+    const cats = [...new Set([...sov, ...custom].map((x) => x.r.category))];
+    const q = st.q.toLowerCase();
+    const rows = [...(st.source !== 'custom' ? sov : []), ...(st.source !== 'sov' ? custom : [])]
+      .filter((x) => (!st.cat || x.r.category === st.cat) && (!q || x.r.code.toLowerCase().includes(q) || (x.r.name ?? '').toLowerCase().includes(q)));
+    const shown = rows.slice(0, 400);
+    const mark = (x) => { if (x.custom) dirtyCustom = true; else dirtySov.add(d); saveBtn.disabled = false; };
+    const cell = (x, k) => h('input', { class: 'cell', value: x.r[k] ?? '', oninput: (ev) => { x.r[k] = ev.target.value.replace(',', '.'); mark(x); } });
+    const saveBtn = h('button', { class: 'btn primary', disabled: !dirtySov.size && !dirtyCustom, onclick: saveAll }, 'Сохранить изменения');
+
+    out.replaceChildren(
+      h('h1', {}, 'Элементы и стоимости'),
+      h('p', { class: 'hint' }, 'Шкала ISU загружается из PDF (раздел «Сезоны»). Свои элементы ФФККР со своей стоимостью добавляются здесь. Пустые колонки GOE у своих элементов считаются автоматически: «% GOE» от базы за каждую ступень.'),
+      h('div', { class: 'tabs' }, Object.entries(DISC).map(([k, v]) => h('button', { class: k === d ? 'active' : '', onclick: () => { st.disc = k; st.cat = ''; draw(); } },
+        `${v} (${info.elements[k].length + info.custom.filter((r) => r.discipline === k).length})`))),
+      h('div', { class: 'card' },
+        h('div', { class: 'row' },
+          h('label', { class: 'f' }, 'Поиск по коду или названию', h('input', { value: st.q, placeholder: '3Lz, Death Spiral…', oninput: (ev) => { st.q = ev.target.value; draw(); const i = $('input', out); i.focus(); i.setSelectionRange(i.value.length, i.value.length); } })),
+          h('label', { class: 'f' }, 'Тип', sel({ '': 'все', ...Object.fromEntries(cats.map((c) => [c, catName(c)])) }, st.cat, (v) => { st.cat = v; draw(); })),
+          h('label', { class: 'f' }, 'Откуда', sel({ all: 'все', sov: 'шкала ISU', custom: 'свои элементы' }, st.source, (v) => { st.source = v; draw(); })),
+          h('div', { style: 'flex:1' }),
+          saveBtn,
+        ),
+        addForm(d),
+      ),
+      h('div', { class: 'muted', style: 'margin:4px 0' }, `Показано ${shown.length} из ${rows.length}` + (rows.length > shown.length ? '. Уточните поиск, чтобы увидеть остальные.' : '')),
+      h('div', { class: 'scroll' }, h('table', { class: 't' },
+        h('tr', {}, h('th', {}, 'Код'), h('th', {}, 'Название'), h('th', {}, 'Тип'), h('th', { class: 'n' }, 'База'), h('th', { class: 'n' }, '% GOE'),
+          GOE.map((g) => h('th', { class: 'n' }, g.slice(3))), h('th', {}, '')),
+        shown.map((x) => h('tr', { class: x.custom ? 'custom' : '' },
+          h('td', {}, h('b', {}, x.r.code), ' ', x.custom ? h('span', { class: 'badge custom' }, 'свой') : null),
+          h('td', {}, x.custom ? h('input', { class: 'wide', value: x.r.name, oninput: (ev) => { x.r.name = ev.target.value; mark(x); } }) : x.r.name || h('span', { class: 'muted' }, x.r.group || x.r.section)),
+          h('td', {}, catName(x.r.category)),
+          h('td', { class: 'n' }, cell(x, 'base')),
+          h('td', { class: 'n' }, x.custom ? cell(x, 'goe_percent') : ''),
+          GOE.map((g) => h('td', { class: 'n' }, cell(x, g))),
+          h('td', {}, x.custom ? h('button', { class: 'x', title: 'Удалить свой элемент', onclick: () => { info.custom.splice(info.custom.indexOf(x.r), 1); mark(x); draw(); } }, '✕') : null),
+        )))),
+    );
+  };
+
+  const addForm = (d) => {
+    const f = { code: '', name: '', category: 'other', base: '', goe_percent: '10' };
+    const cats = Object.fromEntries(Object.entries(CATEGORY).filter(([k]) => !k.startsWith('pattern') && k !== 'dance' || d === 'ice_dance'));
+    return h('details', { style: 'margin-top:10px' }, h('summary', {}, h('b', {}, '+ Добавить свой элемент')),
+      h('div', { class: 'row', style: 'margin-top:8px' },
+        h('label', { class: 'f' }, 'Код', h('input', { class: 'code', oninput: (ev) => (f.code = ev.target.value.trim()) })),
+        h('label', { class: 'f' }, 'Название', h('input', { style: 'width:260px', oninput: (ev) => (f.name = ev.target.value) })),
+        h('label', { class: 'f' }, 'Тип (для верификации)', sel(cats, f.category, (v) => (f.category = v))),
+        h('label', { class: 'f' }, 'Базовая стоимость', h('input', { class: 'num', oninput: (ev) => (f.base = ev.target.value.replace(',', '.')) })),
+        h('label', { class: 'f' }, '% GOE за ступень', h('input', { class: 'num', value: f.goe_percent, oninput: (ev) => (f.goe_percent = ev.target.value) })),
+        h('button', { class: 'btn primary', onclick: () => {
+          if (!f.code || f.base === '' || isNaN(Number(f.base))) return toast('Укажите код и базовую стоимость', true);
+          if (S.codes[d].includes(f.code) && !confirm(`Элемент ${f.code} уже есть. Свой элемент заменит его стоимость. Продолжить?`)) return;
+          info.custom.push({ discipline: d, category: f.category, code: f.code, name: f.name, base: Number(f.base).toFixed(2), goe_percent: f.goe_percent, comment: 'добавлен в интерфейсе' });
+          dirtyCustom = true; st.source = 'custom'; st.q = f.code; draw();
+          toast('Элемент добавлен. Нажмите «Сохранить изменения».');
+        } }, 'Добавить')));
+  };
+
+  async function saveAll() {
+    try {
+      for (const d of dirtySov) await api('PUT', `season/${S.id}/elements/${d}`, { rows: info.elements[d] });
+      if (dirtyCustom) await api('PUT', `season/${S.id}/custom`, { rows: info.custom });
+      dirtySov = new Set(); dirtyCustom = false;
+      await loadSeasonInfo();
+      toast('Сохранено');
+      render();
+    } catch (e) { toast(e.message, true); }
+  }
+  draw();
+  main.append(out);
+}
+
+// ---------- Верификация ----------
+const RULES = {
+  required: { name: 'Обязательный элемент', desc: 'В программе должен быть хотя бы min элементов из списка.', fields: ['element_types', 'elements', 'match', 'min'] },
+  forbidden: { name: 'Запрещённые элементы', desc: 'Элементы из списка получают «*» (не засчитываются).', fields: ['element_types', 'elements', 'match'] },
+  allowed_only: { name: 'Разрешены только', desc: 'Элементы этого типа, которых нет в списке, получают «*».', fields: ['element_types', 'elements', 'match'] },
+  max_elements: { name: 'Не больше N элементов', desc: 'Лишние элементы этого типа (сверх max) получают «*».', fields: ['element_types', 'elements', 'match', 'max'] },
+  jump_rotations: { name: 'Обороты прыжков', desc: 'Прыжки с числом оборотов вне min–max получают «*». Например, каскад 2+2 в 1 юн.: 1T в 2Lo+1T не засчитывается.', fields: ['scope', 'min_rotations', 'max_rotations'] },
+  max_jumps_in_combination: { name: 'Прыжков в каскаде', desc: 'В каскаде не больше max прыжков, лишние получают «*».', fields: ['max'] },
+  max_repeats: { name: 'Повторы прыжка', desc: 'Один прыжок не больше max раз.', fields: ['element_types', 'elements', 'max', 'scope'] },
+  max_combinations_with_jumps: { name: 'Каскадов из N прыжков', desc: 'Не больше max каскадов, в которых jumps и более прыжков.', fields: ['max', 'jumps'] },
+};
+const FIELD = {
+  element_types: 'Типы элементов (через запятую): jump, solo_jump, combination, sequence, spin, step, choreo, lift…',
+  elements: 'Коды элементов (через запятую)', match: 'Сравнение кодов', min: 'min', max: 'max', jumps: 'прыжков в каскаде',
+  scope: 'Где', min_rotations: 'мин. оборотов', max_rotations: 'макс. оборотов',
+};
+
+function pageVerification(main) {
+  const st = load('verif', { file: null, disc: 'singles' });
+  const groups = S.info.verification;
+  let dirty = false;
+  const out = h('div');
+  const draw = () => {
+    save('verif', st);
+    const list = groups.filter((g) => groupDisc(g) === st.disc);
+    const g = groups.find((x) => x.file === st.file && groupDisc(x) === st.disc) ?? list[0];
+    if (g) st.file = g.file;
+    const touch = () => { dirty = true; saveBtn.disabled = false; };
+    const saveBtn = h('button', { class: 'btn primary', disabled: !dirty, onclick: async () => {
+      try { await api('PUT', `season/${S.id}/verification/${encodeURIComponent(g.file)}`, { group: g }); dirty = false; toast('Сохранено'); draw(); } catch (e) { toast(e.message, true); }
+    } }, 'Сохранить');
+    const ruleBox = (r, i) => {
+      const meta = RULES[r.type] ?? { name: r.type, desc: '', fields: Object.keys(r).filter((k) => !['name', 'type', 'comment', 'review'].includes(k)) };
+      const input = (k) => {
+        if (k === 'match') return sel({ exact: 'точно (CCoSp4)', family: 'любой уровень (CCoSp)' }, r.match ?? 'exact', (v) => { r.match = v; touch(); });
+        if (k === 'scope') return sel({ program: 'вся программа', combination: 'в каскадах', solo: 'сольные прыжки', all: 'все прыжки' }, r.scope ?? 'program', (v) => { r.scope = v; touch(); });
+        if (k === 'element_types' || k === 'elements')
+          return h('input', { style: `width:${k === 'elements' ? 420 : 260}px`, value: (r[k] ?? []).join(', '), oninput: (ev) => { const v = ev.target.value.split(/[,;\s]+/).filter(Boolean); if (v.length) r[k] = v; else delete r[k]; touch(); } });
+        return h('input', { class: 'num', type: 'number', value: r[k] ?? '', oninput: (ev) => { if (ev.target.value === '') delete r[k]; else r[k] = Number(ev.target.value); touch(); } });
+      };
+      return h('div', { class: 'rule' + (r.review ? ' review' : '') },
+        h('div', { class: 'head' }, h('span', { class: 'badge' }, meta.name),
+          h('input', { class: 'name', value: r.name, oninput: (ev) => { r.name = ev.target.value; touch(); } }),
+          h('button', { class: 'x', title: 'Удалить правило', onclick: () => { g.rules.splice(i, 1); touch(); draw(); } }, '✕')),
+        h('div', { class: 'desc' }, meta.desc),
+        h('div', { class: 'row' }, meta.fields.map((k) => h('label', { class: 'f' }, FIELD[k] ?? k, input(k)))),
+        r.review ? h('div', { class: 'row', style: 'margin-top:6px' }, h('span', { class: 'badge warn' }, 'проверить'), h('span', { class: 'muted' }, r.review),
+          h('button', { class: 'btn', onclick: () => { delete r.review; touch(); draw(); } }, 'Проверено')) : null,
+        r.comment ? h('div', { class: 'muted', style: 'margin-top:4px' }, r.comment) : null,
+      );
+    };
+    const newRule = h('select', {}, Object.entries(RULES).map(([k, v]) => h('option', { value: k }, v.name)));
+    out.replaceChildren(
+      h('h1', {}, 'Верификация по разрядам'),
+      h('p', { class: 'hint' }, 'Содержание программ на сезон: что обязательно, что разрешено, что запрещено. Элемент, нарушающий правило, получает «*» и не засчитывается.'),
+      h('div', { class: 'tabs' }, Object.entries(DISC).map(([k, v]) => h('button', { class: k === st.disc ? 'active' : '', onclick: () => { st.disc = k; st.file = null; draw(); } }, `${v} (${groups.filter((x) => groupDisc(x) === k).length})`))),
+      h('div', { class: 'cols' },
+        h('div', {},
+          h('div', { class: 'list' }, list.map((x) => h('div', { class: x === g ? 'active' : '', onclick: () => {
+            if (dirty && !confirm('Есть несохранённые изменения. Перейти без сохранения?')) return;
+            dirty = false; st.file = x.file; draw();
+          } }, x.name, h('small', {}, `${SEGMENTS[x.segment] ?? x.segment} · правил: ${x.rules.length}`)))),
+          h('button', { class: 'btn', style: 'margin-top:8px;width:100%', onclick: async () => {
+            const name = prompt('Название разряда (например «2 юн», «КМС»)'); if (!name) return;
+            const seg = prompt('Программа: SP — короткая, FS — произвольная', 'FS') ?? 'FS';
+            const file = name.replace(/[^\wа-яё\- ]/gi, '_') + '_' + seg + '.json';
+            const ng = { file, name, discipline: st.disc, segment: seg.toUpperCase(), rules: g ? structuredClone(g.rules) : [] };
+            try { await api('PUT', `season/${S.id}/verification/${encodeURIComponent(file)}`, { group: ng }); await loadSeasonInfo(); st.file = file; render(); toast(g ? `Создан разряд, правила скопированы из «${g.name}»` : 'Создан разряд'); } catch (e) { toast(e.message, true); }
+          } }, '+ Новый разряд (копия выбранного)')),
+        g ? h('div', {},
+          h('div', { class: 'card' },
+            h('div', { class: 'row' },
+              h('label', { class: 'f' }, 'Название разряда', h('input', { value: g.name, oninput: (ev) => { g.name = ev.target.value; touch(); } })),
+              h('label', { class: 'f' }, 'Программа', sel(SEGMENTS, g.segment, (v) => { g.segment = v; touch(); })),
+              h('div', { style: 'flex:1' }), saveBtn,
+              h('button', { class: 'btn danger', onclick: async () => {
+                if (!confirm(`Удалить разряд «${g.name}»?`)) return;
+                try { await api('DELETE', `season/${S.id}/verification/${encodeURIComponent(g.file)}`); await loadSeasonInfo(); st.file = null; render(); } catch (e) { toast(e.message, true); }
+              } }, 'Удалить разряд'))),
+          g.rules.map(ruleBox),
+          h('div', { class: 'row card' }, h('label', { class: 'f' }, 'Новое правило', newRule),
+            h('button', { class: 'btn', onclick: () => { g.rules.push({ name: RULES[newRule.value].name, type: newRule.value }); touch(); draw(); } }, '+ Добавить правило')),
+        ) : h('div', { class: 'card' }, 'Для этой дисциплины разрядов пока нет. Нажмите «Новый разряд».'),
+      ),
+    );
+  };
+  draw();
+  main.append(out);
+}
+
+// ---------- Сезоны ----------
+function pageSeasons(main) {
+  const cfg = structuredClone(S.info.config);
+  const sc = cfg.scoring;
+  const out = h('div');
+  const num = (obj, k, step = 0.01) => h('input', { class: 'num', type: 'number', step, value: obj[k], oninput: (ev) => (obj[k] = Number(ev.target.value)) });
+  const cf = Object.entries(cfg.component_factors ?? {}).filter(([k]) => !k.startsWith('_'));
+  const CF_NAMES = { singles_men: 'Одиночное, мужчины', singles_women: 'Одиночное, женщины', pairs: 'Пары' };
+
+  // мастер нового сезона
+  const W = { id: nextId(S.id), title: '', valid_from: '', from: S.id, tables: {}, files: [] };
+  const wiz = h('div');
+  const drawWiz = () => {
+    const base = S.info;
+    const diffs = Object.entries(W.tables).map(([d, rows]) => {
+      // в танцах один код бывает в двух таблицах (с ключевыми точками и без), поэтому ключ — категория + код
+      const key = (r) => r.category + ':' + r.code;
+      const old = new Map([...base.elements[d]].map((r) => [key(r), r]));
+      const neu = new Map(rows.map((r) => [key(r), r]));
+      const changed = [], added = [], removed = [];
+      for (const r of rows) { const o = old.get(key(r)); if (!o) added.push(r); else if (['base', ...GOE].some((k) => Number(o[k]) !== Number(r[k]))) changed.push([o, r]); }
+      for (const [c, o] of old) if (!neu.has(c)) removed.push(o);
+      return { d, rows, changed, added, removed };
+    });
+    wiz.replaceChildren(
+      h('div', { class: 'row' },
+        h('label', { class: 'f' }, 'Папка сезона', h('input', { value: W.id, style: 'width:100px', oninput: (ev) => (W.id = ev.target.value.trim()) })),
+        h('label', { class: 'f' }, 'Название', h('input', { value: W.title, placeholder: `Сезон ${W.id.replace('-', '/')}`, style: 'width:260px', oninput: (ev) => (W.title = ev.target.value) })),
+        h('label', { class: 'f' }, 'Действует с', h('input', { type: 'date', value: W.valid_from, oninput: (ev) => (W.valid_from = ev.target.value) })),
+        h('label', { class: 'f' }, 'Взять верификацию, свои элементы и коэффициенты из', sel(Object.fromEntries(S.seasons.map((s) => [s.id, s.title || s.id])), W.from, (v) => (W.from = v)))),
+      h('h2', {}, 'Шаг 1. Загрузите PDF со стоимостями элементов'),
+      h('p', { class: 'hint' }, 'Таблицы ISU/ФФККР «Шкала стоимости элементов»: одиночное и парное (одна таблица), танцы, синхронное. Можно загрузить одну или несколько. Для дисциплин без нового PDF стоимости останутся прежними.'),
+      dropZone(async (files) => {
+        for (const f of files) {
+          try {
+            toast(`Читаю ${f.name}…`);
+            const r = await api('POST', 'import-pdf', await f.arrayBuffer(), true);
+            Object.assign(W.tables, r.byDiscipline);
+            W.files.push(`${f.name}: ${Object.entries(r.byDiscipline).map(([d, rows]) => `${DISC[d]} — ${rows.length}`).join(', ')}`);
+          } catch (e) { toast(`${f.name}: ${e.message}`, true); }
+        }
+        drawWiz();
+      }),
+      W.files.length ? h('ul', {}, W.files.map((f) => h('li', {}, f))) : null,
+      diffs.length ? h('div', {}, h('h2', {}, 'Шаг 2. Проверьте изменения по сравнению с текущим сезоном'),
+        diffs.map((x) => !(x.changed.length + x.added.length + x.removed.length)
+          ? h('div', { class: 'card' }, h('b', {}, DISC[x.d]), ` — элементов ${x.rows.length}: `, h('span', { class: 'ok' }, 'стоимости не изменились'))
+          : h('details', { class: 'card', open: x.changed.length + x.added.length + x.removed.length < 40 },
+          h('summary', {}, h('b', {}, DISC[x.d]), ` — элементов ${x.rows.length}: изменилась стоимость ${x.changed.length}, новых ${x.added.length}, убрано ${x.removed.length}`),
+          h('div', { class: 'scroll', style: 'max-height:360px;margin-top:8px' }, h('table', { class: 't' },
+            h('tr', {}, h('th', {}, 'Код'), h('th', {}, 'Название'), h('th', { class: 'n' }, 'Было'), h('th', { class: 'n' }, 'Стало'), h('th', {}, '')),
+            x.changed.map(([o, r]) => h('tr', { class: 'changed' }, h('td', {}, r.code), h('td', {}, r.name), h('td', { class: 'n' }, o.base), h('td', { class: 'n' }, r.base), h('td', {}, o.base === r.base ? 'изменился GOE' : 'стоимость'))),
+            x.added.map((r) => h('tr', { class: 'new' }, h('td', {}, r.code), h('td', {}, r.name), h('td', {}), h('td', { class: 'n' }, r.base), h('td', {}, 'новый'))),
+            x.removed.map((r) => h('tr', { class: 'removed' }, h('td', {}, r.code), h('td', {}, r.name), h('td', { class: 'n' }, r.base), h('td', {}), h('td', {}, 'нет в новом PDF')))))))) : null,
+      h('h2', {}, 'Шаг 3. Создайте сезон'),
+      h('button', { class: 'btn primary', onclick: async () => {
+        try {
+          await api('POST', 'seasons', { id: W.id, title: W.title, valid_from: W.valid_from, from: W.from, tables: W.tables });
+          await S.refreshSeasons(W.id);
+          toast(`Сезон ${W.id} создан и выбран`); render();
+        } catch (e) { toast(e.message, true); }
+      } }, 'Создать сезон ', W.id),
+      h('p', { class: 'hint' }, 'После создания проверьте верификацию разрядов на новый сезон и посчитайте пару выступлений для проверки.'),
+    );
+  };
+  drawWiz();
+
+  out.append(
+    h('h1', {}, 'Сезоны'),
+    h('p', { class: 'hint' }, 'Каждый сезон хранится в своей папке season\\ГГГГ-ГГ: стоимости элементов, свои элементы, верификация и коэффициенты. Старые сезоны остаются, по ним можно пересчитать прошлые турниры.'),
+    h('div', { class: 'card' }, h('h2', { style: 'margin-top:0' }, 'Новый сезон из PDF'), wiz),
+    h('div', { class: 'card' },
+      h('h2', { style: 'margin-top:0' }, `Правила подсчёта: ${cfg.title}`),
+      h('div', { class: 'row' },
+        h('label', { class: 'f' }, 'Название', h('input', { value: cfg.title, style: 'width:280px', oninput: (ev) => (cfg.title = ev.target.value) })),
+        h('label', { class: 'f' }, 'Действует с', h('input', { type: 'date', value: cfg.valid_from, oninput: (ev) => (cfg.valid_from = ev.target.value) }))),
+      h('div', { class: 'row', style: 'margin-top:10px' },
+        h('label', { class: 'f' }, 'Повтор (REP), множитель', num(sc, 'rep_factor')),
+        h('label', { class: 'f' }, 'Секвенция (SEQ), множитель', num(sc, 'seq_factor')),
+        h('label', { class: 'f' }, 'Бонус 2-й половины', num(sc, 'second_half_factor')),
+        h('label', { class: 'f' }, 'Бонус: последних прыжков в КП', num(sc.second_half_last_jumps ?? (sc.second_half_last_jumps = {}), 'SP', 1)),
+        h('label', { class: 'f' }, '… в ПП', num(sc.second_half_last_jumps, 'FS', 1)),
+        h('label', { class: 'f' }, 'Отбрасывать крайние оценки от … судей', num(sc, 'trim_min_judges', 1))),
+      cf.length ? h('div', {}, h('h2', {}, 'Коэффициенты компонентов'),
+        h('table', { class: 't', style: 'width:auto' }, h('tr', {}, h('th', {}, ''), h('th', {}, 'КП'), h('th', {}, 'ПП')),
+          cf.map(([k, v]) => h('tr', {}, h('td', {}, CF_NAMES[k] ?? k), h('td', {}, num(v, 'SP')), h('td', {}, num(v, 'FS')))))) : null,
+      h('button', { class: 'btn primary', style: 'margin-top:12px', onclick: async () => {
+        try { await api('PUT', `season/${S.id}/config`, { config: cfg }); await S.refreshSeasons(); toast('Сохранено'); } catch (e) { toast(e.message, true); }
+      } }, 'Сохранить правила'),
+      S.info.warnings.length ? h('details', { style: 'margin-top:10px' }, h('summary', {}, `Замечания при загрузке сезона: ${S.info.warnings.length}`),
+        h('ul', {}, S.info.warnings.slice(0, 200).map((w) => h('li', { class: 'muted' }, w)))) : null,
+    ),
+  );
+  main.append(out);
+}
+function nextId(id) {
+  const m = /^(\d{4})-\d{2}$/.exec(id ?? '');
+  if (!m) return '';
+  const y = Number(m[1]) + 1;
+  return `${y}-${String((y + 1) % 100).padStart(2, '0')}`;
+}
+function dropZone(onFiles) {
+  const input = h('input', { type: 'file', accept: '.pdf', multiple: true, style: 'display:none', onchange: () => onFiles([...input.files]) });
+  const z = h('div', { class: 'drop', onclick: () => input.click(),
+    ondragover: (e) => { e.preventDefault(); z.classList.add('over'); }, ondragleave: () => z.classList.remove('over'),
+    ondrop: (e) => { e.preventDefault(); z.classList.remove('over'); onFiles([...e.dataTransfer.files].filter((f) => f.name.toLowerCase().endsWith('.pdf'))); } },
+  'Перетащите сюда PDF или ', h('u', {}, 'выберите файлы'), input);
+  return z;
+}
+
+// ---------- Сверка с ISUCalcFS ----------
+function pageRecalc(main) {
+  const st = load('recalc', { dir: '' });
+  const res = h('div');
+  const dirInput = h('input', { value: st.dir, style: 'width:460px', placeholder: 'C:\\ISUCalcFS\\NO122026', oninput: (ev) => { st.dir = ev.target.value.trim(); save('recalc', st); } });
+  main.append(
+    h('h1', {}, 'Сверка с ISUCalcFS'),
+    h('p', { class: 'hint' }, 'Программа пересчитывает все выступления турнира из старого ISUCalcFS по правилам выбранного сезона и сравнивает с сохранёнными оценками. Укажите папку турнира, в которой лежат PRF.DBF, SCP.DBF, CAT.DBF.'),
+    h('div', { class: 'card' }, h('div', { class: 'row' },
+      h('label', { class: 'f' }, 'Папка турнира', dirInput),
+      window.calc?.pickFolder ? h('button', { class: 'btn', onclick: async () => { const d = await window.calc.pickFolder(); if (d) { dirInput.value = st.dir = d; save('recalc', st); } } }, 'Выбрать…') : null,
+      h('button', { class: 'btn primary', onclick: async () => {
+        res.replaceChildren(h('div', { class: 'muted' }, 'Считаю…'));
+        try {
+          const r = await api('POST', `season/${S.id}/recalc`, { dir: st.dir });
+          const bad = Object.values(r.counts).some((x) => x);
+          res.replaceChildren(h('div', { class: 'card' },
+            h('div', { class: 'total ' + (bad ? '' : 'ok') }, `Совпало ${r.ok} из ${r.total} выступлений`),
+            h('table', { class: 't', style: 'width:auto;margin-top:8px' }, Object.entries({ base: 'База элемента', goe: 'GOE', tes: 'TES', pcs: 'PCS', total: 'Итог', notFound: 'Элемент не найден' })
+              .map(([k, v]) => h('tr', {}, h('td', {}, v), h('td', { class: 'n' }, r.counts[k])))),
+            r.samples.length ? h('div', {}, h('h2', {}, 'Расхождения'), h('pre', {}, r.samples.slice(0, 200).join('\n'))) : null));
+        } catch (e) { res.replaceChildren(); toast(e.message, true); }
+      } }, 'Пересчитать и сравнить'))),
+    res,
+  );
+}
+
+init().catch((e) => { document.body.append(h('pre', { style: 'color:red;padding:20px' }, 'Ошибка запуска: ' + e.message)); });

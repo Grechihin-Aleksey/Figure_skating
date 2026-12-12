@@ -10,7 +10,7 @@ import type { SegmentInput } from '../scoring.ts';
  * Оценки компонентов и баллы хранятся ×100. Судьи панели — SCP_JID01..14; J15 и дальше — рефери/техбригада.
  */
 const GOE_CODE: Record<string, number> = { '1': -3, '2': -2, '3': -1, '4': 0, '5': 1, '6': 2, '7': 3, '11': -5, '12': -4, '13': 4, '14': 5 };
-const CAT_DISCIPLINE: Record<string, Discipline> = { S: 'singles_pairs', P: 'singles_pairs', D: 'ice_dance', T: 'synchro' };
+const CAT_DISCIPLINE: Record<string, Discipline> = { S: 'singles', P: 'pairs', D: 'ice_dance', T: 'synchro' };
 const pad = (n: number) => String(n).padStart(2, '0');
 const num = (s: string | undefined) => (s ? Number(s) : 0);
 
@@ -40,7 +40,7 @@ export function readCompetition(dir: string): Performance[] {
     if (!scp || !p.PRF_POINTS || num(p.PRF_POINTS) === 0) continue;
     const cat = cats.get(scp.CAT_ID);
     const panel = Array.from({ length: 14 }, (_, i) => i + 1).filter((j) => num(scp[`SCP_JID${pad(j)}`]) > 0);
-    const discipline = CAT_DISCIPLINE[cat?.CAT_TYPE ?? 'S'] ?? 'singles_pairs';
+    const discipline = CAT_DISCIPLINE[cat?.CAT_TYPE ?? 'S'] ?? 'singles';
 
     const elements: SegmentInput['elements'] = [];
     const storedEl: StoredResult['elements'] = [];

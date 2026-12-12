@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Калк ФФККР</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <div class="brand">Калк ФФККР</div>
+  <label class="season-pick">Сезон <select id="season"></select></label>
+  <nav id="nav">
+    <button data-page="score" class="active">Подсчёт</button>
+    <button data-page="elements">Элементы</button>
+    <button data-page="verification">Верификация</button>
+    <button data-page="seasons">Сезоны</button>
+    <button data-page="recalc">Сверка с ISUCalcFS</button>
+  </nav>
+  <a class="help" href="/Инструкция.pdf" target="_blank">Инструкция</a>
+</header>
+<main id="main"></main>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
+</body>
+</html>
