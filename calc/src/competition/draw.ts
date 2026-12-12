@@ -4,6 +4,7 @@
 import { randomInt } from 'node:crypto';
 import type { Category, Draw, DrawMethod, Entry, Segment, SegmentResult } from './model.ts';
 import { activeEntries, sortName } from './model.ts';
+import { qualified } from './results.ts';
 
 export type Rng = (n: number) => number;
 const cryptoRng: Rng = (n) => randomInt(n);
@@ -82,8 +83,10 @@ export interface DrawOptions { method: DrawMethod; letter?: string; order?: stri
 
 /** Провести жеребьёвку сегмента. Возвращает новую жеребьёвку и предупреждения. */
 export function makeDraw(cat: Category, seg: Segment, o: DrawOptions): { draw: Draw; warnings: string[] } {
-  const entries = activeEntries(cat);
+  const q = qualified(cat, seg, activeEntries(cat));
+  const entries = q.ok;
   const warnings: string[] = [];
+  if (q.out.length) warnings.push(`Не прошли квалификацию и не включены в порядок: ${q.out.length}`);
   let order: Entry[];
   let letter: string | undefined;
   if (o.method === 'random') order = shuffle(entries, o.rng);

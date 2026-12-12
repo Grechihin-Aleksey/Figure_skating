@@ -100,7 +100,7 @@ await setLs({ comp: null }); await go('comp');
 await p.screenshot({ path: out('60-comp-list') });
 await setLs({ comp: comp.id, ctab: 'cats', ccat: null }); await go('comp');
 await p.selectOption('.card:has-text("Новая категория") select >> nth=1', '6');
-await p.fill('input[placeholder="2016-2017"]', '2019-2020');
+await p.fill('input[placeholder="2016-2017 гр или 10-12 лет"]', '2019-2020 гр');
 await p.screenshot({ path: out('61-category-new') });
 const segK2 = c.categories.find((k) => k.id === k2).segments[0].id;
 await setLs({ ccat: k2, cseg: segK2, segtab: 'setup' }); await go('comp');
@@ -123,6 +123,23 @@ await setLs({ ctab: 'draw', ccat: k6, cseg: seg6.id }); await go('comp'); await 
 await p.screenshot({ path: out('64-draw') });
 await setLs({ ctab: 'schedule' }); await go('comp'); await p.waitForTimeout(300);
 await p.screenshot({ path: out('65-schedule') });
+// 7. Оценки и результаты (вымышленные оценки)
+{
+  c = await api('GET', `competition/${comp.id}`);
+  const kk = c.categories.find((k) => k.id === k2), sp = kk.segments[0];
+  const n = 5, base = ['1A', '2Lz+2T', 'LSp2', 'StSq2', 'CCoSp2'];
+  for (const [i, eid] of sp.draw.order.entries()) {
+    const els = base.map((code, j) => ({ code: i === 3 && j === 1 ? '2Lz<+2T' : code, judges: Array.from({ length: n }, (_, q) => ((i * 7 + j * 3 + q) % 5) - 2 + (i % 3 === 0 ? 1 : 0)).map((g) => Math.max(-5, Math.min(5, g))), secondHalf: false, info: i === 3 && j === 1 ? 'F' : '' }));
+    const perf = { status: i === 6 ? 'dns' : 'ok', judges: n, elements: els, components: sp.components.map((_, ci) => Array.from({ length: n }, (_, q) => 4 + ((i * 5 + ci + q) % 7) * 0.25 + (i % 4) * 0.25)), deductions: sp.deductions.map((d) => (d.name === 'Падения' && i === 3 ? 1 : 0)) };
+    await api('POST', `competition/${comp.id}/score`, { categoryId: k2, segmentId: sp.id, entryId: eid, performance: perf });
+  }
+  await setLs({ ctab: 'score', ccat: k2, cseg: sp.id }); await go('comp'); await p.waitForTimeout(300);
+  await p.click('#score-list tr >> nth=4 >> button'); await p.waitForSelector('#score-form'); await p.waitForTimeout(600);
+  await p.screenshot({ path: out('67-score-list') });
+  await (await p.$('#score-form')).screenshot({ path: out('67b-score-form') });
+  await setLs({ ctab: 'results', ccat: k2 }); await go('comp'); await p.waitForTimeout(800);
+  await p.screenshot({ path: out('68-results') });
+}
 await setLs({ comp: null }); await go('comp');
 await (await p.$('.card:has-text("Перенести турнир")')).screenshot({ path: out('66-import') });
 await setLs({ rtab: 'presets', rdisc: 'singles', rlvl: '4' }); await go('rules');

@@ -24,7 +24,7 @@ export function competitionPages(ctx) {
     'Помощник технического специалиста', 'Оператор ввода данных', 'Оператор видеоповтора', 'Судья 1', 'Судья 2', 'Судья 3', 'Судья 4', 'Судья 5',
     'Судья 6', 'Судья 7', 'Судья 8', 'Судья 9'];
 
-  const C = { list: [], comp: null, rules: null, rulesList: [], master: null, tab: load('ctab', 'event'), catId: load('ccat', null), segId: load('cseg', null) };
+  const C = { list: [], comp: null, rules: null, rulesList: [], master: null, tab: load('ctab', 'event'), catId: load('ccat', null), segId: load('cseg', null), entryId: null };
 
   // ---------- общие помощники ----------
   const fill = (el, ...kids) => el.replaceChildren(...kids.flat(Infinity).filter((x) => x !== null && x !== undefined && x !== false));
@@ -97,7 +97,7 @@ export function competitionPages(ctx) {
     }
     if (!C.comp) return pageList(main);
     await ensureRules(C.comp.rules);
-    const tabs = { event: 'Турнир', cats: 'Категории и сегменты', entries: 'Участники', draw: 'Жеребьёвка и разминки', schedule: 'Расписание' };
+    const tabs = { event: 'Турнир', cats: 'Категории и сегменты', entries: 'Участники', draw: 'Жеребьёвка и разминки', schedule: 'Расписание', score: 'Оценки', results: 'Результаты и протоколы' };
     main.append(
       h('div', { class: 'row noprint', style: 'justify-content:space-between;align-items:center' },
         h('div', {}, h('a', { href: '#', onclick: (e) => { e.preventDefault(); flush(); C.comp = null; save('comp', null); ctx.render(); } }, '← Все соревнования'),
@@ -107,7 +107,7 @@ export function competitionPages(ctx) {
     );
     const body = h('div');
     main.append(body);
-    ({ event: tabEvent, cats: tabCats, entries: tabEntries, draw: tabDraw, schedule: tabSchedule })[C.tab]?.(body);
+    ({ event: tabEvent, cats: tabCats, entries: tabEntries, draw: tabDraw, schedule: tabSchedule, score: tabScore, results: tabResults })[C.tab]?.(body);
   }
 
   async function pageList(main) {
@@ -208,22 +208,19 @@ export function competitionPages(ctx) {
 
   function newCatForm() {
     const r = C.rules;
-    const b = { discipline: 'singles', level: '6', gender: 'F', ageGroup: '', birthYears: '', name: '' };
+    const b = { discipline: 'singles', level: '6', gender: 'F', who: 'девочки', birthYears: '', name: '' };
     const box = h('div', { class: 'card' });
     const preview = () => {
-      const groups = r.age_groups[b.discipline]?.[b.level] ?? [];
-      const g = groups.find((x) => x.name === b.ageGroup) ?? groups[0];
-      const who = (b.discipline === 'singles' || b.discipline === 'synchro') && g ? (b.gender === 'M' ? g.m : b.gender === 'F' ? g.f : g.name) : '';
+      const who = b.discipline === 'singles' ? b.who : '';
       const disc = { pairs: ' (парное катание)', ice_dance: ' (танцы на льду)', synchro: ' (синхронное катание)' }[b.discipline] ?? '';
-      return `${levelName(b.level)}${disc}${who ? ', ' + who : ''}${b.birthYears ? ` ${b.birthYears} гр` : ''}`;
+      return `${levelName(b.level)}${disc}${who ? ', ' + who : ''}${b.birthYears.trim() ? ` ${b.birthYears.trim()}${/^\d{4}(\s*-\s*\d{4})?$/.test(b.birthYears.trim()) ? ' гр' : ''}` : ''}`;
     };
     const draw = () => {
       const levels = r.levels.filter((l) => r.presets.some((p) => p.discipline === b.discipline && p.level === l.code) || r.age_groups[b.discipline]?.[l.code]);
       if (!levels.some((l) => l.code === b.level)) b.level = levels[0]?.code ?? '';
-      const genders = b.discipline === 'singles' ? { F: 'девушки/девочки', M: 'юноши/мальчики' } : { T: 'пары/дуэты/команды' };
-      if (!genders[b.gender]) b.gender = Object.keys(genders)[0];
-      const groups = r.age_groups[b.discipline]?.[b.level] ?? [];
-      if (!groups.some((g) => g.name === b.ageGroup)) b.ageGroup = groups[0]?.name ?? '';
+      // Возраст в правилах разряда не меняет ничего, кроме слова в названии: оно выбирается вместе с полом
+      const genders = b.discipline === 'singles' ? { 'F|девочки': 'девочки', 'F|девушки': 'девушки', 'M|мальчики': 'мальчики', 'M|юноши': 'юноши' } : { 'T|': 'пары/дуэты/команды' };
+      if (!genders[`${b.gender}|${b.who}`]) [b.gender, b.who] = Object.keys(genders)[0].split('|');
       const presets = r.presets.filter((p) => p.type !== 'EL' && p.discipline === b.discipline && p.level === b.level && (p.gender === b.gender || p.gender === 'T'));
       const nameInput = h('input', { style: 'width:440px', value: b.name || preview(), oninput: (e) => (b.name = e.target.value) });
       const local = (k, opts) => { const s = h('select', { onchange: () => { b[k] = s.value; b.name = ''; draw(); } }, Object.entries(opts).map(([v, t]) => h('option', { value: v }, t))); s.value = b[k]; return s; };
@@ -231,13 +228,12 @@ export function competitionPages(ctx) {
         h('div', { class: 'row' },
           field('Дисциплина', local('discipline', DISC)),
           field('Разряд', local('level', Object.fromEntries(levels.map((l) => [l.code, l.name])))),
-          field('Пол', local('gender', genders)),
-          groups.length ? field('Возрастная группа', local('ageGroup', Object.fromEntries(groups.map((g) => [g.name, `${g.name} (${g.ages})`])))) : null,
-          field('Годы рождения', h('input', { style: 'width:110px', placeholder: '2016-2017', value: b.birthYears, oninput: (e) => { b.birthYears = e.target.value; b.name = ''; nameInput.value = preview(); } }))),
+          field('Пол', (() => { const x = h('select', { onchange: () => { [b.gender, b.who] = x.value.split('|'); b.name = ''; draw(); } }, Object.entries(genders).map(([v, t]) => h('option', { value: v }, t))); x.value = `${b.gender}|${b.who}`; return x; })()),
+          field('Возраст или годы рождения (необязательно)', h('input', { style: 'width:220px', placeholder: '2016-2017 гр или 10-12 лет', title: 'Пишется в название категории как есть', value: b.birthYears, oninput: (e) => { b.birthYears = e.target.value; b.name = ''; nameInput.value = preview(); } }))),
         h('div', { class: 'row', style: 'margin-top:8px' }, field('Название категории', nameInput)),
         h('p', { class: 'hint' }, presets.length ? `Сегменты по правилам: ${presets.map((p) => `${p.type === 'PD' ? `${p.count ?? 1}× паттерн-танец` : p.name} (${mmss(p.time)})`).join(', ')}` : 'Для этого разряда нет шаблонов сегментов: добавьте сегменты вручную.'),
         h('button', { class: 'btn primary', id: 'cat-create', onclick: async () => {
-          try { const res = await act('category', { ...b, name: nameInput.value }); C.catId = res.categoryId; save('ccat', C.catId); ctx.render(); toast('Категория создана'); } catch (e) { toast(e.message, true); }
+          try { const { who: _w, ...nb } = b; const res = await act('category', { ...nb, name: nameInput.value }); C.catId = res.categoryId; save('ccat', C.catId); ctx.render(); toast('Категория создана'); } catch (e) { toast(e.message, true); }
         } }, 'Создать категорию'));
     };
     draw();
@@ -646,10 +642,14 @@ export function competitionPages(ctx) {
           h('button', { class: 'btn', onclick: () => printStartList(k, s, sched) }, 'Печать стартового листа'))),
       sched.warnings.length ? h('div', {}, sched.warnings.map((w) => h('p', { class: 'violation' }, w))) : null,
       h('table', { class: 't' }, h('tr', {}, ['Ст. №', 'Группа', 'Участник', 'Клуб, город', 'Регион', 'Время', ''].map((t) => h('th', {}, t))),
-        order.map((id, i) => { const e = byId.get(id); return h('tr', { class: groupOf[i] % 2 ? '' : 'alt' },
+        order.map((id, i) => { const e = byId.get(id); const g = sched.groups[groupOf[i] - 1]; const first = i === 0 || groupOf[i] !== groupOf[i - 1];
+          const last = i === order.length - 1 || groupOf[i] !== groupOf[i + 1];
+          return [first ? h('tr', { class: 'warmup' }, h('td', { colspan: 7 }, `Разминка ${groupOf[i]}`, g ? ` · ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)}` : '', ` · ${s.draw.groups[groupOf[i] - 1] ?? ''} уч.`)) : null,
+          h('tr', { class: (groupOf[i] % 2 ? '' : 'alt') + (last ? ' glast' : '') },
           h('td', { class: 'n' }, i + 1), h('td', { class: 'n' }, groupOf[i]), h('td', {}, e ? entryName(e) : '?'), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''),
           h('td', {}, times.has(id) ? hhmm(times.get(id)) : ''),
-          h('td', {}, h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'))); }))));
+          h('td', {}, h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'))),
+          last && g?.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 7 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]; }))));
   }
 
   function startListTable(k, s, sched, withTimes = true) {
@@ -668,6 +668,239 @@ export function competitionPages(ctx) {
     const sch = await api('GET', `competition/${C.comp.id}/schedule`);
     printDoc('Стартовые листы', C.comp.categories.flatMap((k) => k.segments.filter((s) => s.draw).map((s) => h('div', { class: 'print-block' },
       h('h2', {}, `${k.name} — ${s.name}`), h('p', {}, `${dateRu(s.date)} ${s.start ?? ''}`), startListTable(k, s, sch.segments[s.id])))));
+  }
+
+  // ---------- Оценки (ввод по стартовому списку) ----------
+  const PERF_STATUS = { ok: 'выступил(а)', dns: 'не вышел(а)', wd: 'снялся(лась)', dsq: 'дисквалифицирован(а)' };
+  const f2 = (x) => (x === null || x === undefined || x === '' ? '' : Number(x).toFixed(2));
+  const sgn = (g) => (g === null || g === undefined ? '' : g > 0 ? '+' + g : String(g));
+  const judgeCount = (s) => s.panelSize || s.panel.filter((o) => /^Судья \d+$/.test(o.role) && o.name?.trim()).length || 5;
+  const judgeNames = (s) => Array.from({ length: judgeCount(s) }, (_, i) => s.panel.find((o) => o.role === `Судья ${i + 1}`)?.name ?? '');
+  /** Порядок выступлений сегмента: по жеребьёвке, иначе по номерам участников */
+  const startOrder = (k, s) => {
+    const byId = new Map(k.entries.map((e) => [e.id, e]));
+    const ids = s.draw?.order?.length ? s.draw.order : k.entries.filter((e) => e.status === 'active').map((e) => e.id);
+    return ids.map((id) => byId.get(id)).filter(Boolean);
+  };
+  function blankPerf(s, codes = []) {
+    const n = judgeCount(s);
+    return { status: 'ok', judges: n, elements: codes.map((code) => ({ code, judges: Array(n).fill(null), secondHalf: false, info: '' })),
+      components: s.components.map(() => Array(n).fill(null)), deductions: s.deductions.map(() => 0) };
+  }
+  /** Подогнать введённые оценки под текущее число судей, компонентов и снижений сегмента */
+  function fitPerf(s, p) {
+    const n = judgeCount(s);
+    const fit = (a) => (a.length >= n ? a.slice(0, n) : [...a, ...Array(n - a.length).fill(null)]);
+    p.judges = n;
+    p.elements.forEach((e) => (e.judges = fit(e.judges ?? [])));
+    p.components = s.components.map((_, i) => fit(p.components?.[i] ?? []));
+    p.deductions = s.deductions.map((_, i) => p.deductions?.[i] ?? 0);
+    return p;
+  }
+  async function plannedFor(k, s, e) {
+    const m = await loadMaster();
+    const free = s.type === 'FS' || s.type === 'FD';
+    for (const a of e.athletes) {
+      const p = a.personId && m.persons.find((x) => x.id === a.personId);
+      const list = p && (free ? p.plannedFS : p.plannedSP);
+      if (list?.length) return list;
+    }
+    return [];
+  }
+  const segPick = (render) => h('div', { class: 'list', id: 'seglist' }, C.comp.categories.flatMap((k) => k.segments.map((s) => {
+    const n = startOrder(k, s).length, done = Object.keys(s.scores ?? {}).length;
+    return h('div', { class: s.id === C.segId ? 'active' : '', onclick: () => { C.catId = k.id; C.segId = s.id; C.entryId = null; save('ccat', k.id); save('cseg', s.id); render(); } },
+      `${k.name}`, h('small', {}, `${s.short} · ${s.status === 'done' ? 'завершён' : `оценки ${done} из ${n}`}`));
+  })));
+
+  async function tabScore(body) {
+    const right = h('div');
+    body.append(h('div', { class: 'cols' }, segPick(() => ctx.render()), right));
+    const k = C.comp.categories.find((x) => x.segments.some((s) => s.id === C.segId));
+    const s = k && seg(k);
+    if (!s) { right.append(h('p', { class: 'muted' }, 'Выберите сегмент слева.')); return; }
+    C.catId = k.id;
+    const order = startOrder(k, s);
+    const start = new Map((s.draw?.order ?? []).map((id, i) => [id, i + 1]));
+    const locked = s.status === 'done';
+    const statusSel = sel(s, 'status', SEG_STATUS, () => ctx.render());
+    right.append(h('div', { class: 'card' },
+      h('div', { class: 'row', style: 'justify-content:space-between' },
+        h('div', {}, h('h2', {}, `${k.name} — ${s.name}`),
+          h('p', { class: 'hint' }, `${s.draw ? 'Порядок по жеребьёвке.' : 'Жеребьёвка не проведена: порядок по номерам участников.'} Судей: ${judgeCount(s)}. Верификация: ${s.verification || 'нет'}. Коэффициент сегмента ${s.factor}.`)),
+        h('div', { class: 'row' }, field('Статус сегмента', statusSel),
+          h('button', { class: 'btn', onclick: async () => { try { const r = await act('recalc', { categoryId: k.id, segmentId: s.id }); r.warnings?.forEach((w) => toast(w, true)); toast('Пересчитано'); ctx.render(); } catch (e) { toast(e.message, true); } } }, 'Пересчитать'))),
+      locked ? h('p', { class: 'violation' }, 'Сегмент завершён (официально): оценки только для просмотра. Чтобы исправить, смените статус.') : null,
+      h('table', { class: 't', id: 'score-list' }, h('tr', {}, ['Ст. №', 'Участник', 'Клуб, город', 'Оценки', 'TES', 'PCS', 'Сниж.', 'Баллы', 'Место', ''].map((t) => h('th', { class: ['TES', 'PCS', 'Сниж.', 'Баллы', 'Место'].includes(t) ? 'n' : '' }, t))),
+        order.map((e, i) => {
+          const p = s.scores?.[e.id], r = s.results?.[e.id];
+          return h('tr', { class: e.id === C.entryId ? 'changed' : '' },
+            h('td', { class: 'n' }, start.get(e.id) ?? i + 1), h('td', {}, entryName(e)), h('td', {}, e.club),
+            h('td', {}, p ? (p.status === 'ok' ? '✓ введены' : PERF_STATUS[p.status]) : '—'),
+            h('td', { class: 'n' }, f2(r?.tes)), h('td', { class: 'n' }, f2(r?.pcs)), h('td', { class: 'n' }, r?.ded ? '-' + f2(r.ded) : ''),
+            h('td', { class: 'n' }, h('b', {}, f2(r?.points))), h('td', { class: 'n' }, r?.place ?? ''),
+            h('td', {}, h('button', { class: 'btn', onclick: () => { C.entryId = e.id; ctx.render(); } }, p ? 'Открыть' : 'Ввести')));
+        }))));
+    const e = order.find((x) => x.id === C.entryId) ?? k.entries.find((x) => x.id === C.entryId);
+    if (e) right.append(await scoreForm(k, s, e, order, locked));
+  }
+
+  async function scoreForm(k, s, e, order, locked) {
+    const P = fitPerf(s, structuredClone(s.scores?.[e.id] ?? blankPerf(s, await plannedFor(k, s, e))));
+    if (!P.elements.length) P.elements = blankPerf(s, Array(7).fill('')).elements;
+    const n = P.judges, names = judgeNames(s);
+    const box = h('div', { class: 'card', id: 'score-form' });
+    const out = h('div');
+    const jh = () => names.map((nm, j) => h('th', { class: 'n', title: nm || `Судья ${j + 1}` }, 'С' + (j + 1)));
+    const num = (v, set, attrs) => h('input', { type: 'number', ...attrs, value: v ?? '', disabled: locked, oninput: (ev) => set(ev.target.value === '' ? null : Number(ev.target.value)) });
+    const draw = () => fill(box,
+      h('div', { class: 'row', style: 'justify-content:space-between' },
+        h('h2', {}, `${entryName(e)}`, h('span', { class: 'muted' }, ` · ${e.club}`)),
+        field('Выступление', (() => { const x = h('select', { disabled: locked, onchange: () => { P.status = x.value; draw(); } }, Object.entries(PERF_STATUS).map(([v, t]) => h('option', { value: v }, t))); x.value = P.status; return x; })())),
+      P.status !== 'ok' ? h('p', { class: 'hint' }, 'Оценки не нужны: участник не получит места в сегменте.') : [
+        h('datalist', { id: 'codes-run' }, (S.codes[k.discipline] ?? []).map((c) => h('option', { value: c }))),
+        h('h3', {}, 'Элементы'),
+        h('table', { class: 't fit' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Элемент'), h('th', { title: 'Вторая половина программы (бонус)' }, '2-я пол.'), h('th', { title: 'Пометки для протокола: F — падение, ! — неуверенное ребро и т. п.' }, 'Инфо'), jh(), h('th', {})),
+          P.elements.map((el, i) => h('tr', {},
+            h('td', {}, i + 1),
+            h('td', {}, h('input', { class: 'code', list: 'codes-run', value: el.code, disabled: locked, oninput: (ev) => (el.code = ev.target.value.trim()) })),
+            h('td', {}, h('input', { type: 'checkbox', checked: !!el.secondHalf, disabled: locked, onchange: (ev) => (el.secondHalf = ev.target.checked) })),
+            h('td', {}, h('input', { style: 'width:40px', value: el.info ?? '', disabled: locked, oninput: (ev) => (el.info = ev.target.value) })),
+            el.judges.map((g, j) => h('td', {}, num(g, (v) => (el.judges[j] = v), { class: 'goe', min: -5, max: 5, step: 1 }))),
+            h('td', {}, locked ? null : h('button', { class: 'x', title: 'Удалить элемент', onclick: () => { P.elements.splice(i, 1); draw(); } }, '✕'))))),
+        locked ? null : h('div', { class: 'row', style: 'margin-top:6px' },
+          h('button', { class: 'btn', onclick: () => { P.elements.push({ code: '', judges: Array(n).fill(null), secondHalf: false, info: '' }); draw(); } }, '+ элемент'),
+          h('button', { class: 'btn', title: 'Элементы из карточки спортсмена (планируемая программа)', onclick: async () => { const pl = await plannedFor(k, s, e); if (!pl.length) return toast('В карточке спортсмена нет планируемой программы', true); P.elements = blankPerf(s, pl).elements; draw(); } }, 'Из планируемой программы'),
+          h('button', { class: 'btn', title: 'Поставить 0 всем пустым оценкам GOE', onclick: () => { P.elements.forEach((el) => (el.judges = el.judges.map((g) => (el.code && g === null ? 0 : g)))); draw(); } }, 'Пустые GOE = 0')),
+        h('div', { class: 'grid2' },
+          h('div', {}, h('h3', {}, 'Компоненты'),
+            h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Компонент'), h('th', { class: 'n' }, 'Коэфф.'), jh()),
+              s.components.map((c, i) => h('tr', {}, h('td', {}, c.name), h('td', { class: 'n' }, +(c.factor * (s.componentFactor || 1)).toFixed(4)),
+                P.components[i].map((m, j) => h('td', {}, num(m, (v) => (P.components[i][j] = v), { class: 'mark', min: 0, max: 10, step: 0.25 }))))))),
+          h('div', {}, h('h3', {}, 'Снижения'),
+            s.deductions.length ? h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Снижение'), h('th', {}, 'Вводит'), h('th', { class: 'n', title: 'Число падений/нарушений или баллы до коэффициента' }, 'Кол-во'), h('th', { class: 'n' }, '× коэфф.')),
+              s.deductions.map((d, i) => h('tr', {}, h('td', { title: d.values ?? '' }, d.name), h('td', { class: 'muted' }, DED_BY[d.enteredBy ?? ''] ?? ''),
+                h('td', {}, num(Math.abs(P.deductions[i] || 0) || '', (v) => (P.deductions[i] = Math.abs(v ?? 0)), { class: 'num', min: 0, step: 0.5 })),
+                h('td', { class: 'n' }, d.factor)))) : h('p', { class: 'muted' }, 'В сегменте нет снижений.'))),
+      ],
+      locked ? null : h('div', { class: 'row', style: 'margin-top:12px' },
+        h('button', { class: 'btn primary', id: 'score-save', onclick: () => saveScore(false) }, 'Сохранить и посчитать'),
+        h('button', { class: 'btn', onclick: () => saveScore(true) }, 'Сохранить → следующий'),
+        s.scores?.[e.id] ? h('button', { class: 'btn danger', onclick: async () => { if (!confirm('Удалить оценки участника?')) return; await act('score', { categoryId: k.id, segmentId: s.id, entryId: e.id, performance: null }); ctx.render(); } }, 'Удалить оценки') : null),
+      out);
+    async function saveScore(next) {
+      const perf = { ...P, elements: P.elements.filter((x) => x.code) };
+      const missing = perf.status === 'ok' && (perf.elements.some((x) => x.judges.some((g) => g === null)) || perf.components.some((c) => c.some((m) => m === null)));
+      if (missing && !confirm('Не все оценки введены (пустые клетки не учитываются). Сохранить?')) return;
+      try {
+        const r = await act('score', { categoryId: k.id, segmentId: s.id, entryId: e.id, performance: perf });
+        r.warnings?.forEach((w) => toast(w, true));
+        if (next) { const i = order.findIndex((x) => x.id === e.id); C.entryId = order[i + 1]?.id ?? null; ctx.render(); return; }
+        toast('Сохранено');
+        ctx.render();
+      } catch (err) { toast(err.message, true); }
+    }
+    draw();
+    if (s.scores?.[e.id]?.status === 'ok') {
+      try { const pr = await api('GET', `competition/${C.comp.id}/protocol/${k.id}/${s.id}`); const row = pr.rows.find((x) => x.entryId === e.id); if (row?.scored) out.append(perfDetail(s, row.scored, row.perf, row.result)); } catch { /* нет сезона — без подсчёта */ }
+    }
+    return box;
+  }
+
+  /** Подробный протокол одного выступления (как Judges Details per Skater) */
+  function perfDetail(s, sc, perf, res, head) {
+    const d = sc.detail, n = perf.judges;
+    return h('div', { class: 'print-block perf-detail' },
+      head ?? null,
+      h('table', { class: 't summary' }, h('tr', {}, ['Место', 'Ст. №', 'Баллы сегмента', 'Техника (TES)', 'Компоненты (PCS)', 'Снижения'].map((t) => h('th', { class: 'n' }, t))),
+        h('tr', {}, h('td', { class: 'n' }, res?.place ?? ''), h('td', { class: 'n' }, res?.start ?? ''), h('td', { class: 'n' }, h('b', {}, f2(d.total))), h('td', { class: 'n' }, f2(d.tes)), h('td', { class: 'n' }, f2(d.pcs)), h('td', { class: 'n' }, d.deductions ? '-' + f2(d.deductions) : '0.00'))),
+      sc.violations.length ? h('div', { style: 'margin:6px 0' }, sc.violations.map((v) => h('div', { class: 'violation' }, `${v.invalidated ? '* ' : '! '}${v.element !== undefined ? `элемент ${v.element + 1}: ` : ''}${v.message}`))) : null,
+      d.errors.length ? h('div', {}, d.errors.map((x) => h('div', { class: 'violation' }, x))) : null,
+      h('table', { class: 't' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Элемент'), h('th', {}, 'Инфо'), h('th', { class: 'n' }, 'База'), h('th', { class: 'n' }, 'GOE'),
+        Array.from({ length: n }, (_, j) => h('th', { class: 'n' }, 'С' + (j + 1))), h('th', { class: 'n' }, 'Оценка')),
+        d.elements.map((x, i) => h('tr', {}, h('td', {}, i + 1), h('td', { class: x.code.includes('*') ? 'inv' : '' }, x.code),
+          h('td', {}, [perf.elements[i]?.info, x.factors.some((f) => f.startsWith('x')) ? 'x' : ''].filter(Boolean).join(' ')),
+          h('td', { class: 'n' }, f2(x.base)), h('td', { class: 'n' }, f2(x.goe)),
+          (perf.elements[i]?.judges ?? []).map((g) => h('td', { class: 'n' }, sgn(g))), h('td', { class: 'n' }, h('b', {}, f2(x.score))))),
+        h('tr', {}, h('td', { colspan: 3 }, ''), h('td', { class: 'n' }, h('b', {}, f2(d.elements.reduce((a, x) => a + x.base, 0)))), h('td', { colspan: n + 1 }, ''), h('td', { class: 'n' }, h('b', {}, f2(d.tes))))),
+      d.components.length ? h('table', { class: 't', style: 'margin-top:6px' }, h('tr', {}, h('th', {}, 'Компоненты'), h('th', { class: 'n' }, 'Коэфф.'),
+        Array.from({ length: n }, (_, j) => h('th', { class: 'n' }, 'С' + (j + 1))), h('th', { class: 'n' }, 'Среднее'), h('th', { class: 'n' }, 'Баллы')),
+        d.components.map((c) => { const i = s.components.findIndex((x) => x.name === c.name); return h('tr', {}, h('td', {}, c.name), h('td', { class: 'n' }, c.factor),
+          (perf.components[i] ?? []).map((m) => h('td', { class: 'n' }, m === null ? '' : Number(m).toFixed(2))), h('td', { class: 'n' }, f2(c.mean)), h('td', { class: 'n' }, h('b', {}, f2(c.score)))); }),
+        h('tr', {}, h('td', { colspan: n + 3 }, h('b', {}, 'Компоненты (PCS)')), h('td', { class: 'n' }, h('b', {}, f2(d.pcs))))) : null,
+      sc.deductions.length ? h('p', {}, h('b', {}, 'Снижения: '), sc.deductions.map((x) => `${x.name} ${x.count > 1 || x.points !== x.count ? `(${x.count}) ` : ''}-${f2(x.points)}`).join('; ')) : null,
+      s.factor !== 1 ? h('p', { class: 'muted' }, `Коэффициент сегмента ${s.factor}`) : null);
+  }
+
+  // ---------- Результаты и протоколы ----------
+  async function tabResults(body) {
+    const right = h('div');
+    const left = h('div', { class: 'list' }, C.comp.categories.map((k) => h('div', { class: k.id === C.catId ? 'active' : '', onclick: () => { C.catId = k.id; save('ccat', k.id); ctx.render(); } },
+      k.name, h('small', {}, k.segments.map((s) => `${s.short}: ${s.status === 'done' ? 'завершён' : Object.keys(s.results ?? {}).length ? 'есть результаты' : '—'}`).join(' · ')))));
+    body.append(h('div', { class: 'cols' }, h('div', {}, left, h('button', { class: 'btn', style: 'margin-top:8px;width:100%', onclick: printAllResults }, 'Печать: итоги всех категорий')), right));
+    const k = cat();
+    if (!k) { right.append(h('p', { class: 'muted' }, 'Выберите категорию слева.')); return; }
+    const r = await api('GET', `competition/${C.comp.id}/results/${k.id}`);
+    right.append(h('div', { class: 'card' },
+      h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, `${k.name}: итоговые результаты`),
+        h('div', { class: 'row' }, h('button', { class: 'btn', onclick: () => printDoc(`Итоговый протокол: ${k.name}`, finalTable(r), panelSign(k)) }, 'Печать итогового протокола'),
+          h('button', { class: 'btn', onclick: () => printCategoryAll(k) }, 'Печать всех протоколов категории'))),
+      r.rows.length ? finalTable(r) : h('p', { class: 'muted' }, 'Результатов ещё нет: введите оценки на вкладке «Оценки».')));
+    for (const s of k.segments) {
+      right.append(h('div', { class: 'card' },
+        h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, `${s.name}`, h('span', { class: 'muted' }, ` · ${SEG_STATUS[s.status] ?? ''}`)),
+          h('div', { class: 'row' },
+            h('button', { class: 'btn', onclick: async () => printDoc(`${k.name} — ${s.name}: результаты`, segTable(s, await protocol(k, s)), panelSign(k, s)) }, 'Печать результатов сегмента'),
+            h('button', { class: 'btn', onclick: async () => printDoc(`${k.name} — ${s.name}: судейский протокол`, judgesProtocol(k, s, await protocol(k, s))) }, 'Печать судейского протокола'))),
+        Object.keys(s.scores ?? {}).length ? segTable(s, await protocol(k, s)) : h('p', { class: 'muted' }, 'Оценок нет.')));
+    }
+  }
+  const protocol = (k, s) => api('GET', `competition/${C.comp.id}/protocol/${k.id}/${s.id}`);
+  function finalTable(r) {
+    return h('table', { class: 't' }, h('tr', {}, h('th', { class: 'n' }, 'Место'), h('th', {}, 'Участник'), h('th', {}, 'Клуб, город'), h('th', {}, 'Регион'), h('th', { class: 'n' }, 'Сумма'),
+      r.segments.map((s) => h('th', { class: 'n' }, `${s.short || s.name}`)), h('th', {}, '')),
+      r.rows.map((x) => h('tr', {}, h('td', { class: 'n' }, x.place ?? ''), h('td', {}, x.name), h('td', {}, x.club), h('td', {}, x.region), h('td', { class: 'n' }, h('b', {}, x.place ? f2(x.points) : '')),
+        r.segments.map((s) => { const v = x.segments[s.id]; return h('td', { class: 'n' }, v ? `${f2(v.points)} (${v.place})` : ''); }), h('td', { class: 'muted' }, x.note ?? ''))));
+  }
+  function segTable(s, pr) {
+    return h('table', { class: 't' }, h('tr', {}, ['Место', 'Участник', 'Клуб, город', 'Регион', 'Баллы', 'TES', 'PCS', 'Сниж.', 'Ст. №'].map((t, i) => h('th', { class: i === 0 || i > 3 ? 'n' : '' }, t))),
+      pr.rows.map((x) => h('tr', {}, h('td', { class: 'n' }, x.result?.place ?? ''), h('td', {}, x.name), h('td', {}, x.club), h('td', {}, x.region),
+        h('td', { class: 'n' }, h('b', {}, x.result ? f2(x.result.points) : PERF_STATUS[x.status] ?? '')), h('td', { class: 'n' }, f2(x.result?.tes)), h('td', { class: 'n' }, f2(x.result?.pcs)),
+        h('td', { class: 'n' }, x.result?.ded ? '-' + f2(x.result.ded) : ''), h('td', { class: 'n' }, x.start ?? ''))));
+  }
+  function panelSign(k, s) {
+    const offs = C.comp.officials.filter((o) => ['Главный судья', 'Главный секретарь'].includes(o.role) && o.name);
+    const ref = s?.panel.find((o) => o.role === 'Рефери' && o.name);
+    return h('div', { class: 'signs' }, [ref, ...offs].filter(Boolean).map((o) => h('p', {}, `${o.role}: ____________ ${o.name}${o.qualification ? ` (${o.qualification})` : ''}${o.region ? `, ${o.region}` : ''}`)));
+  }
+  function panelTable(s) {
+    const list = s.panel.filter((o) => o.name);
+    return list.length ? h('table', { class: 't panel' }, list.map((o) => h('tr', {}, h('td', {}, o.role), h('td', {}, o.name), h('td', {}, o.region ?? ''), h('td', {}, o.qualification ?? '')))) : null;
+  }
+  function judgesProtocol(k, s, pr) {
+    return [h('p', { class: 'muted' }, [dateRu(s.date), s.verification ? `верификация: ${s.verification}` : ''].filter(Boolean).join(' · ')),
+      pr.rows.filter((x) => x.scored).map((x) => perfDetail(s, x.scored, x.perf, x.result,
+        h('h3', {}, `${x.result?.place ?? ''}. ${x.name}`, h('span', { class: 'muted' }, ` · ${x.club}${x.region ? ', ' + x.region : ''}`)))),
+      h('div', { class: 'print-block' }, h('h3', {}, 'Судейская бригада'), panelTable(s)), panelSign(k, s)];
+  }
+  async function printCategoryAll(k) {
+    const r = await api('GET', `competition/${C.comp.id}/results/${k.id}`);
+    const parts = [h('div', { class: 'print-block' }, h('h2', {}, `${k.name}: итоговые результаты`), finalTable(r), panelSign(k))];
+    for (const s of k.segments) {
+      if (!Object.keys(s.scores ?? {}).length) continue;
+      const pr = await protocol(k, s);
+      parts.push(h('div', { class: 'print-block page' }, h('h2', {}, `${s.name}: результаты`), segTable(s, pr)));
+      parts.push(h('div', { class: 'page' }, h('h2', {}, `${s.name}: судейский протокол`), judgesProtocol(k, s, pr)));
+    }
+    printDoc(k.name, parts);
+  }
+  async function printAllResults() {
+    const parts = [];
+    for (const k of C.comp.categories) {
+      const r = await api('GET', `competition/${C.comp.id}/results/${k.id}`);
+      if (r.rows.length) parts.push(h('div', { class: 'print-block' }, h('h2', {}, k.name), finalTable(r)));
+    }
+    printDoc('Итоговые результаты', parts.length ? parts : h('p', {}, 'Результатов ещё нет.'));
   }
 
   // ---------- Расписание ----------
