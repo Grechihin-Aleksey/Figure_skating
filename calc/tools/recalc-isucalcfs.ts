@@ -2,13 +2,13 @@
  * Пересчёт соревнования ISUCalcFS новым калком и сверка с сохранёнными итогами.
  *   node tools/recalc-isucalcfs.ts <папка соревнования> [<папка сезона>]
  */
-import { join } from 'node:path';
 import { loadSeason } from '../src/season.ts';
 import { scoreSegment } from '../src/scoring.ts';
 import { readCompetition } from '../src/isucalcfs/competition.ts';
+import { seasonDir } from './current-season.ts';
 
-const [dir, seasonDir = join(import.meta.dirname, '..', 'season', '2026-27')] = process.argv.slice(2);
-const season = loadSeason(seasonDir);
+const [dir, seasonArg] = process.argv.slice(2);
+const season = loadSeason(seasonDir(seasonArg));
 const perf = readCompetition(dir);
 const eq = (a: number, b: number) => Math.abs(a - b) < 0.005;
 

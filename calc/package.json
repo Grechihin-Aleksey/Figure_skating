@@ -9,6 +9,8 @@
   },
   "scripts": {
     "test": "node --test tests/*.test.ts",
-    "recalc": "node tools/recalc-isucalcfs.ts"
+    "recalc": "node tools/recalc-isucalcfs.ts",
+    "score": "node tools/score.ts",
+    "guide": "node docs/guide/build-pdf.mjs"
   }
 }

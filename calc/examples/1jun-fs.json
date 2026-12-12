@@ -1,0 +1,20 @@
+{
+  "_comment": "Пример: произвольная программа, 1 юношеский разряд. Судей 3. Элементы — как вводит техническая бригада.",
+  "discipline": "singles_pairs",
+  "segmentType": "FS",
+  "verification": "1 jun",
+  "elements": [
+    { "code": "2Lo+1T", "judges": [0, 1, 0] },
+    { "code": "1A", "judges": [1, 1, 0] },
+    { "code": "CCoSp2", "judges": [1, 2, 1] },
+    { "code": "2S", "judges": [0, 0, -1] },
+    { "code": "ChSq1", "judges": [1, 1, 2], "secondHalf": true },
+    { "code": "2T", "judges": [1, 0, 1], "secondHalf": true },
+    { "code": "SSp2", "judges": [0, 1, 1], "secondHalf": true },
+    { "code": "2F", "judges": [-2, -1, -2], "secondHalf": true }
+  ],
+  "components": [
+    { "name": "Мастерство катания", "factor": 2.2, "marks": [3.25, 3.5, 3.0] }
+  ],
+  "deductions": [{ "name": "Падение", "points": -0.5 }]
+}

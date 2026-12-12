@@ -73,7 +73,7 @@ export function scoreElement(season: Season, el: ExecutedElement, opt: ScoreOpti
   // Бонус второй половины — только прыжковым элементам
   const shf = opt.secondHalfFactor ?? p.second_half_factor;
   const isJumpElement = parsed.parts.some((x) => isJumpCode(x.code));
-  if (el.secondHalf && isJumpElement && shf !== 1) { factor *= shf; factors.push(`x ×${shf}`); }
+  if (el.secondHalf && isJumpElement && baseRaw > 0 && shf !== 1) { factor *= shf; factors.push(`x ×${shf}`); }
   const base = roundTo(baseRaw * factor, d);
 
   // GOE считается по самому дорогому засчитанному прыжку (с учётом <, e, V — у них своя строка SOV).
