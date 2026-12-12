@@ -213,7 +213,7 @@ export function competitionPages(ctx) {
     const preview = () => {
       const who = b.discipline === 'singles' ? b.who : '';
       const disc = { pairs: ' (парное катание)', ice_dance: ' (танцы на льду)', synchro: ' (синхронное катание)' }[b.discipline] ?? '';
-      return `${levelName(b.level)}${disc}${who ? ', ' + who : ''}${b.birthYears ? ` ${b.birthYears} гр` : ''}`;
+      return `${levelName(b.level)}${disc}${who ? ', ' + who : ''}${b.birthYears.trim() ? ` ${b.birthYears.trim()}${/^\d{4}(\s*-\s*\d{4})?$/.test(b.birthYears.trim()) ? ' гр' : ''}` : ''}`;
     };
     const draw = () => {
       const levels = r.levels.filter((l) => r.presets.some((p) => p.discipline === b.discipline && p.level === l.code) || r.age_groups[b.discipline]?.[l.code]);
@@ -229,7 +229,7 @@ export function competitionPages(ctx) {
           field('Дисциплина', local('discipline', DISC)),
           field('Разряд', local('level', Object.fromEntries(levels.map((l) => [l.code, l.name])))),
           field('Пол', (() => { const x = h('select', { onchange: () => { [b.gender, b.who] = x.value.split('|'); b.name = ''; draw(); } }, Object.entries(genders).map(([v, t]) => h('option', { value: v }, t))); x.value = `${b.gender}|${b.who}`; return x; })()),
-          field('Годы рождения', h('input', { style: 'width:110px', placeholder: '2016-2017', value: b.birthYears, oninput: (e) => { b.birthYears = e.target.value; b.name = ''; nameInput.value = preview(); } }))),
+          field('Возраст или годы рождения (необязательно)', h('input', { style: 'width:220px', placeholder: '2016-2017 гр или 10-12 лет', title: 'Пишется в название категории как есть', value: b.birthYears, oninput: (e) => { b.birthYears = e.target.value; b.name = ''; nameInput.value = preview(); } }))),
         h('div', { class: 'row', style: 'margin-top:8px' }, field('Название категории', nameInput)),
         h('p', { class: 'hint' }, presets.length ? `Сегменты по правилам: ${presets.map((p) => `${p.type === 'PD' ? `${p.count ?? 1}× паттерн-танец` : p.name} (${mmss(p.time)})`).join(', ')}` : 'Для этого разряда нет шаблонов сегментов: добавьте сегменты вручную.'),
         h('button', { class: 'btn primary', id: 'cat-create', onclick: async () => {

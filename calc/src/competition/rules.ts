@@ -157,6 +157,6 @@ export function categoryName(r: Rules, c: Pick<Category, 'discipline' | 'level' 
   const who = c.discipline === 'singles' || c.discipline === 'synchro'
     ? (g ? (c.gender === 'M' ? g.m : c.gender === 'F' ? g.f : g.name) : '') : '';
   const disc = c.discipline === 'pairs' ? ' (парное катание)' : c.discipline === 'ice_dance' ? ' (танцы на льду)' : c.discipline === 'synchro' ? ' (синхронное катание)' : '';
-  const years = c.birthYears ? ` ${c.birthYears} гр` : '';
+  const y = c.birthYears?.trim(); const years = y ? ` ${y}${/^\d{4}(\s*-\s*\d{4})?$/.test(y) ? ' гр' : ''}` : '';
   return `${lvl}${disc}${who ? ', ' + who : ''}${years}`;
 }

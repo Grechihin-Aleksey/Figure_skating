@@ -100,7 +100,7 @@ await setLs({ comp: null }); await go('comp');
 await p.screenshot({ path: out('60-comp-list') });
 await setLs({ comp: comp.id, ctab: 'cats', ccat: null }); await go('comp');
 await p.selectOption('.card:has-text("Новая категория") select >> nth=1', '6');
-await p.fill('input[placeholder="2016-2017"]', '2019-2020');
+await p.fill('input[placeholder="2016-2017 гр или 10-12 лет"]', '2019-2020 гр');
 await p.screenshot({ path: out('61-category-new') });
 const segK2 = c.categories.find((k) => k.id === k2).segments[0].id;
 await setLs({ ccat: k2, cseg: segK2, segtab: 'setup' }); await go('comp');
