@@ -3,6 +3,10 @@
 // Playwright: npm i -D playwright, или путь к нему в PLAYWRIGHT_MODULE
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { mkdtempSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+// Соревнования для скриншотов — во временной папке, с вымышленными участниками
+process.env.CALC_DATA = mkdtempSync(join(tmpdir(), 'calc-guide-'));
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const { startServer } = await import('../../src/server/server.ts');
 
@@ -69,6 +73,49 @@ if (isuDir) {
   await p.fill('input[placeholder*="ISUCalcFS"]', 'C:\\ISUCalcFS\\NO122026');
   await p.screenshot({ path: out('50-recalc') });
 }
+// 6. Соревнование (вымышленные участники)
+const api = async (m, path, body) => { const r = await fetch(url + 'api/' + path, { method: m, body: body && JSON.stringify(body) }); const v = await r.json(); if (!r.ok) throw new Error(v.error); return v; };
+const comp = await api('POST', 'competitions', { name: 'Кубок города (пример)', dateFrom: '2027-02-13', dateTo: '2027-02-14', place: 'Нижний Новгород' });
+let r = await api('POST', `competition/${comp.id}/category`, { discipline: 'singles', level: '2', gender: 'F', ageGroup: 'мальчики, девочки' });
+const k2 = r.categoryId;
+r = await api('POST', `competition/${comp.id}/category`, { discipline: 'singles', level: '6', gender: 'F', ageGroup: 'мальчики, девочки', birthYears: '2017-2018' });
+const k6 = r.categoryId;
+const FN = ['Анна', 'Мария', 'Ева', 'Софья', 'Алиса', 'Вера', 'Дарья', 'Ника', 'Полина', 'Таисия', 'Ольга', 'Арина', 'Ксения'];
+const LN = ['Пример', 'Образцова', 'Тестова', 'Учебная', 'Новикова', 'Звёздная', 'Ледовая', 'Снежная', 'Зимина', 'Морозова', 'Вьюгина', 'Метелица', 'Инеева'];
+const CL = ['СШ «Пример», Н. Новгород', 'СШ «Лёд», Дзержинск', 'ФОК «Звезда», Бор'];
+for (let i = 0; i < 13; i++) await api('POST', `competition/${comp.id}/entry`, { categoryId: k6, entry: { athletes: [{ lastName: LN[i], firstName: FN[i], birthDate: `201${7 + (i % 2)}-0${1 + (i % 9)}-15`, rank: '3 юн' }], club: CL[i % 3], region: 'ННО', coach: 'Тренер А.А.' } });
+for (let i = 0; i < 7; i++) await api('POST', `competition/${comp.id}/entry`, { categoryId: k2, entry: { athletes: [{ lastName: LN[12 - i], firstName: FN[i + 3], birthDate: '2014-05-10', rank: '3 сп' }], club: CL[(i + 1) % 3], region: 'ННО', coach: 'Тренер Б.Б.' } });
+let c = (await api('GET', `competition/${comp.id}`));
+const seg6 = c.categories.find((k) => k.id === k6).segments[0];
+await api('POST', `competition/${comp.id}/draw`, { categoryId: k6, segmentId: seg6.id, method: 'random' });
+for (const s of c.categories.find((k) => k.id === k2).segments) await api('POST', `competition/${comp.id}/draw`, { categoryId: k2, segmentId: s.id, method: 'alpha', letter: 'М' });
+c = (await api('GET', `competition/${comp.id}`));
+const segs = c.categories.flatMap((k) => k.segments);
+segs.forEach((s, i) => { s.date = i < 2 ? '2027-02-13' : '2027-02-14'; s.start = i === 0 ? '10:00' : i === 2 ? '10:00' : '11:30'; });
+segs[0].timing.resurfaceAfter = [1];
+await api('PUT', `competition/${comp.id}`, c);
+await api('POST', `competition/${comp.id}/arrange`, { date: '2027-02-13', first: '10:00', gap: 900 });
+const setLs = (o) => p.evaluate((o) => { for (const [k, v] of Object.entries(o)) localStorage.setItem('calc.' + k, JSON.stringify(v)); }, o);
+await setLs({ comp: null }); await go('comp');
+await p.screenshot({ path: out('60-comp-list') });
+await setLs({ comp: comp.id, ctab: 'cats', ccat: null }); await go('comp');
+await p.selectOption('.card:has-text("Новая категория") select >> nth=1', '6');
+await p.fill('input[placeholder="2016-2017"]', '2019-2020');
+await p.screenshot({ path: out('61-category-new') });
+await setLs({ ccat: k2 }); await go('comp');
+await p.click('text=Подробнее >> nth=0'); await p.waitForTimeout(200);
+await p.screenshot({ path: out('62-category-segments') });
+await setLs({ ctab: 'entries', ccat: k6 }); await go('comp');
+await p.screenshot({ path: out('63-entries') });
+await setLs({ ctab: 'draw', ccat: k6, cseg: seg6.id }); await go('comp'); await p.waitForTimeout(300);
+await p.screenshot({ path: out('64-draw') });
+await setLs({ ctab: 'schedule' }); await go('comp'); await p.waitForTimeout(300);
+await p.screenshot({ path: out('65-schedule') });
+await setLs({ comp: null }); await go('comp');
+await (await p.$('.card:has-text("Перенести турнир")')).screenshot({ path: out('66-import') });
+await setLs({ rtab: 'presets', rdisc: 'singles', rlvl: '4' }); await go('rules');
+await p.screenshot({ path: out('70-rules') });
+
 await b.close();
 console.log('Готово');
 process.exit();

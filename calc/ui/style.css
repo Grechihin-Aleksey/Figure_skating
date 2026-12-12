@@ -73,7 +73,28 @@ table.t td input.wide { width: 100%; min-width: 220px; }
 #toast.show { opacity: .95; }
 #toast.err { background: var(--red); }
 .muted { color: var(--muted); }
+h3 { font-size: 14px; margin: 12px 0 6px; color: var(--blue); }
+table.t tr.alt td { background: #f6f9fc; }
+table.t tr.group td { background: #eef3f8; font-weight: 600; }
+.cols .list { max-height: calc(100vh - 260px); }
+nav button { padding: 16px 9px; }
+#print { display: none; }
+.cols > * { min-width: 0; }
+.segdetails { border: 1px solid var(--line); border-radius: 6px; padding: 4px 12px 12px; margin-top: 10px; background: #fbfcfe; }
+header { gap: 12px; }
+.brand { white-space: nowrap; }
+.season-pick { white-space: nowrap; font-size: 13px; }
+nav button { padding: 16px 7px; font-size: 13px; white-space: nowrap; }
+@media (max-width: 1350px) { .season-pick { font-size: 0; } .season-pick select { font-size: 13px; max-width: 170px; } }
+.dedrow { display: flex; gap: 6px; align-items: center; margin-bottom: 2px; }
+.dedrow span { width: 210px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 12px; }
+.print-head .ev { font-weight: 700; font-size: 16px; }
+.print-head h1 { margin: 8px 0 10px; }
 @media print {
+  body.printing #main, body.printing #toast { display: none !important; }
+  body.printing #print { display: block; }
+  .print-block { break-inside: avoid-page; margin-bottom: 16px; }
+  #print table.t th, #print table.t td { white-space: normal; border-bottom: 1px solid #999; }
   header, .noprint, nav { display: none !important; }
   body { background: #fff; }
   main { padding: 0; }
