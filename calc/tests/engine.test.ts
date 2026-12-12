@@ -101,3 +101,41 @@ test('сегмент: TES + PCS − снижения', () => {
   assert.equal(r.pcs, 6.76);
   assert.equal(r.total, 16.64);
 });
+
+test('округление половина вверх, как в ISUCalcFS', async () => {
+  const { roundTo } = await import('../src/scoring.ts');
+  assert.equal(roundTo(3.5 * 2.67, 2), 9.35);
+  assert.equal(roundTo(7.5 * 1.67, 2), 12.53);
+  assert.equal(roundTo(-0.345, 2), -0.35);
+});
+
+test('3 судьи — без усечения', () => {
+  assert.equal(el('ChSq1', [0, 0, 1]).goe, 0.17);
+});
+
+test('бонус второй половины: только последние прыжковые элементы', () => {
+  const r = scoreSegment(season, {
+    discipline: 'singles_pairs', segmentType: 'SP', components: [],
+    elements: [
+      { code: '2A', judges: [], secondHalf: true },
+      { code: 'FCSp4', judges: [], secondHalf: true },
+      { code: '3Lz', judges: [], secondHalf: true },
+    ],
+  });
+  assert.deepEqual(r.elements.map((e) => e.base), [3.3, 3.8, 6.49]);
+});
+
+test('танцы: GOE элемента W+M — сумма частей', () => {
+  const w = findElement(season, 'ice_dance', 'SqTwW4')!;
+  const m = findElement(season, 'ice_dance', 'SqTwM4')!;
+  const r = scoreElement(season, { code: 'SqTwW4+SqTwM4', judges: [2, 2, 2] }, { discipline: 'ice_dance' });
+  assert.equal(r.goe, Math.round((w.goe[2] + m.goe[2]) * 100) / 100);
+});
+
+test('коэффициент сегмента (паттерн-танец ×0.5)', () => {
+  const r = scoreSegment(season, {
+    discipline: 'singles_pairs', segmentFactor: 0.5, components: [],
+    elements: [{ code: '3Lz', judges: [] }],
+  });
+  assert.equal(r.total, 2.95);
+});

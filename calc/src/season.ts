@@ -25,7 +25,10 @@ export interface ScoringParams {
   rep_applies_to: 'whole_element' | 'repeated_jump';
   seq_factor: number;
   second_half_factor: number;
-  combo_goe_from: 'highest_base_part';
+  /** Сколько последних прыжковых элементов могут получить бонус: { SP: 1, FS: 3 } */
+  second_half_last_jumps?: Record<string, number>;
+  /** Как считать GOE составного элемента, по дисциплинам */
+  combo_goe_from: Record<string, 'highest_base_part' | 'sum_of_parts'> | 'highest_base_part';
   invalid_marker: string;
 }
 
