@@ -80,7 +80,37 @@ async function init() {
   render();
 }
 
-const CP = competitionPages({ h, $, api, toast, S, save, load, DISC, render: () => render() });
+// ---------- Предпросмотр печати ----------
+/** Показать содержимое #print листом A4 с кнопками «Печать / PDF», ориентацией и масштабом. */
+function printPreview() {
+  const style = $('#page-size') ?? document.head.appendChild(h('style', { id: 'page-size' }));
+  const st = { orient: load('porient', 'portrait'), zoom: load('pzoom', 100) };
+  const apply = () => {
+    style.textContent = `@page { size: A4 ${st.orient}; margin: 12mm 10mm; }`;
+    document.body.classList.toggle('landscape', st.orient === 'landscape');
+    $('#print').style.zoom = st.zoom / 100;
+    save('porient', st.orient); save('pzoom', st.zoom);
+  };
+  const pick = (opts, key) => { const x = h('select', { onchange: () => { st[key] = key === 'zoom' ? Number(x.value) : x.value; apply(); } }, Object.entries(opts).map(([v, t]) => h('option', { value: v }, t))); x.value = String(st[key]); return x; };
+  const close = () => { document.body.classList.remove('previewing', 'landscape'); $('#print').style.zoom = ''; $('#print-bar')?.remove(); document.removeEventListener('keydown', onKey); };
+  const onKey = (e) => { if (e.key === 'Escape') close(); };
+  const doPrint = () => { document.body.classList.add('printing'); window.print(); setTimeout(() => document.body.classList.remove('printing'), 300); };
+  $('#print-bar')?.remove();
+  document.body.append(h('div', { id: 'print-bar' },
+    h('b', {}, 'Предпросмотр печати'),
+    h('label', {}, 'Лист ', pick({ portrait: 'A4 книжный', landscape: 'A4 альбомный' }, 'orient')),
+    h('label', {}, 'Масштаб ', pick({ 60: '60%', 75: '75%', 90: '90%', 100: '100%', 125: '125%' }, 'zoom')),
+    h('span', { class: 'muted' }, 'В окне печати можно выбрать принтер или «Сохранить как PDF».'),
+    h('span', { style: 'flex:1' }),
+    h('button', { class: 'btn primary', onclick: doPrint }, 'Печать / PDF'),
+    h('button', { class: 'btn', onclick: close }, 'Закрыть')));
+  document.addEventListener('keydown', onKey);
+  document.body.classList.add('previewing');
+  apply();
+  window.scrollTo(0, 0);
+}
+
+const CP = competitionPages({ h, $, api, toast, S, save, load, DISC, render: () => render(), printPreview });
 
 function render() {
   for (const b of $('#nav').children) b.classList.toggle('active', b.dataset.page === S.page);
@@ -196,7 +226,7 @@ function pageScore(main) {
     box.replaceChildren(h('div', { class: 'card protocol' },
       h('div', { class: 'row', style: 'justify-content:space-between' },
         h('div', {}, h('h1', {}, P.name || 'Протокол'), h('div', { class: 'muted' }, `${DISC[P.discipline]} · ${SEGMENTS[P.segmentType] ?? P.segmentType}${P.verification ? ' · ' + P.verification : ''} · ${S.info.config.title}`)),
-        h('button', { class: 'btn noprint', onclick: () => window.print() }, 'Печать')),
+        h('button', { class: 'btn noprint', onclick: () => { $('#print').replaceChildren(box.firstElementChild.cloneNode(true)); printPreview(); } }, 'Печать')),
       input.verification ? h('div', { style: 'margin:8px 0' }, r.violations.length
         ? r.violations.map((v) => h('div', { class: 'violation' }, `${v.invalidated ? '* ' : '! '}${v.element !== undefined ? `элемент ${v.element + 1}: ` : ''}${v.message}`))
         : h('div', { class: 'ok' }, '✓ Содержание программы соответствует разряду')) : null,
