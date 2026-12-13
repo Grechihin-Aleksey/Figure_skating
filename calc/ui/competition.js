@@ -311,10 +311,17 @@ export function competitionPages(ctx) {
   function danceFields(s, redraw) {
     const kp = s.keypoints !== false;
     const list = patternDances(kp);
+    /** Название танца попадает в название сегмента, которое печатается в протоколах и на табло */
+    const setDance = (name) => {
+      const auto = (x) => !x || /^Паттерн[ -]танец/i.test(x) || x === s.dance;
+      if (auto(s.name)) s.name = name ? `Паттерн-танец: ${name}` : 'Паттерн-танец';
+      if (auto(s.tvName)) s.tvName = s.name;
+      s.dance = name;
+    };
     const pick = h('select', { style: 'width:340px', onchange: () => {
       const d = list.find((x) => x.group === pick.value);
-      s.danceGroup = d?.group; s.dance = d ? d.name : '';
-      if (d) { s.name = `Паттерн-танец: ${d.name}`; s.tvName = s.name; }
+      s.danceGroup = d?.group;
+      setDance(d ? d.group : ''); // по умолчанию — английское название, как в протоколах ISU
       dirty(); redraw();
     } }, h('option', { value: '' }, list.length ? '— выберите танец —' : '— в сезоне нет таблицы паттерн-танцев —'), list.map((d) => h('option', { value: d.group }, danceLabel(d))));
     pick.value = list.some((d) => d.group === s.danceGroup) ? s.danceGroup : '';
@@ -327,7 +334,7 @@ export function competitionPages(ctx) {
     return h('div', { class: 'row' },
       field('Процедура', kpSel),
       field(`Танец (${list.length} в таблице сезона)`, pick),
-      field('Название в протоколе', inp(s, 'dance', { style: 'width:220px', placeholder: 'или впишите своё' })));
+      field('Название танца в протоколе', h('input', { style: 'width:220px', placeholder: 'или впишите своё', value: s.dance ?? '', onchange: (e) => { setDance(e.target.value.trim()); dirty(); redraw(); } })));
   }
 
   function segSetup(k, s, verifs, redraw) {
@@ -884,7 +891,7 @@ export function competitionPages(ctx) {
     }
     return [...out.values()];
   }
-  const danceLabel = (d) => (d.name === d.group ? d.group : `${d.name} (${d.group})`);
+  const danceLabel = (d) => (d.name === d.group ? d.group : `${d.group} — ${d.name}`);
 
   function blankPerf(s, codes = []) {
     const n = judgeCount(s);
