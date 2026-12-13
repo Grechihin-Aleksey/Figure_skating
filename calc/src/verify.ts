@@ -16,7 +16,11 @@ import { family, isJumpCode, parseElement } from './notation.ts';
  *   jump_rotations              ограничение оборотов прыжков: min_rotations / max_rotations,
  *                               scope: "combination" | "solo" | "all". Пример: 1 юн. — каскад 2+2,
  *                               в 2Lo+1T одинарный тулуп получает «*»
- *   max_repeats                 один прыжок не больше max раз (scope: program | combination)
+ *   max_repeats                 один прыжок/вращение не больше max раз (scope: program | combination);
+ *                               by: "type" — прыжки одного типа независимо от оборотов (2T, 3T, 4T — тулупы);
+ *                               per_element: true — одинаковые прыжки в одном каскаде (3T+3T) считаются один раз
+ *
+ * Ойлер (Eu) — прыжок не из списка: не считается в числе прыжков каскада/комбинации.
  *   max_combinations_with_jumps не больше max каскадов, в которых jumps и более прыжков
  *
  * Тип элемента (element_types): jump (любой прыжковый элемент), solo_jump, combination, sequence, spin, step, choreo, lift, twist,
@@ -47,6 +51,10 @@ interface Item {
   parts: { code: string; family: string; invalid: boolean; rotations: number | null }[];
   markers: Set<string>;
 }
+
+const isEuler = (code: string) => /^[0-9]?Eu/.test(code);
+/** Тип прыжка без оборотов: 3Lz< -> Lz */
+const jumpType = (fam: string) => fam.replace(/^[0-9]/, '');
 
 function rotations(code: string): number | null {
   return isJumpCode(code) ? Number(code[0]) : null;
@@ -133,7 +141,7 @@ export function verify(season: Season, discipline: Discipline, group: Verificati
           if (it.type !== 'combination' && it.type !== 'sequence') continue;
           let n = 0;
           it.parts.forEach((p, i) => {
-            if (p.invalid) return;
+            if (p.invalid || isEuler(p.code)) return;
             if (++n > (r.max ?? 0)) star(r, it, i, `в каскаде больше ${r.max} прыжков`);
           });
         }
@@ -159,14 +167,20 @@ export function verify(season: Season, discipline: Discipline, group: Verificati
             });
           }
         } else {
+          // Прыжки сравниваются по коду (или по типу при by: "type"), вращения — по обозначению без уровня (CCoSp4 = CCoSp3)
           const seen = new Map<string, number>();
           for (const it of items) {
             if (!typeOk(r, it)) continue;
+            const inThis = new Set<string>();
             it.parts.forEach((p, i) => {
-              if (p.invalid || p.rotations === null || !nameOk(r, p.code, p.family)) return;
-              const c = (seen.get(p.family) ?? 0) + 1;
-              seen.set(p.family, c);
-              if (c > (r.max ?? 0)) star(r, it, it.parts.length > 1 ? i : undefined, `${p.family} исполнен больше ${r.max} раз`);
+              if (p.invalid || !nameOk(r, p.code, p.family)) return;
+              if (p.rotations === null && (!r.element_types?.length || r.element_types.includes('jump'))) return;
+              const key = r.by === 'type' && p.rotations !== null ? jumpType(p.family) : p.family;
+              // per_element: одинаковые прыжки внутри одного каскада (3T+3T) считаются за один раз
+              if (r.per_element) { if (inThis.has(key)) return; inThis.add(key); }
+              const c = (seen.get(key) ?? 0) + 1;
+              seen.set(key, c);
+              if (c > (r.max ?? 0)) star(r, it, it.parts.length > 1 ? i : undefined, `${key} исполнен больше ${r.max} раз`);
             });
           }
         }
@@ -176,7 +190,7 @@ export function verify(season: Season, discipline: Discipline, group: Verificati
         let n = 0;
         for (const it of items) {
           if (it.type !== 'combination' && it.type !== 'sequence') continue;
-          if (it.parts.filter((p) => !p.invalid).length < (r.jumps ?? 0)) continue;
+          if (it.parts.filter((p) => !p.invalid && !isEuler(p.code)).length < (r.jumps ?? 0)) continue;
           if (++n > (r.max ?? 0)) star(r, it, undefined, `больше ${r.max} каскадов из ${r.jumps} прыжков`);
         }
         break;
