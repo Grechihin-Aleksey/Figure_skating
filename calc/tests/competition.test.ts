@@ -153,3 +153,26 @@ test('пустое объединение разминок: сохраняетс
   assert.ok(Array.isArray(s.flights.e.warnings));
   assert.ok(!s.days.flatMap((d) => d.items).some((it) => it.flightId));
 });
+
+test('порядок категорий: новая встаёт в свой раздел; перестановка и удаление из середины не ломают расписание', async () => {
+  const { schedule, syncFlights } = await import('../src/competition/service.ts');
+  const c = newCompetition({ name: 'Тест', dateFrom: '2026-11-07' }, '2026-27');
+  const s1 = addCategory(c, { discipline: 'singles', level: '1', gender: 'F' });
+  const d1 = addCategory(c, { discipline: 'ice_dance', level: '1', gender: 'T' });
+  const ms = addCategory(c, { discipline: 'singles', level: 'S', gender: 'F' });
+  assert.deepEqual(c.categories.map((k) => k.id), [s1.id, ms.id, d1.id]);
+  for (const k of [s1, ms]) for (let i = 0; i < 4; i++) addEntry(c, k.id, { athletes: [{ lastName: k.level + i, firstName: 'А' }] });
+  for (const k of [s1, ms]) for (const s of k.segments) { drawSegment(c, k.id, s.id, { method: 'random', rng: seededRng(1) }); s.date = '2026-11-07'; }
+  c.flights = [{ id: 'f', name: 'КП', parts: [{ categoryId: s1.id, segmentId: s1.segments[0].id }, { categoryId: ms.id, segmentId: ms.segments[0].id }] }];
+  // перестановка
+  c.categories.reverse();
+  syncFlights(c);
+  assert.equal(schedule(c).days[0].items.length, 3);
+  // удаление категории из середины
+  c.categories.splice(1, 1);
+  syncFlights(c);
+  const sch = schedule(c);
+  assert.equal(c.flights[0].parts.length, 1);
+  assert.ok(sch.days.flatMap((d) => d.items).length >= 1);
+  assert.ok(Object.keys(sch.segments).every((id) => c.categories.some((k) => k.segments.some((s) => s.id === id))));
+});

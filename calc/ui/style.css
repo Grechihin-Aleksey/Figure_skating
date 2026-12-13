@@ -187,3 +187,6 @@ input.startno { width: 52px; text-align: center; font-weight: 600; }
 .sp-block, .sp-head, table.sp tr, table.sp td, #seglist > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 table.t tr.ice-row td { color: #c00; font-weight: 600; }
 #main table.t td.n, #main table.t th.n, #main table.t td.c, #main table.t th.c { white-space: nowrap; }
+#catlist > div[draggable] { cursor: grab; }
+#catlist > div.dragging { opacity: .45; }
+#catlist > div.dropto { box-shadow: inset 0 3px 0 var(--blue); }

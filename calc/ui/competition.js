@@ -209,9 +209,29 @@ export function competitionPages(ctx) {
   }
 
   // ---------- Категории и сегменты ----------
+  /** Переставить категорию: на место другой категории (перетаскиванием) или на шаг вверх/вниз. Всё связано по id, поэтому порядок ничего не ломает. */
+  function moveCategory(k, to) {
+    const list = C.comp.categories, i = list.indexOf(k);
+    const j = Math.max(0, Math.min(list.length - 1, to));
+    if (i < 0 || i === j) return;
+    list.splice(i, 1); list.splice(j, 0, k); dirty(); ctx.render();
+  }
+  /** Убрать из объединённых разминок ссылки на удалённые категории и сегменты */
+  function pruneFlights() {
+    const segs = new Set(C.comp.categories.flatMap((k) => k.segments.map((s) => s.id)));
+    for (const f of C.comp.flights ?? []) f.parts = f.parts.filter((p) => segs.has(p.segmentId));
+  }
   function catList(onPick, extra) {
-    return h('div', {}, h('div', { class: 'list', id: 'catlist' }, C.comp.categories.map((k) => h('div', { class: k.id === C.catId ? 'active' : '', onclick: () => { C.catId = k.id; save('ccat', k.id); onPick(k); } },
-      k.name, h('small', {}, `${DISC[k.discipline]} · ${k.segments.map((s) => s.short).join(', ') || 'нет сегментов'} · ${k.entries.filter((e) => e.status === 'active').length} уч.`)))), extra);
+    let dragged = null;
+    return h('div', {}, h('div', { class: 'list', id: 'catlist' }, C.comp.categories.map((k, i) => h('div', {
+      class: k.id === C.catId ? 'active' : '', draggable: 'true', title: 'Перетащите, чтобы поменять порядок категорий',
+      onclick: () => { C.catId = k.id; save('ccat', k.id); onPick(k); },
+      ondragstart: (e) => { dragged = k; e.dataTransfer.effectAllowed = 'move'; e.dataTransfer.setData('text/plain', k.id); e.currentTarget.classList.add('dragging'); },
+      ondragend: (e) => e.currentTarget.classList.remove('dragging'),
+      ondragover: (e) => { if (!dragged) return; e.preventDefault(); e.currentTarget.classList.add('dropto'); },
+      ondragleave: (e) => e.currentTarget.classList.remove('dropto'),
+      ondrop: (e) => { e.preventDefault(); e.currentTarget.classList.remove('dropto'); if (dragged) moveCategory(dragged, i); dragged = null; },
+    }, k.name, h('small', {}, `${DISC[k.discipline]} · ${k.segments.map((s) => s.short).join(', ') || 'нет сегментов'} · ${k.entries.filter((e) => e.status === 'active').length} уч.`)))), extra);
   }
 
   function tabCats(body) {
@@ -234,11 +254,16 @@ export function competitionPages(ctx) {
       const levels = r.levels.filter((l) => r.presets.some((p) => p.discipline === b.discipline && p.level === l.code) || r.age_groups[b.discipline]?.[l.code]);
       if (!levels.some((l) => l.code === b.level)) b.level = levels[0]?.code ?? '';
       // Возраст в правилах разряда не меняет ничего, кроме слова в названии: оно выбирается вместе с полом
-      const genders = b.discipline === 'singles' ? { 'F|девочки': 'девочки', 'F|девушки': 'девушки', 'M|мальчики': 'мальчики', 'M|юноши': 'юноши' } : { 'T|': 'пары/дуэты/команды' };
+      // Слова пола берутся из возрастных групп разряда (МС — женщины/мужчины, КМС — юниорки/юниоры, …), остальные — ниже в списке
+      const genders = {};
+      if (b.discipline === 'singles') {
+        const own = (r.age_groups.singles?.[b.level] ?? []).flatMap((g) => [['F', g.f], ['M', g.m]]).filter(([, w]) => w);
+        for (const [g, w] of [...own, ['F', 'девочки'], ['F', 'девушки'], ['F', 'женщины'], ['M', 'мальчики'], ['M', 'юноши'], ['M', 'мужчины']]) genders[`${g}|${w}`] ??= w;
+      } else genders['T|'] = 'пары/дуэты/команды';
       if (!genders[`${b.gender}|${b.who}`]) [b.gender, b.who] = Object.keys(genders)[0].split('|');
       const presets = r.presets.filter((p) => p.type !== 'EL' && p.discipline === b.discipline && p.level === b.level && (p.gender === b.gender || p.gender === 'T'));
       const nameInput = h('input', { style: 'width:440px', value: b.name || preview(), oninput: (e) => (b.name = e.target.value) });
-      const local = (k, opts) => { const s = h('select', { onchange: () => { b[k] = s.value; b.name = ''; draw(); } }, Object.entries(opts).map(([v, t]) => h('option', { value: v }, t))); s.value = b[k]; return s; };
+      const local = (k, opts) => { const s = h('select', { onchange: () => { b[k] = s.value; b.name = ''; if (k !== 'gender') b.who = ''; draw(); } }, Object.entries(opts).map(([v, t]) => h('option', { value: v }, t))); s.value = b[k]; return s; };
       fill(box, h('h2', {}, 'Новая категория'),
         h('div', { class: 'row' },
           field('Дисциплина', local('discipline', DISC)),
@@ -267,7 +292,12 @@ export function competitionPages(ctx) {
           h('div', { class: 'row' }, field('Название', inp(k, 'name', { style: 'width:420px' }, () => ctx.render())),
             field('Дисциплина', h('input', { value: DISC[k.discipline], disabled: true })),
             field('Разряд', sel(k, 'level', Object.fromEntries(C.rules.levels.map((l) => [l.code, l.name])))),
-            field('Годы рождения', inp(k, 'birthYears', { style: 'width:110px' })))),
+            field('Годы рождения', inp(k, 'birthYears', { style: 'width:110px' }))),
+          h('div', { class: 'row', style: 'margin-top:6px;align-items:center' },
+            h('span', { class: 'muted' }, `Место в списке: ${C.comp.categories.indexOf(k) + 1} из ${C.comp.categories.length}`),
+            h('button', { class: 'btn small', onclick: () => moveCategory(k, C.comp.categories.indexOf(k) - 1) }, '↑ Выше'),
+            h('button', { class: 'btn small', onclick: () => moveCategory(k, C.comp.categories.indexOf(k) + 1) }, '↓ Ниже'),
+            h('span', { class: 'hint' }, 'или перетащите категорию в списке слева'))),
         h('div', { class: 'card' }, h('h2', {}, 'Сегменты'),
           h('p', { class: 'hint' }, 'Как «Working with Segments» в ISUCalcFS. Нажмите «Открыть», чтобы изменить настройки сегмента, судей и параметры подсчёта.'),
           h('table', { class: 't' }, h('tr', {}, ['№', 'Кратко', 'Название', 'Тип', 'Время', 'Коэфф.', 'Верификация', 'Статус', 'Судей', ''].map((t) => h('th', {}, t))),
@@ -278,12 +308,12 @@ export function competitionPages(ctx) {
               h('td', {},
                 h('button', { class: 'btn', onclick: () => { C.segId = C.segId === s.id ? null : s.id; save('cseg', C.segId); draw(); } }, s.id === C.segId ? 'Закрыть' : 'Открыть'),
                 h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'),
-                h('button', { class: 'x', title: 'Удалить сегмент', onclick: () => { if (confirm(`Удалить сегмент «${s.name}»?`)) { k.segments.splice(i, 1); dirty(); draw(); } } }, '✕'))))),
+                h('button', { class: 'x', title: 'Удалить сегмент', onclick: () => { if (confirm(`Удалить сегмент «${s.name}»?`)) { k.segments.splice(i, 1); pruneFlights(); dirty(); draw(); } } }, '✕'))))),
           h('div', { class: 'row', style: 'margin-top:8px' }, addType, h('button', { class: 'btn', onclick: async () => { try { const r = await act('segment', { categoryId: k.id, type: addType.value }); C.segId = r.segmentId; save('cseg', C.segId); ctx.render(); } catch (e) { toast(e.message, true); } } }, '+ Добавить сегмент'))),
         open ? segWindow(k, open, verifs, draw) : null,
         h('div', { class: 'card' }, h('button', { class: 'btn danger', onclick: () => {
           if (!confirm(`Удалить категорию «${k.name}» вместе с участниками?`)) return;
-          C.comp.categories.splice(C.comp.categories.indexOf(k), 1); C.catId = null; dirty(); ctx.render();
+          C.comp.categories.splice(C.comp.categories.indexOf(k), 1); pruneFlights(); C.catId = null; C.segId = null; dirty(); ctx.render();
         } }, 'Удалить категорию')));
     };
     draw();

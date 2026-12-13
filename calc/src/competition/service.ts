@@ -41,7 +41,9 @@ export function addCategory(c: Competition, b: NewCategory): Category {
     id: newId('k'), name: b.name?.trim() || categoryName(r, b), discipline: b.discipline, level: b.level, gender: b.gender,
     ageGroup: b.ageGroup, birthYears: b.birthYears, segments: b.withSegments === false ? [] : segmentsForCategory(r, b.discipline, b.level, b.gender), entries: [],
   };
-  c.categories.push(k);
+  // новая категория встаёт в конец своего раздела (дисциплины), а не в конец всего списка
+  const last = c.categories.map((x) => x.discipline).lastIndexOf(k.discipline);
+  c.categories.splice(last < 0 ? c.categories.length : last + 1, 0, k);
   return k;
 }
 
