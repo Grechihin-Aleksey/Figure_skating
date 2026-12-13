@@ -1,12 +1,13 @@
 {
  "rules/2024-10-31/rules.json": [
+  "e34eb4067edf84b4d29bc0dc047527e157cb0b22",
   "573f15926e65b8bfc2c03fd2913400077cf71f87",
-  "86aa14625a5b4fe0c4212f3709bde0baf26ec3e5",
-  "e34eb4067edf84b4d29bc0dc047527e157cb0b22"
+  "86aa14625a5b4fe0c4212f3709bde0baf26ec3e5"
  ],
  "season/2026-27/custom-elements.csv": [
   "e9528e394b2540ab000e9ab38017198abf6a4632",
-  "dc5e47ebf46207426b7cc4b2e779158bf2827736"
+  "dc5e47ebf46207426b7cc4b2e779158bf2827736",
+  "1103ebb152a2922eaa068810687bd45b77fc73cd"
  ],
  "season/2026-27/elements/ice_dance.csv": [
   "585832888ae97fd81b608cfee7ab69632416a9ad"
@@ -29,69 +30,91 @@
   "ac038562f9152434ed9660be84ad2eac4a8ddf40"
  ],
  "season/2026-27/verification/1-sp_FS.json": [
-  "1a0b8fc1676c8cacd430d4c9b6e2883eaff6aa70"
+  "1a0b8fc1676c8cacd430d4c9b6e2883eaff6aa70",
+  "a0f4029c10ec955793476eef1b9c43a328fa37c9"
  ],
  "season/2026-27/verification/1-sp_boys_SP.json": [
-  "e0fc15bd53a7a997612f2d3f803e7462ed796d8f"
+  "e0fc15bd53a7a997612f2d3f803e7462ed796d8f",
+  "41b51fdad797f1e52439a475909c20eb3e28c108"
  ],
  "season/2026-27/verification/1-sp_girls_SP.json": [
-  "66288a113caaffc20f440ffce3f5b31b19f88cde"
+  "66288a113caaffc20f440ffce3f5b31b19f88cde",
+  "ac85800ecc9371fa2dd4fd4bbe84bc5b5e59a94d"
  ],
  "season/2026-27/verification/1_jun.json": [
-  "37ebc911a18fed5e0e782521e81e86891402c7ef"
+  "37ebc911a18fed5e0e782521e81e86891402c7ef",
+  "4c57f5e867d9030198a8df876a332476cca451fa"
  ],
  "season/2026-27/verification/2-sp_FS.json": [
-  "d5df32b55565c48a3441bcdd8700215db0624b1a"
+  "d5df32b55565c48a3441bcdd8700215db0624b1a",
+  "454a074cea8024241921a2b532d68f7adb1bdcb2"
  ],
  "season/2026-27/verification/2-sp_boys_SP.json": [
-  "307f8c5a017fcfed6c41e072e06c25de17956439"
+  "307f8c5a017fcfed6c41e072e06c25de17956439",
+  "dbbe4e7f3fd1bbb9b6d100824d207b3838d5fb7b"
  ],
  "season/2026-27/verification/2-sp_girl_SP.json": [
-  "4a08f4cffe838194881996b91826a7f2da67c113"
+  "4a08f4cffe838194881996b91826a7f2da67c113",
+  "c8dfbacbfaf72af4d296001ded0848eb3b31fd7b"
  ],
  "season/2026-27/verification/2_jun.json": [
-  "f84af8b10c435689277f97420262b503ecdff382"
+  "f84af8b10c435689277f97420262b503ecdff382",
+  "7bf045875245b85db74aa3986510b3e15a283df7"
  ],
  "season/2026-27/verification/3-sp_FS.json": [
-  "14ae9e55d72fceebd73ec0ffee7aa9ff3101fe27"
+  "14ae9e55d72fceebd73ec0ffee7aa9ff3101fe27",
+  "4f1597c7d5024ea2d201dbb39ea9c192b75a7ffa"
  ],
  "season/2026-27/verification/3_jun.json": [
-  "7d895bf638ddc0dbff8ef278c4d88390ae7b6aeb"
+  "7d895bf638ddc0dbff8ef278c4d88390ae7b6aeb",
+  "0c98abf7dd27d33e8d707d7bae064720e834e3ec"
  ],
  "season/2026-27/verification/JunFig.json": [
-  "fad47003d1d7d69ebc7665e7abac82c0e971a7c9"
+  "fad47003d1d7d69ebc7665e7abac82c0e971a7c9",
+  "c6373a5972e021fd217a504b4ba818689cbfb8be"
  ],
  "season/2026-27/verification/KMS_Boys_SP.json": [
-  "b15635a19163150f3a81be29986aa9c4f56a7562"
+  "b15635a19163150f3a81be29986aa9c4f56a7562",
+  "6ca11081d4a6ce581fb5cecd4de15b55df2e9d70"
  ],
  "season/2026-27/verification/KMS_FS.json": [
-  "a63d2ca60e8cff0ce6d24d1cdd8f753a8e301918"
+  "a63d2ca60e8cff0ce6d24d1cdd8f753a8e301918",
+  "331943be7ddbfb88bb8dec8296a207e9204612c8"
  ],
  "season/2026-27/verification/KMS_Girls_SP.json": [
-  "601a6386b9ecc81f7c5add2128c6897ec6523ece"
+  "601a6386b9ecc81f7c5add2128c6897ec6523ece",
+  "7bc6f43610b1e6f48522abe4e41c5beae07d3127"
  ],
  "season/2026-27/verification/MS_FS.json": [
-  "ba371eeacde6e947c2e4083adc782ad7bcccc1d0"
+  "ba371eeacde6e947c2e4083adc782ad7bcccc1d0",
+  "f58ba723de4316ad130eb87a32f4e92a13afa068"
  ],
  "season/2026-27/verification/MS_Men_SP.json": [
-  "91cdc17dc5399584e73f3a30a2fce95e5db08fdb"
+  "91cdc17dc5399584e73f3a30a2fce95e5db08fdb",
+  "bf01e59623a6e37ea27e67567f657ab021d5da59"
  ],
  "season/2026-27/verification/MS_Women_SP.json": [
-  "72c230c35a5260ad6c2145608499577c4c8da0e5"
+  "72c230c35a5260ad6c2145608499577c4c8da0e5",
+  "d29542a0302e0bd7ea86bf9a50d90d56490a1377"
  ],
  "season/2026-27/verification/SPZ-S_boys_SP.json": [
-  "91e0a1aafa3b285683be3e18a81a19dc4f2d526c"
+  "91e0a1aafa3b285683be3e18a81a19dc4f2d526c",
+  "fca55172e7506990ed80ff053c29a478c4ca8edc"
  ],
  "season/2026-27/verification/SPZ-S_girl_SP.json": [
-  "93caa2ea422ab472e0e55781eca3a60cd4ef2777"
+  "93caa2ea422ab472e0e55781eca3a60cd4ef2777",
+  "7d7565917ed7f8cb595f4677be76eda67dbcef2b"
  ],
  "season/2026-27/verification/SPZ_FS.json": [
-  "dbd0ba1ce08563913a25908285bc82a29bd3a4d3"
+  "dbd0ba1ce08563913a25908285bc82a29bd3a4d3",
+  "0660528f0ac996a6a6d4ec2b9b83ec1e93aa9081"
  ],
  "season/2026-27/verification/SPZ_boys_SP.json": [
-  "5204f3d5bc6431518a58f2b92add48447d8ead2e"
+  "5204f3d5bc6431518a58f2b92add48447d8ead2e",
+  "c63b7518e0e5584b52c090774e5bf56fd931fd4d"
  ],
  "season/2026-27/verification/SPZ_girl_SP.json": [
-  "c4d3ba2669f1ce9c8a2f4ea255d43a938b2445aa"
+  "c4d3ba2669f1ce9c8a2f4ea255d43a938b2445aa",
+  "52c19857ecb7ab7f82ca78a7ae642bd1758fd19c"
  ]
 }

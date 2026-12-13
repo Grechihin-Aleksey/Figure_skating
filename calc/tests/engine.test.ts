@@ -89,6 +89,23 @@ test('верификация: лишний элемент сверх лимит�
   assert.equal(v.elements[4], '2Lo*'); // пятый прыжковый элемент при лимите 4
 });
 
+test('верификация ПП КМС/МС: дорожка шагов запрещена, хореографическая последовательность и вращение засчитываются', () => {
+  for (const name of ['KMS FS', 'MS FS']) {
+    const g = season.verification.get(name)!;
+    const v = verify(season, 'singles', g, ['3Lz', '2A', 'CCoSp4', 'FCSp4', 'StSq3', 'ChSq1', 'ChSp1']);
+    assert.equal(v.elements[4], 'StSq3*', name);
+    assert.equal(v.elements[5], 'ChSq1', name);
+    assert.ok(!v.violations.some((x) => x.rule === 'need ChSp'), `${name}: ChSp1 должен засчитываться`);
+  }
+});
+
+test('верификация КП КМС/МС: дорожка шагов разрешена', () => {
+  for (const name of ['KMS Girls SP', 'MS Women SP']) {
+    const v = verify(season, 'singles', season.verification.get(name)!, ['3Lz+3T', '2A', '3F', 'FCSp4', 'CCoSp4', 'LSp4', 'StSq3']);
+    assert.equal(v.elements[6], 'StSq3', name);
+  }
+});
+
 test('сегмент: TES + PCS − снижения', () => {
   const r = scoreSegment(season, {
     discipline: 'singles',

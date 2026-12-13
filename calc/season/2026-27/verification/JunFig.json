@@ -71,8 +71,8 @@
       "name": "illegal StSq, ChSpl",
       "type": "forbidden",
       "element_types": [
-        "choreo",
-        "step"
+        "step",
+        "choreo"
       ],
       "elements": [
         "StSq",
@@ -84,7 +84,6 @@
       "name": "Req ChSq",
       "type": "required",
       "element_types": [
-        "step",
         "choreo"
       ],
       "elements": [

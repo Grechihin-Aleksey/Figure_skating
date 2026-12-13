@@ -152,7 +152,6 @@
       "name": "max choreo",
       "type": "max_elements",
       "element_types": [
-        "step",
         "choreo"
       ],
       "max": 1,
@@ -165,8 +164,8 @@
       "name": "illegal StSq, ChSpl",
       "type": "forbidden",
       "element_types": [
-        "choreo",
-        "step"
+        "step",
+        "choreo"
       ],
       "elements": [
         "StSq",

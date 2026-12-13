@@ -126,7 +126,8 @@
       "name": "need ChSp",
       "type": "required",
       "element_types": [
-        "spin"
+        "spin",
+        "choreo"
       ],
       "elements": [
         "ChSp",
@@ -139,8 +140,7 @@
       "name": "max ChSq",
       "type": "max_elements",
       "element_types": [
-        "choreo",
-        "step"
+        "choreo"
       ],
       "max": 1,
       "elements": [
@@ -152,8 +152,8 @@
       "name": "illegal StSq, ChSpl",
       "type": "forbidden",
       "element_types": [
-        "choreo",
-        "step"
+        "step",
+        "choreo"
       ],
       "elements": [
         "StSq",
@@ -173,13 +173,12 @@
     },
     {
       "name": "max 1 SEQ",
-      "type": "max_repeats",
-      "elements": [
-        "SЕQ"
+      "type": "max_elements",
+      "element_types": [
+        "sequence"
       ],
       "max": 1,
-      "scope": "program",
-      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
+      "comment": "Не больше одной секвенции (было правило с кодом «SЕQ», которое не срабатывало)"
     }
   ]
 }
