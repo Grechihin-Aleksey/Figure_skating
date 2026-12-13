@@ -480,13 +480,13 @@ const RULES = {
   max_elements: { name: 'Не больше N элементов', desc: 'Лишние элементы этого типа (сверх max) получают «*».', fields: ['element_types', 'elements', 'match', 'max'] },
   jump_rotations: { name: 'Обороты прыжков', desc: 'Прыжки с числом оборотов вне min–max получают «*». Например, каскад 2+2 в 1 юн.: 1T в 2Lo+1T не засчитывается.', fields: ['scope', 'min_rotations', 'max_rotations'] },
   max_jumps_in_combination: { name: 'Прыжков в каскаде', desc: 'В каскаде не больше max прыжков, лишние получают «*».', fields: ['max'] },
-  max_repeats: { name: 'Повторы прыжка', desc: 'Один прыжок не больше max раз.', fields: ['element_types', 'elements', 'max', 'scope'] },
+  max_repeats: { name: 'Повторы', desc: 'Один прыжок (или вращение) не больше max раз. «По типу» — 2T и 3T считаются одним прыжком (тулуп).', fields: ['element_types', 'elements', 'max', 'scope', 'by', 'per_element'] },
   max_combinations_with_jumps: { name: 'Каскадов из N прыжков', desc: 'Не больше max каскадов, в которых jumps и более прыжков.', fields: ['max', 'jumps'] },
 };
 const FIELD = {
   element_types: 'Типы элементов (через запятую): jump, solo_jump, combination, sequence, spin, step, choreo, lift…',
   elements: 'Коды элементов (через запятую)', match: 'Сравнение кодов', min: 'min', max: 'max', jumps: 'прыжков в каскаде',
-  scope: 'Где', min_rotations: 'мин. оборотов', max_rotations: 'макс. оборотов',
+  scope: 'Где', by: 'Считать', per_element: 'Одинаковые в каскаде', min_rotations: 'мин. оборотов', max_rotations: 'макс. оборотов',
 };
 
 // ---------- Простое описание верификации ----------
@@ -525,13 +525,13 @@ function ruleText(r) {
     case 'max_elements': {
       if (r.elements?.length) return `Не больше ${r.max} из ${what}`;
       const t = r.element_types ?? [];
-      const plural = t.includes('jump') ? VT.jump : t.length === 1 ? ({ combination: 'каскадов', sequence: 'секвенций', solo_jump: 'сольных прыжков', ...VT })[t[0]] ?? t[0] : typesStr(r) || 'элементов';
+      const plural = t.includes('jump') ? VT.jump : t.length === 2 && t.includes('combination') && t.includes('sequence') ? 'каскадов и комбинаций прыжков' : t.length === 1 ? ({ combination: 'каскадов', sequence: 'комбинаций прыжков (SEQ)', solo_jump: 'сольных прыжков', ...VT })[t[0]] ?? t[0] : typesStr(r) || 'элементов';
       return `Не больше ${r.max} ${plural}`;
     }
     case 'max_jumps_in_combination': return `В каскаде не больше ${r.max} прыжков`;
     case 'max_repeats': {
       const spin = (r.element_types ?? []).length > 0 && !(r.element_types ?? []).some((t) => t === 'jump' || t === 'solo_jump' || t === 'combination' || t === 'sequence');
-      const subj = r.elements?.length ? `${spin ? 'Элементы' : 'Прыжки'} ${what}` : spin ? `Одно ${(r.element_types ?? []).map((t) => VT_ONE[t] ?? t).join(' / ')}` : 'Один прыжок';
+      const subj = r.elements?.length ? `${spin ? 'Элементы' : 'Прыжки'} ${what}` : spin ? `Одно ${(r.element_types ?? []).map((t) => VT_ONE[t] ?? t).join(' / ')}` : r.by === 'type' ? 'Прыжок одного типа (любые обороты)' : 'Один прыжок';
       return `${subj} — не больше ${r.max} раз${r.scope === 'combination' ? ' в каскаде' : ''}`;
     }
     case 'jump_rotations': return `Обороты прыжков${r.scope === 'combination' ? ' в каскадах' : r.scope === 'solo' ? ' (сольные)' : ''}: от ${r.min_rotations ?? '—'} до ${r.max_rotations ?? '—'}`;
@@ -576,7 +576,7 @@ function simpleVerif(g, touch, redraw) {
       kinds.map((t) => slot(isCount(t), () => ({ name: `не больше ${VT[t]}`, type: 'max_elements', element_types: [t] }), VT[t][0].toUpperCase() + VT[t].slice(1))),
       pairs ? null : slot((r) => r.type === 'max_elements' && !r.elements?.length && (r.element_types ?? []).length === 1 && r.element_types[0] === 'combination', () => ({ name: 'не больше каскадов', type: 'max_elements', element_types: ['combination'] }), 'Каскадов'),
       slot((r) => r.type === 'max_jumps_in_combination', () => ({ name: 'прыжков в каскаде', type: 'max_jumps_in_combination' }), 'Прыжков в каскаде'),
-      slot((r) => r.type === 'max_repeats' && !r.elements?.length && (r.scope ?? 'program') === 'program' && (!r.element_types?.length || r.element_types.includes('jump')), () => ({ name: 'повтор прыжка', type: 'max_repeats', element_types: ['jump'], scope: 'program' }), 'Один прыжок, раз')),
+      slot((r) => r.type === 'max_repeats' && !r.elements?.length && (r.scope ?? 'program') === 'program' && r.by !== 'type' && (!r.element_types?.length || r.element_types.includes('jump')), () => ({ name: 'повтор прыжка', type: 'max_repeats', element_types: ['jump'], scope: 'program' }), 'Один прыжок, раз')),
     h('h3', {}, '2. Обязательные элементы'),
     required.length ? h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Не меньше'), h('th', {}, 'Из элементов'), h('th', {}, 'Тип'), h('th', {}, 'Уровень'), h('th', {})),
       required.map((r) => h('tr', {},
@@ -610,6 +610,8 @@ function pageVerification(main) {
       const meta = RULES[r.type] ?? { name: r.type, desc: '', fields: Object.keys(r).filter((k) => !['name', 'type', 'comment', 'review'].includes(k)) };
       const input = (k) => {
         if (k === 'match') return sel({ exact: 'точно (CCoSp4)', family: 'любой уровень (CCoSp)' }, r.match ?? 'exact', (v) => { r.match = v; touch(); });
+        if (k === 'by') return sel({ code: 'по коду (3T)', type: 'по типу (тулуп)' }, r.by ?? 'code', (v) => { if (v === 'type') r.by = v; else delete r.by; touch(); });
+        if (k === 'per_element') return sel({ '': 'каждый раз', '1': 'один раз' }, r.per_element ? '1' : '', (v) => { if (v) r.per_element = true; else delete r.per_element; touch(); });
         if (k === 'scope') return sel({ program: 'вся программа', combination: 'в каскадах', solo: 'сольные прыжки', all: 'все прыжки' }, r.scope ?? 'program', (v) => { r.scope = v; touch(); });
         if (k === 'element_types' || k === 'elements')
           return h('input', { style: `width:${k === 'elements' ? 420 : 260}px`, value: (r[k] ?? []).join(', '), oninput: (ev) => { const v = ev.target.value.split(/[,;\s]+/).filter(Boolean); if (v.length) r[k] = v; else delete r[k]; touch(); } });

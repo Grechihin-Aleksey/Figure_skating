@@ -45,6 +45,11 @@ export interface VerificationRule {
   scope?: 'program' | 'combination' | 'solo' | 'all';
   min_rotations?: number;
   max_rotations?: number;
+  /** max_repeats: "type" — считать прыжки одного типа независимо от оборотов (2T и 3T — оба тулупы) */
+  by?: 'code' | 'type';
+  /** max_repeats: одинаковые прыжки в одном каскаде считаются один раз */
+  per_element?: boolean;
+  comment?: string;
   review?: string;
 }
 

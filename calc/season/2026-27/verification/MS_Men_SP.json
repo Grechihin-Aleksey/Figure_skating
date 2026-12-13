@@ -2,22 +2,93 @@
   "name": "MS Men SP",
   "discipline": "singles",
   "segment": "SP",
-  "source": "verif.xml WBG_ID=20",
+  "source": "Требования к элементам и содержанию программ 2026/27 (ФФККР) и Руководство ТБ, одиночное катание 2026/27",
   "rules": [
     {
-      "name": "max 3 jump elem",
+      "name": "не больше 3 прыжковых элементов",
       "type": "max_elements",
       "element_types": [
-        "jump",
-        "combination"
+        "jump"
       ],
       "max": 3
     },
     {
-      "name": "need combo",
+      "name": "не больше 1 каскада",
+      "type": "max_elements",
+      "element_types": [
+        "combination",
+        "sequence"
+      ],
+      "max": 1
+    },
+    {
+      "name": "в каскаде не больше 2 прыжков",
+      "type": "max_jumps_in_combination",
+      "max": 2,
+      "comment": "Третий прыжок каскада не имеет стоимости"
+    },
+    {
+      "name": "повтор прыжка",
+      "type": "max_repeats",
+      "element_types": [
+        "jump"
+      ],
+      "max": 1,
+      "scope": "program",
+      "comment": "Повтор прыжка с тем же названием и числом оборотов не оценивается; только каскад может содержать два одинаковых прыжка",
+      "per_element": true
+    },
+    {
+      "name": "Ойлер в каскаде запрещён",
+      "type": "forbidden",
+      "element_types": [
+        "combination",
+        "sequence"
+      ],
+      "elements": [
+        "Eu",
+        "1Eu"
+      ],
+      "match": "family"
+    },
+    {
+      "name": "двойной или тройной аксель",
       "type": "required",
       "element_types": [
-        "jump",
+        "solo_jump"
+      ],
+      "elements": [
+        "2A",
+        "3A"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "тройной или четверной прыжок",
+      "type": "required",
+      "element_types": [
+        "solo_jump"
+      ],
+      "elements": [
+        "3T",
+        "3S",
+        "3Lo",
+        "3F",
+        "3Lz",
+        "4T",
+        "4S",
+        "4Lo",
+        "4F",
+        "4Lz"
+      ],
+      "min": 1,
+      "match": "exact"
+    },
+    {
+      "name": "каскад с тройным или четверным",
+      "type": "required",
+      "element_types": [
         "combination"
       ],
       "elements": [
@@ -35,43 +106,28 @@
         "4A"
       ],
       "min": 1,
-      "match": "exact"
+      "match": "exact",
+      "comment": "Каскад 2+3, 3+3, 4+2 или 4+3; каскад из двух двойных не разрешён"
     },
     {
-      "name": "rep jump elem",
-      "type": "max_repeats",
+      "name": "запрещённые прыжки",
+      "type": "forbidden",
       "element_types": [
-        "jump",
-        "combination"
+        "jump"
       ],
-      "max": 1,
-      "scope": "program",
-      "review": "Перенесено из ISUCalcFS (тип 4), проверьте смысл WBP_NUM2=1"
-    },
-    {
-      "name": "rep in combo",
-      "type": "max_repeats",
-      "element_types": [
-        "combination"
+      "elements": [
+        "1T",
+        "1S",
+        "1Lo",
+        "1F",
+        "1Lz",
+        "1A"
       ],
-      "max": 2,
-      "scope": "combination"
+      "match": "exact",
+      "comment": "Одинарные прыжки не предписаны"
     },
     {
-      "name": "max sub elem",
-      "type": "max_jumps_in_combination",
-      "max": 2
-    },
-    {
-      "name": "max 3 spin",
-      "type": "max_elements",
-      "element_types": [
-        "spin"
-      ],
-      "max": 3
-    },
-    {
-      "name": "need Fly Spin",
+      "name": "прыжок во вращение",
       "type": "required",
       "element_types": [
         "spin"
@@ -79,27 +135,44 @@
       "elements": [
         "FSSp",
         "FCSp",
-        "FLSp",
-        "FUSp"
+        "FUSp",
+        "FLSp"
       ],
       "min": 1,
       "match": "family"
     },
     {
-      "name": "need Ch. Foot Spin",
+      "name": "либела или волчок со сменой ноги",
       "type": "required",
       "element_types": [
         "spin"
       ],
       "elements": [
-        "CSSp",
-        "CCSp"
+        "CCSp",
+        "CSSp"
       ],
       "min": 1,
       "match": "family"
     },
     {
-      "name": "need CCoSp",
+      "name": "не больше 3 вращений",
+      "type": "max_elements",
+      "element_types": [
+        "spin"
+      ],
+      "max": 3
+    },
+    {
+      "name": "вращения не повторяются",
+      "type": "max_repeats",
+      "element_types": [
+        "spin"
+      ],
+      "max": 1,
+      "scope": "program"
+    },
+    {
+      "name": "комбинация вращений со сменой ноги",
       "type": "required",
       "element_types": [
         "spin"
@@ -111,38 +184,43 @@
       "match": "family"
     },
     {
-      "name": "max StSq",
+      "name": "дорожка шагов",
+      "type": "required",
+      "element_types": [
+        "step"
+      ],
+      "elements": [
+        "StSq"
+      ],
+      "min": 1,
+      "match": "family"
+    },
+    {
+      "name": "не больше 1 дорожки шагов",
       "type": "max_elements",
       "element_types": [
         "step"
       ],
-      "max": 1,
       "elements": [
         "StSq"
       ],
+      "max": 1,
       "match": "family"
     },
     {
-      "name": "iilegal elem",
+      "name": "хореоэлементы запрещены",
       "type": "forbidden",
       "element_types": [
-        "jump",
-        "combination",
-        "choreo"
+        "choreo",
+        "spin"
       ],
       "elements": [
-        "1T",
-        "1S",
-        "1Lo",
-        "1F",
-        "1Lz",
-        "1A",
         "ChSq",
-        "ChSq1",
-        "ChSpl",
-        "ChSpl1"
+        "ChSp",
+        "ChSpl"
       ],
-      "match": "exact"
+      "match": "family",
+      "comment": "ChSq, ChSp — только в произвольной программе"
     }
   ]
 }

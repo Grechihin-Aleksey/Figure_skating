@@ -89,21 +89,56 @@ test('верификация: лишний элемент сверх лимит�
   assert.equal(v.elements[4], '2Lo*'); // пятый прыжковый элемент при лимите 4
 });
 
-test('верификация ПП КМС/МС: дорожка шагов запрещена, хореографическая последовательность и вращение засчитываются', () => {
-  for (const name of ['KMS FS', 'MS FS']) {
-    const g = season.verification.get(name)!;
-    const v = verify(season, 'singles', g, ['3Lz', '2A', 'CCoSp4', 'FCSp4', 'StSq3', 'ChSq1', 'ChSp1']);
-    assert.equal(v.elements[4], 'StSq3*', name);
-    assert.equal(v.elements[5], 'ChSq1', name);
-    assert.ok(!v.violations.some((x) => x.rule === 'need ChSp'), `${name}: ChSp1 должен засчитываться`);
-  }
+const vNames = (name: string, els: string[]) => verify(season, 'singles', season.verification.get(name)!, els);
+const fsGood = ['3A', '3Lz+3T', '3F+2A+SEQ', '3Lo', '3S', '2A', 'CCoSp4', 'FCSp4', 'ChSp1', 'ChSq1'];
+
+test('2026/27 ПП: чистая программа МС и КМС без нарушений', () => {
+  assert.deepEqual(vNames('MS FS', [...fsGood, 'StSq3']).violations, []);
+  assert.deepEqual(vNames('KMS FS', fsGood).violations, []);
 });
 
-test('верификация КП КМС/МС: дорожка шагов разрешена', () => {
-  for (const name of ['KMS Girls SP', 'MS Women SP']) {
-    const v = verify(season, 'singles', season.verification.get(name)!, ['3Lz+3T', '2A', '3F', 'FCSp4', 'CCoSp4', 'LSp4', 'StSq3']);
-    assert.equal(v.elements[6], 'StSq3', name);
-  }
+test('2026/27 ПП: дорожка шагов — у МС разрешена, у КМС (юниоры) запрещена', () => {
+  assert.equal(vNames('MS FS', [...fsGood, 'StSq3']).elements[10], 'StSq3');
+  assert.equal(vNames('KMS FS', [...fsGood, 'StSq3']).elements[10], 'StSq3*');
+});
+
+test('2026/27 ПП: засчитываются только ChSq1 и ChSp1', () => {
+  const v = vNames('KMS FS', ['3A', '3Lz+3T', 'CCoSp4', 'FCSp4', 'ChSp', 'ChSq']);
+  assert.ok(v.violations.some((x) => x.rule === 'хореографическое вращение'));
+  assert.ok(!vNames('KMS FS', ['3A', 'CCoSp4', 'FCSp4', 'ChSp1']).violations.some((x) => x.rule === 'хореографическое вращение'));
+});
+
+test('2026/27 ПП: 6 прыжковых элементов, седьмой получает «*»', () => {
+  const v = vNames('KMS FS', [...fsGood.slice(0, 6), '2Lz']);
+  assert.equal(v.elements[6], '2Lz*');
+});
+
+test('2026/27 ПП: Ойлер не считается в прыжках каскада и разрешён один раз', () => {
+  const v = vNames('MS FS', ['3A+Eu+3S', '3Lz+Eu+3F', 'CCoSp4']);
+  assert.equal(v.elements[0], '3A+Eu+3S');
+  assert.ok(v.elements[1].includes('Eu*'), v.elements[1]);
+});
+
+test('2026/27 ПП: прыжок одного типа не больше 3 раз, тройной — не больше 2', () => {
+  const v = vNames('MS FS', ['3T', '3T+2T', '2T', '2A']);
+  assert.equal(v.elements[2], '2T*'); // четвёртый тулуп
+  const w = vNames('MS FS', ['3Lz', '3Lz+2T', '3Lz']);
+  assert.equal(w.elements[2], '3Lz*');
+});
+
+test('2026/27 КП: Ойлер в каскаде и хореоэлементы запрещены; 3T+3T в каскаде разрешён', () => {
+  const v = vNames('MS Women SP', ['2A', '3Lz', '3T+3T', 'FCSp4', 'LSp4', 'CCoSp4', 'StSq3']);
+  assert.deepEqual(v.violations, []);
+  const w = vNames('MS Women SP', ['2A', '3Lz', '3T+Eu+3S', 'ChSq1']);
+  assert.ok(w.elements[2].includes('Eu*'));
+  assert.equal(w.elements[3], 'ChSq1*');
+});
+
+test('2026/27 КП юниорки: 2A, 2Lz/3Lz, 3A запрещён', () => {
+  const v = vNames('KMS Girls SP', ['2A', '3Lz', '2F+2T', 'FCSp4', 'SSp4', 'CCoSp4', 'StSq3']);
+  assert.deepEqual(v.violations, []);
+  assert.equal(vNames('KMS Girls SP', ['3A', '3Lz', '2F+2T']).elements[0], '3A*');
+  assert.ok(vNames('KMS Girls SP', ['2A', '3F', '2F+2T']).violations.some((x) => x.rule === 'двойной или тройной лутц'));
 });
 
 test('сегмент: TES + PCS − снижения', () => {

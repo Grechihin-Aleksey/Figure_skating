@@ -87,10 +87,11 @@
         "choreo"
       ],
       "elements": [
-        "ChSq"
+        "ChSq1"
       ],
       "min": 1,
-      "match": "family"
+      "match": "exact",
+      "comment": "Засчитывается только ChSq1 (подтверждена)"
     },
     {
       "name": "Repetition",
