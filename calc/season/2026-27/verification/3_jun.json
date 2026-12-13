@@ -109,8 +109,8 @@
       "name": "iilegal StSq, ChSq",
       "type": "forbidden",
       "element_types": [
-        "choreo",
-        "step"
+        "step",
+        "choreo"
       ],
       "elements": [
         "StSq",

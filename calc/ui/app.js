@@ -495,6 +495,25 @@ const VT = { jump: 'прыжковых элементов', spin: 'вращен�
 const VT_ONE = { '': 'любой элемент', jump: 'прыжок (любой)', solo_jump: 'сольный прыжок', combination: 'каскад', sequence: 'секвенция', spin: 'вращение', step: 'дорожка шагов', choreo: 'хореографическая последовательность',
   lift: 'поддержка', twist: 'подкрутка', throw: 'выброс', death_spiral: 'тодес', pair_spin: 'парное вращение' };
 const codesStr = (r) => (r.elements ?? []).join(', ');
+/** Типы элемента по его коду из таблиц элементов сезона (StSq → дорожка шагов, ChSq → хореографическая последовательность…) */
+function kindsOfCode(disc, code) {
+  const all = [...(S.info.elements[disc] ?? []), ...S.info.custom.filter((r) => r.discipline === disc)];
+  let hit = all.filter((r) => r.code === code);
+  if (!hit.length) hit = all.filter((r) => r.code.startsWith(code) && /^[0-9BV]*$/.test(r.code.slice(code.length)));
+  return [...new Set(hit.map((r) => r.category))];
+}
+/** Типы для списка кодов (неизвестные коды пропускаются); null — если ни один код не найден */
+function kindsOfCodes(disc, codes) {
+  const k = [...new Set(codes.flatMap((c) => kindsOfCode(disc, c)))];
+  return k.length ? k : null;
+}
+/** «дорожка шагов (StSq), хореографическая последовательность (ChSpl)» — тип с кодами, если типов несколько */
+function kindsLabel(disc, codes) {
+  const by = new Map();
+  for (const c of codes) for (const k of kindsOfCode(disc, c)) by.set(k, [...(by.get(k) ?? []), c]);
+  if (by.size <= 1) return [...by.keys()].map((k) => VT_ONE[k] ?? k).join('');
+  return [...by].map(([k, cs]) => `${VT_ONE[k] ?? k} (${cs.join(', ')})`).join('; ');
+}
 const typesStr = (r) => (r.element_types ?? []).map((t) => VT_ONE[t] ?? t).join(' / ');
 /** Описание правила обычными словами */
 function ruleText(r) {
@@ -510,7 +529,11 @@ function ruleText(r) {
       return `Не больше ${r.max} ${plural}`;
     }
     case 'max_jumps_in_combination': return `В каскаде не больше ${r.max} прыжков`;
-    case 'max_repeats': return `${r.elements?.length ? `Прыжки ${what}` : 'Один прыжок'} — не больше ${r.max} раз${r.scope === 'combination' ? ' в каскаде' : ''}`;
+    case 'max_repeats': {
+      const spin = (r.element_types ?? []).length > 0 && !(r.element_types ?? []).some((t) => t === 'jump' || t === 'solo_jump' || t === 'combination' || t === 'sequence');
+      const subj = r.elements?.length ? `${spin ? 'Элементы' : 'Прыжки'} ${what}` : spin ? `Одно ${(r.element_types ?? []).map((t) => VT_ONE[t] ?? t).join(' / ')}` : 'Один прыжок';
+      return `${subj} — не больше ${r.max} раз${r.scope === 'combination' ? ' в каскаде' : ''}`;
+    }
     case 'jump_rotations': return `Обороты прыжков${r.scope === 'combination' ? ' в каскадах' : r.scope === 'solo' ? ' (сольные)' : ''}: от ${r.min_rotations ?? '—'} до ${r.max_rotations ?? '—'}`;
     case 'max_combinations_with_jumps': return `Не больше ${r.max} каскадов из ${r.jumps} и более прыжков`;
     default: return r.name;
@@ -530,9 +553,18 @@ function simpleVerif(g, touch, redraw) {
       touch(); redraw();
     } }));
   };
-  const typeSel = (r) => sel(VT_ONE, r.element_types?.[0] ?? '', (v) => { if (v) r.element_types = [v]; else delete r.element_types; touch(); redraw(); });
+  const disc = groupDisc(g);
+  // Если коды указаны — тип определяется по ним (StSq — дорожка шагов, ChSq — хореографическая последовательность),
+  // выбирать вручную нужно только когда кодов нет («запрещены все поддержки»)
+  const typeSel = (r) => {
+    const auto = r.elements?.length ? kindsOfCodes(disc, r.elements) : null;
+    if (auto) return h('span', { title: 'Тип определён по кодам элементов' }, kindsLabel(disc, r.elements));
+    return sel(VT_ONE, r.element_types?.[0] ?? '', (v) => { if (v) r.element_types = [v]; else delete r.element_types; touch(); redraw(); });
+  };
   const codesIn = (r, w = 320) => h('input', { style: `width:${w}px`, placeholder: 'коды через запятую, например 1A, 2S, 2T', value: codesStr(r), onchange: (ev) => {
-    const v = ev.target.value.split(/[,;\s]+/).filter(Boolean); if (v.length) r.elements = v; else delete r.elements; touch(); redraw(); } });
+    const v = ev.target.value.split(/[,;\s]+/).filter(Boolean);
+    if (v.length) { r.elements = v; const k = kindsOfCodes(disc, v); if (k) r.element_types = k; } else delete r.elements;
+    touch(); redraw(); } });
   const del = (r) => h('button', { class: 'x', title: 'Убрать', onclick: () => { g.rules.splice(g.rules.indexOf(r), 1); touch(); redraw(); } }, '✕');
   const required = g.rules.filter((r) => r.type === 'required');
   const forbidden = g.rules.filter((r) => r.type === 'forbidden');
@@ -544,7 +576,7 @@ function simpleVerif(g, touch, redraw) {
       kinds.map((t) => slot(isCount(t), () => ({ name: `не больше ${VT[t]}`, type: 'max_elements', element_types: [t] }), VT[t][0].toUpperCase() + VT[t].slice(1))),
       pairs ? null : slot((r) => r.type === 'max_elements' && !r.elements?.length && (r.element_types ?? []).length === 1 && r.element_types[0] === 'combination', () => ({ name: 'не больше каскадов', type: 'max_elements', element_types: ['combination'] }), 'Каскадов'),
       slot((r) => r.type === 'max_jumps_in_combination', () => ({ name: 'прыжков в каскаде', type: 'max_jumps_in_combination' }), 'Прыжков в каскаде'),
-      slot((r) => r.type === 'max_repeats' && !r.elements?.length && (r.scope ?? 'program') === 'program', () => ({ name: 'повтор прыжка', type: 'max_repeats', element_types: ['jump'], scope: 'program' }), 'Один прыжок, раз')),
+      slot((r) => r.type === 'max_repeats' && !r.elements?.length && (r.scope ?? 'program') === 'program' && (!r.element_types?.length || r.element_types.includes('jump')), () => ({ name: 'повтор прыжка', type: 'max_repeats', element_types: ['jump'], scope: 'program' }), 'Один прыжок, раз')),
     h('h3', {}, '2. Обязательные элементы'),
     required.length ? h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Не меньше'), h('th', {}, 'Из элементов'), h('th', {}, 'Тип'), h('th', {}, 'Уровень'), h('th', {})),
       required.map((r) => h('tr', {},

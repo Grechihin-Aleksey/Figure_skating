@@ -133,8 +133,7 @@
       "name": "max step",
       "type": "max_elements",
       "element_types": [
-        "step",
-        "choreo"
+        "step"
       ],
       "max": 1,
       "elements": [
@@ -174,8 +173,7 @@
       "element_types": [
         "jump",
         "combination",
-        "choreo",
-        "step"
+        "choreo"
       ],
       "elements": [
         "1T",

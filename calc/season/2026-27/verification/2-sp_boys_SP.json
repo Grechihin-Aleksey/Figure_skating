@@ -120,8 +120,7 @@
       "type": "forbidden",
       "element_types": [
         "jump",
-        "choreo",
-        "step"
+        "choreo"
       ],
       "elements": [
         "1T",
