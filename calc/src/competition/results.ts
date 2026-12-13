@@ -20,9 +20,9 @@ export function judgeCount(seg: Segment): number {
   return seg.panelSize || named || 5;
 }
 
-/** Какие таблицы стоимостей предпочесть: паттерн-танцы — с ключевыми точками, РТ/ПТ — танцевальные элементы */
+/** Какие таблицы стоимостей предпочесть: паттерн-танцы — с ключевыми точками или без (как задано у сегмента), РТ/ПТ — танцевальные элементы */
 export function preferTables(seg: Segment): string[] {
-  if (seg.type === 'PD') return ['pattern_kp', 'pattern'];
+  if (seg.type === 'PD') return seg.keypoints === false ? ['pattern', 'pattern_kp'] : ['pattern_kp', 'pattern'];
   if (seg.type === 'RD' || seg.type === 'FD') return ['dance'];
   return [];
 }
@@ -102,6 +102,8 @@ export function recalcSegment(season: Season, cat: Category, seg: Segment): { wa
     const sp = scorePerformance(season, cat, seg, perf);
     sp.warnings.forEach((w) => warnings.add(w));
     const d = sp.detail;
+    // элемент не найден в шкале сезона и т. п. — с именем участника, чтобы было видно, где исправить
+    if (d.errors.length) { const e = cat.entries.find((x) => x.id === id)!; d.errors.forEach((err) => warnings.add(`${entryName(e)} (ст. № ${start.get(id) ?? '—'}): ${err}`)); }
     items.push({
       id, points: d.total, tie: seg.priority === 'pcs' ? d.pcs : d.tes,
       r: { points: d.total, place: 0, tes: d.tes, pcs: d.pcs, ded: d.deductions, start: start.get(id) },

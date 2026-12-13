@@ -112,6 +112,10 @@ export interface Segment {
   verification: string;
   /** Название паттерн-танца */
   dance?: string;
+  /** Паттерн-танец: имя танца в таблице стоимостей (Fourteenstep, European Waltz…) */
+  danceGroup?: string;
+  /** Паттерн-танец с ключевыми точками (1 и 2 сп. разряд) или без (3 сп.); не задано — с ключевыми точками */
+  keypoints?: boolean;
   components: Component[];
   deductions: Deduction[];
   date?: string;

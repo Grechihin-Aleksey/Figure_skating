@@ -246,7 +246,7 @@ export function competitionPages(ctx) {
           field('Пол', (() => { const x = h('select', { onchange: () => { [b.gender, b.who] = x.value.split('|'); b.name = ''; draw(); } }, Object.entries(genders).map(([v, t]) => h('option', { value: v }, t))); x.value = `${b.gender}|${b.who}`; return x; })()),
           field('Возраст или годы рождения (необязательно)', h('input', { style: 'width:220px', placeholder: '2016-2017 гр или 10-12 лет', title: 'Пишется в название категории как есть', value: b.birthYears, oninput: (e) => { b.birthYears = e.target.value; b.name = ''; nameInput.value = preview(); } }))),
         h('div', { class: 'row', style: 'margin-top:8px' }, field('Название категории', nameInput)),
-        h('p', { class: 'hint' }, presets.length ? `Сегменты по правилам: ${presets.map((p) => `${p.type === 'PD' ? `${p.count ?? 1}× паттерн-танец` : p.name} (${mmss(p.time)})`).join(', ')}` : 'Для этого разряда нет шаблонов сегментов: добавьте сегменты вручную.'),
+        h('p', { class: 'hint' }, presets.length ? `Сегменты по правилам: ${presets.map((p) => `${p.type === 'PD' ? `${p.count ?? 1}× паттерн-танец ${p.keypoints ? 'с ключевыми точками' : 'без ключевых точек'}` : p.name} (${mmss(p.time)})`).join(', ')}` : 'Для этого разряда нет шаблонов сегментов: добавьте сегменты вручную.'),
         h('button', { class: 'btn primary', id: 'cat-create', onclick: async () => {
           try { const { who: _w, ...nb } = b; const res = await act('category', { ...nb, name: nameInput.value }); C.catId = res.categoryId; save('ccat', C.catId); ctx.render(); toast('Категория создана'); } catch (e) { toast(e.message, true); }
         } }, 'Создать категорию'));
@@ -307,6 +307,29 @@ export function competitionPages(ctx) {
     return box;
   }
 
+  /** Выбор паттерн-танца из таблицы стоимостей сезона: с ключевыми точками (1, 2 сп. разряд) или без (3 сп. разряд) */
+  function danceFields(s, redraw) {
+    const kp = s.keypoints !== false;
+    const list = patternDances(kp);
+    const pick = h('select', { style: 'width:340px', onchange: () => {
+      const d = list.find((x) => x.group === pick.value);
+      s.danceGroup = d?.group; s.dance = d ? d.name : '';
+      if (d) { s.name = `Паттерн-танец: ${d.name}`; s.tvName = s.name; }
+      dirty(); redraw();
+    } }, h('option', { value: '' }, list.length ? '— выберите танец —' : '— в сезоне нет таблицы паттерн-танцев —'), list.map((d) => h('option', { value: d.group }, danceLabel(d))));
+    pick.value = list.some((d) => d.group === s.danceGroup) ? s.danceGroup : '';
+    const kpSel = h('select', { onchange: () => {
+      s.keypoints = kpSel.value === '1';
+      if (s.danceGroup && !patternDances(s.keypoints).some((d) => d.group === s.danceGroup)) { s.danceGroup = undefined; }
+      dirty(); redraw();
+    } }, h('option', { value: '1' }, 'С ключевыми точками (1, 2 сп. разряд)'), h('option', { value: '0' }, 'Без ключевых точек (3 сп. разряд)'));
+    kpSel.value = kp ? '1' : '0';
+    return h('div', { class: 'row' },
+      field('Процедура', kpSel),
+      field(`Танец (${list.length} в таблице сезона)`, pick),
+      field('Название в протоколе', inp(s, 'dance', { style: 'width:220px', placeholder: 'или впишите своё' })));
+  }
+
   function segSetup(k, s, verifs, redraw) {
     const order = Object.fromEntries(k.segments.map((_, i) => [String(i + 1), String(i + 1)]));
     const pos = { v: String(k.segments.indexOf(s) + 1) };
@@ -316,7 +339,7 @@ export function competitionPages(ctx) {
     return h('div', { class: 'form2' },
       h('div', { class: 'row' }, field('Название', inp(s, 'name', { style: 'width:300px' }, redraw)), field('Внешняя ссылка', inp(s, 'externalRef', { style: 'width:140px' }))),
       h('div', { class: 'row' }, field('Название для ТВ/табло', inp(s, 'tvName', { style: 'width:300px' })), field('Рег. номер', inp(s, 'regNo', { style: 'width:140px' }))),
-      s.type === 'PD' ? field('Паттерн-танец', inp(s, 'dance', { style: 'width:300px', placeholder: 'например, Вальс Вилли' })) : null,
+      s.type === 'PD' ? danceFields(s, redraw) : null,
       h('div', { class: 'row' },
         field('Кратко', inp(s, 'short', { style: 'width:60px' }, redraw)),
         field('Тип сегмента', sel(s, 'type', Object.fromEntries((SEG_BY_DISC[k.discipline] ?? Object.keys(SEG_TYPES)).concat(s.type).filter((t, i, a) => a.indexOf(t) === i).map((t) => [t, SEG_TYPES[t]])), redraw)),
@@ -625,6 +648,7 @@ export function competitionPages(ctx) {
       C.comp.categories.flatMap((k) => k.segments.map((s) => h('div', { class: s.id === C.segId && !C.flightId ? 'active' : '', onclick: () => { C.flightId = null; C.catId = k.id; C.segId = s.id; save('ccat', k.id); save('cseg', s.id); ctx.render(); } },
       `${k.name}`, h('small', {}, `${s.short} · ${s.draw ? 'жеребьёвка проведена' : 'нет жеребьёвки'}${flightOf(s.id) ? ' · ⇉ ' + flightOf(s.id).name : ''}`)))));
     const right = h('div');
+    body.append(flightCard());
     body.append(h('div', { class: 'cols' }, h('div', {}, left,
       h('button', { class: 'btn', style: 'margin-top:8px;width:100%', title: 'Участники нескольких категорий одного разряда в общих разминках', onclick: newFlight }, '⇉ Объединить разминки категорий'),
       h('button', { class: 'btn', style: 'margin-top:8px;width:100%', onclick: printAllStartLists }, 'Печать: стартовый протокол')), right));
@@ -640,7 +664,7 @@ export function competitionPages(ctx) {
     right.append(h('div', { class: 'card' }, h('h2', {}, `${k.name} — ${s.name}`),
       h('p', { class: 'hint' }, `Участников: ${k.entries.filter((e) => e.status === 'active').length}. Разминка ${s.timing.warmup} мин, не больше ${s.timing.maxGroup} в группе (п. 13.3). Изменить — в «Категории и сегменты».`),
       h('div', { class: 'row' },
-        field('Способ', (() => { const x = h('select', { id: 'draw-method', onchange: () => { o.method = x.value; } }, Object.entries(DRAW).filter(([v]) => v !== 'manual').map(([v, t]) => h('option', { value: v }, t))); x.value = o.method; return x; })()),
+        field('Способ', (() => { const x = h('select', { id: 'draw-method', onchange: () => { o.method = x.value; } }, Object.entries(DRAW).map(([v, t]) => h('option', { value: v }, t))); x.value = o.method; return x; })()),
         field('Буква (для п. 12.1, пусто — случайная)', h('input', { style: 'width:60px', maxlength: 1, oninput: (e) => (o.letter = e.target.value) })),
         h('button', { class: 'btn primary', id: 'draw-run', onclick: async () => {
           if (s.draw && !confirm('Жеребьёвка уже проведена. Провести заново?')) return;
@@ -657,6 +681,12 @@ export function competitionPages(ctx) {
     const flightGroup = new Map(sched.groups.flatMap((g) => g.skaters.map((x) => [x.entryId, g.n])));
     const groupOf = order.map((id) => { if (inFlight) return flightGroup.get(id) ?? 0; while (left2 === 0 && gi < s.draw.groups.length - 1) left2 = s.draw.groups[++gi]; left2--; return gi + 1; });
     const move = (i, d) => { const j = i + d; if (j < 0 || j >= order.length) return; [order[i], order[j]] = [order[j], order[i]]; s.draw.method = 'manual'; dirty(); ctx.render(); };
+    /** Стартовый номер вручную: участник встаёт на указанное место, остальные сдвигаются */
+    const placeAt = (id, n) => {
+      const i = order.indexOf(id), j = Math.max(1, Math.min(order.length, Math.round(n))) - 1;
+      if (i < 0 || !Number.isFinite(n) || j === i) return;
+      order.splice(i, 1); order.splice(j, 0, id); s.draw.method = 'manual'; dirty(); ctx.render();
+    };
     const groupsInput = h('input', { style: 'width:160px', value: s.draw.groups.join('+'), onchange: (e) => { s.draw.groups = e.target.value.split(/[+, ]+/).map(Number).filter((n) => n > 0); dirty(); ctx.render(); } });
     const autoGroups = () => {
       const n = order.length, max = s.timing.maxGroup, g = Math.ceil(n / Math.max(1, max)), base = Math.floor(n / g), rem = n % g;
@@ -664,7 +694,7 @@ export function competitionPages(ctx) {
     };
     right.append(h('div', { class: 'card' },
       h('div', { class: 'row', style: 'justify-content:space-between' },
-        h('div', {}, h('h2', {}, 'Стартовый порядок и группы разминки'), h('p', { class: 'hint' }, `${DRAW[s.draw.method]}${s.draw.letter ? `, буква «${s.draw.letter}»` : ''}. Стрелками можно поменять порядок вручную.`)),
+        h('div', {}, h('h2', {}, 'Стартовый порядок и группы разминки'), h('p', { class: 'hint' }, `${DRAW[s.draw.method]}${s.draw.letter ? `, буква «${s.draw.letter}»` : ''}. Стартовый номер можно вписать вручную или поменять стрелками.`)),
         h('div', { class: 'row' }, inFlight ? h('button', { class: 'btn', onclick: () => { C.flightId = inFlight.id; ctx.render(); } }, `⇉ Разминки — в «${inFlight.name}»`) : [field('Группы разминки', groupsInput), h('button', { class: 'btn', onclick: autoGroups }, 'По правилам (табл. 5)')],
           h('button', { class: 'btn', onclick: () => printStartList(k, s) }, 'Печать стартового протокола'))),
       sched.warnings.length ? h('div', {}, sched.warnings.map((w) => h('p', { class: 'violation' }, w))) : null,
@@ -674,7 +704,7 @@ export function competitionPages(ctx) {
           const gg = sched.groups.find((x) => x.n === groupOf[i]);
           return [first ? h('tr', { class: 'warmup' }, h('td', { colspan: 7 }, `Разминка ${groupOf[i]}`, gg ? ` · ${hhmm(gg.warmupStart)}–${hhmm(gg.warmupEnd)}` : '', ` · ${inFlight ? (gg?.skaters.length ?? '') + ' уч. этой категории (вместе с другими категориями)' : (s.draw.groups[groupOf[i] - 1] ?? '') + ' уч.'}`)) : null,
           h('tr', { class: (groupOf[i] % 2 ? '' : 'alt') + (last ? ' glast' : '') },
-          h('td', { class: 'n' }, i + 1), h('td', { class: 'n' }, groupOf[i]), h('td', {}, e ? entryName(e) : '?'), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''),
+          h('td', { class: 'n' }, h('input', { type: 'number', class: 'startno', min: 1, max: order.length, value: i + 1, title: 'Стартовый номер: впишите, и участник встанет на это место', onchange: (ev) => placeAt(id, Number(ev.target.value)) })), h('td', { class: 'n' }, groupOf[i]), h('td', {}, e ? entryName(e) : '?'), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''),
           h('td', {}, times.has(id) ? hhmm(times.get(id)) : ''),
           h('td', {}, h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'))),
           last && g?.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 7 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]; }))));
@@ -741,8 +771,9 @@ export function competitionPages(ctx) {
 
   // ---------- Объединённые разминки ----------
   async function flightEditor(right, f) {
+    await flush(); // новое объединение сначала сохраняется, потом считается
     const sch = await api('GET', `competition/${C.comp.id}/schedule`);
-    const fs = sch.flights[f.id];
+    const fs = sch.flights[f.id] ?? { groups: [] };
     const used = new Set((C.comp.flights ?? []).flatMap((x) => x.parts.map((p) => p.segmentId)));
     const free = C.comp.categories.flatMap((k) => k.segments.filter((s) => !used.has(s.id)).map((s) => ({ k, s })));
     const add = h('select', {}, h('option', { value: '' }, '— добавить сегмент —'), free.map(({ k, s }) => h('option', { value: `${k.id}|${s.id}` }, `${k.name} — ${s.name}`)));
@@ -752,7 +783,7 @@ export function competitionPages(ctx) {
     right.append(h('div', { class: 'card' },
       h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, 'Объединённая разминка'),
         h('button', { class: 'btn danger', onclick: () => { if (!confirm('Разъединить? Жеребьёвка и результаты категорий не изменятся.')) return; C.comp.flights = C.comp.flights.filter((x) => x !== f); C.flightId = null; dirty(); ctx.render(); } }, 'Разъединить')),
-      h('p', { class: 'hint' }, 'Участники нескольких категорий выходят одним потоком: категория за категорией, разминки делятся по общему списку. Жеребьёвка, стартовые номера и результаты остаются в своих категориях. Дата и время начала — как у первого сегмента (вкладка «Расписание»).'),
+      h('p', { class: 'hint' }, 'Участники нескольких категорий выходят одним потоком: категория за категорией, разминки делятся по общему списку. Жеребьёвка, стартовые номера и результаты остаются в своих категориях. Дата и время начала — как у первого сегмента (вкладка «Расчёт времени»).'),
       h('div', { class: 'row' }, field('Название в расписании и протоколе', inp(f, 'name', { style: 'width:320px' }, () => ctx.render()))),
       h('table', { class: 't fit' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Категория'), h('th', {}, 'Сегмент'), h('th', {}, 'Участн.'), h('th', {}, 'Жеребьёвка'), h('th', {})),
         f.parts.map((p, i) => { const { k, s } = findCatSeg(p.segmentId); return k ? h('tr', {}, h('td', {}, i + 1), h('td', {}, k.name), h('td', {}, s.name), h('td', { class: 'n' }, k.entries.filter((e) => e.status === 'active').length),
@@ -773,6 +804,34 @@ export function competitionPages(ctx) {
             return h('tr', {}, h('td', { class: 'n' }, x.num), h('td', { class: 'muted' }, k?.name ?? ''), h('td', {}, e ? entryName(e) : x.name), h('td', {}, x.club), h('td', {}, hhmm(x.start))); }),
           g.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 5 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]))));
   }
+  /** Подсказка: сегменты одного типа у разных категорий одного разряда, ещё не объединённые */
+  function flightSuggestions() {
+    const by = new Map();
+    for (const k of C.comp.categories) for (const s of k.segments) {
+      if (flightOf(s.id)) continue;
+      const key = `${k.discipline}|${k.level}|${s.type}|${k.segments.filter((x) => x.type === s.type).indexOf(s)}`;
+      by.set(key, [...(by.get(key) ?? []), { k, s }]);
+    }
+    return [...by.values()].filter((a) => a.length > 1);
+  }
+  function makeFlight(parts) {
+    const { k, s } = parts[0];
+    const f = { id: 'f' + Date.now().toString(36), name: `${levelName(k.level)}, ${s.name.toLowerCase()}`, parts: parts.map((p) => ({ categoryId: p.k.id, segmentId: p.s.id })), groups: [] };
+    C.comp.flights = [...(C.comp.flights ?? []), f];
+    C.flightId = f.id; C.tab = 'draw'; save('ctab', 'draw'); dirty(); ctx.render();
+  }
+  /** Карточка «Объединить разминки» — над жеребьёвкой и расчётом времени */
+  function flightCard() {
+    const sug = flightSuggestions();
+    return h('div', { class: 'card flight-card noprint' },
+      h('div', { class: 'row', style: 'justify-content:space-between;align-items:center' },
+        h('div', {}, h('b', {}, '⇉ Объединённая разминка. '), h('span', { class: 'muted' }, 'Разные категории одного разряда (например, 2 юн. девочки 6–8 и 9–12 лет) — в общих разминках и одном стартовом протоколе; места у каждой категории свои.')),
+        h('button', { class: 'btn primary', onclick: () => { C.tab = 'draw'; save('ctab', 'draw'); newFlight(); } }, '⇉ Объединить разминки категорий')),
+      sug.length ? h('div', { style: 'margin-top:6px' }, h('span', { class: 'muted' }, 'Можно объединить: '),
+        sug.map((a) => h('button', { class: 'btn small', style: 'margin:2px 4px', title: a.map((x) => x.k.name).join(' + '), onclick: () => makeFlight(a) },
+          `${levelName(a[0].k.level)}, ${a[0].s.short}: ${a.length} кат.`))) : null);
+  }
+
   function newFlight() {
     const s = seg(cat());
     const f = { id: 'f' + Date.now().toString(36), name: cat() ? levelName(cat().level) : 'Объединённая разминка', parts: s && !flightOf(s.id) ? [{ categoryId: cat().id, segmentId: s.id }] : [], groups: [] };
@@ -792,6 +851,30 @@ export function competitionPages(ctx) {
     const ids = s.draw?.order?.length ? s.draw.order : k.entries.filter((e) => e.status === 'active').map((e) => e.id);
     return ids.map((id) => byId.get(id)).filter(Boolean);
   };
+  // ---------- Паттерн-танцы ----------
+  const DANCE_RU = {
+    Fourteenstep: 'Четырнадцатишаговый', Foxtrot: 'Фокстрот', 'Rocker Foxtrot': 'Рокер-фокстрот', 'Tea-Time Foxtrot': 'Фокстрот «Ти-тайм»', 'Ten Fox': 'Тен-фокс',
+    'Swing Dance': 'Свинг', 'Dutch Waltz': 'Голландский вальс', 'Willow Waltz': 'Вальс Вилли', 'European Waltz': 'Европейский вальс', 'American Waltz': 'Американский вальс',
+    'Westminster Waltz': 'Вестминстерский вальс', 'Viennese Waltz': 'Венский вальс', 'Austrian Waltz': 'Австрийский вальс', 'Starlight Waltz': 'Вальс «Старлайт»',
+    'Ravensburger Waltz': 'Равенсбургский вальс', 'Golden Waltz': 'Золотой вальс', 'Hickory Hoedown': 'Хикори-хоудаун', Kilian: 'Килиан', Kilan: 'Килиан',
+    'Yankee Polka': 'Янки-полька', Quickstep: 'Квикстеп', Finnstep: 'Финнстеп', 'Paso Doble': 'Пасодобль', Rhumba: 'Румба', 'Cha Cha Congelado': 'Ча-ча Конгеладо',
+    'Silver Samba': 'Серебряная самба', 'Tango Fiesta': 'Танго «Фиеста»', 'Tango Canasta': 'Танго «Канаста»', Tango: 'Танго', 'Argentine Tango': 'Аргентинское танго',
+    'Tango Romantica': 'Танго «Романтика»', 'Rhythm Blues': 'Ритм-блюз', Blues: 'Блюз', 'Midnight Blues': 'Полночный блюз',
+  };
+  /** Паттерн-танцы из таблицы стоимостей сезона: с ключевыми точками или без. Для каждого — коды начала последовательностей (уровень B) */
+  function patternDances(kp) {
+    const cat = kp ? 'pattern_kp' : 'pattern';
+    const out = new Map();
+    for (const r of S.info?.elements?.ice_dance ?? []) {
+      if (r.category !== cat || !r.group) continue;
+      const d = out.get(r.group) ?? { group: r.group, name: DANCE_RU[r.group] ?? r.group, codes: [] };
+      if (r.name && /B$/.test(r.code)) d.codes.push(r.code);
+      out.set(r.group, d);
+    }
+    return [...out.values()];
+  }
+  const danceLabel = (d) => (d.name === d.group ? d.group : `${d.name} (${d.group})`);
+
   function blankPerf(s, codes = []) {
     const n = judgeCount(s);
     return { status: 'ok', judges: n, elements: codes.map((code) => ({ code, judges: Array(n).fill(null), secondHalf: false, info: '' })),
@@ -815,6 +898,8 @@ export function competitionPages(ctx) {
       const list = p && (free ? p.plannedFS : p.plannedSP);
       if (list?.length) return list;
     }
+    // паттерн-танец: последовательности выбранного танца на базовом уровне, уровень правит техбригада
+    if (s.type === 'PD' && s.danceGroup) return patternDances(s.keypoints !== false).find((d) => d.group === s.danceGroup)?.codes ?? [];
     return [];
   }
   const segPick = (render) => h('div', { class: 'list', id: 'seglist' }, C.comp.categories.flatMap((k) => k.segments.map((s) => {
@@ -1035,6 +1120,7 @@ export function competitionPages(ctx) {
     const seg0 = C.comp.categories[0]?.segments[0];
     if (seg0) Object.assign(all, { between: seg0.timing.between, judging: seg0.timing.judging, judgingLast: seg0.timing.judgingLast, resurface: seg0.timing.resurface / 60 });
     const allIn = (key, label, w = 60) => field(label, h('input', { type: 'number', min: 0, style: `width:${w}px`, value: all[key], oninput: (e) => (all[key] = Number(e.target.value)) }));
+    body.append(flightCard());
     body.append(h('div', { class: 'card noprint' },
       h('p', { class: 'hint', style: 'margin:0 0 6px' }, 'Время выступления участника = выход на старт + время программы (из разряда категории) + работа судей. Последний в разминке — с отдельным временем судей. Перед каждой разминкой — разминка, после указанных разминок и после категории — подготовка льда. Время начала каждой категории задаётся здесь; «Подряд» ставит категории дня одну за другой.'),
       h('div', { class: 'row' }, allIn('between', 'Выход на старт, с'), allIn('judging', 'Работа судей, с'), allIn('judgingLast', 'Судьи после последнего в разминке, с'), allIn('resurface', 'Подготовка льда, мин'),

@@ -122,6 +122,7 @@ export function segmentFromPreset(r: Rules, p: Preset, level: string, n = 1): Se
     timing, panel: [], status: 'planned', tvName: p.name, priority: p.priority ?? (p.type === 'SP' || p.type === 'RD' ? 'tes' : 'pcs'),
     componentFactor: p.component_factor ?? 1, danceLiftFactor: p.dance_lift_factor ?? 1, majority: p.majority ?? [],
     timeTolerance: p.time_tolerance ?? 10, qualCrit: 'none', qualCount: 0, panelSize: 0,
+    ...(p.type === 'PD' ? { keypoints: !!p.keypoints } : {}),
   };
 }
 
