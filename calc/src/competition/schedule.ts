@@ -106,7 +106,11 @@ export function syncFlights(c: Competition) {
   }
 }
 
-export interface DayItem { categoryId: string; segmentId: string; category: string; segment: string; short: string; start: number; end: number; entries: number; groups: number; flightId?: string }
+export interface DayItem { categoryId: string; segmentId: string; category: string; segment: string; short: string; start: number; end: number; entries: number; groups: number; flightId?: string;
+  /** Подготовка льда после категории (входит в end) */
+  iceAfter?: { start: number; end: number };
+  /** Подготовка льда между разминками внутри категории */
+  ice?: { start: number; end: number }[] }
 export interface DayPlan { date: string; items: DayItem[]; warnings: string[] }
 
 /** Расписание по дням: все сегменты с датой, по времени начала; проверка наложений и п. 11.8 */
@@ -116,14 +120,14 @@ export function competitionDays(c: Competition): DayPlan[] {
     const parts = flightParts(c, f);
     if (!parts.length) continue;
     const s = scheduleFlight(c, f), seg = parts[0].seg, d = seg.date || '';
-    const item: DayItem = { categoryId: 'flight:' + f.id, segmentId: seg.id, category: f.name, segment: [...new Set(parts.map((p) => p.seg.name))].join(', '), short: [...new Set(parts.map((p) => p.seg.short))].join(', '), start: s.start, end: s.end, entries: s.groups.reduce((a, g) => a + g.skaters.length, 0), groups: s.groups.length, flightId: f.id };
+    const item: DayItem = { categoryId: 'flight:' + f.id, segmentId: seg.id, category: f.name, segment: [...new Set(parts.map((p) => p.seg.name))].join(', '), short: [...new Set(parts.map((p) => p.seg.short))].join(', '), start: s.start, end: s.end, entries: s.groups.reduce((a, g) => a + g.skaters.length, 0), groups: s.groups.length, flightId: f.id, iceAfter: s.iceAfter, ice: s.groups.flatMap((g) => (g.resurface ? [g.resurface] : [])) };
     byDate.set(d, [...(byDate.get(d) ?? []), item]);
   }
   for (const cat of c.categories) for (const seg of cat.segments) {
     if (flightOf(c, seg.id)) continue;
     const d = seg.date || '';
     const s = scheduleSegment(cat, seg);
-    const item: DayItem = { categoryId: cat.id, segmentId: seg.id, category: cat.name, segment: seg.name, short: seg.short, start: s.start, end: s.end, entries: s.groups.reduce((a, g) => a + g.skaters.length, 0), groups: s.groups.length };
+    const item: DayItem = { categoryId: cat.id, segmentId: seg.id, category: cat.name, segment: seg.name, short: seg.short, start: s.start, end: s.end, entries: s.groups.reduce((a, g) => a + g.skaters.length, 0), groups: s.groups.length, iceAfter: s.iceAfter, ice: s.groups.flatMap((g) => (g.resurface ? [g.resurface] : [])) };
     byDate.set(d, [...(byDate.get(d) ?? []), item]);
   }
   return [...byDate.entries()].sort(([a], [b]) => (a || '9').localeCompare(b || '9')).map(([date, items]) => {

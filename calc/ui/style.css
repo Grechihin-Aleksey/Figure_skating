@@ -185,3 +185,5 @@ input.startno { width: 52px; text-align: center; font-weight: 600; }
 .flight-card { border-left: 5px solid var(--blue); padding: 10px 14px; }
 .sp-head { padding: 2px 4px; border-radius: 3px; }
 .sp-block, .sp-head, table.sp tr, table.sp td, #seglist > div { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+table.t tr.ice-row td { color: #c00; font-weight: 600; }
+#main table.t td.n, #main table.t th.n, #main table.t td.c, #main table.t th.c { white-space: nowrap; }
