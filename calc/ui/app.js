@@ -235,7 +235,7 @@ function printPreview() {
   window.scrollTo(0, 0);
 }
 
-const CP = competitionPages({ h, $, api, toast, S, save, load, DISC, render: () => render(), printPreview });
+const CP = competitionPages({ h, $, api, toast, S, save, load, DISC, render: () => render(), printPreview, go: (pg) => { S.page = pg; save('page', pg); render(); window.scrollTo(0, 0); } });
 
 function render() {
   for (const b of $('#nav').children) b.classList.toggle('active', b.dataset.page === S.page);
@@ -489,6 +489,77 @@ const FIELD = {
   scope: 'Где', min_rotations: 'мин. оборотов', max_rotations: 'макс. оборотов',
 };
 
+// ---------- Простое описание верификации ----------
+const VT = { jump: 'прыжковых элементов', spin: 'вращений', step: 'дорожек шагов', choreo: 'хореографических последовательностей',
+  lift: 'поддержек', twist: 'подкруток', throw: 'выбросов', death_spiral: 'тодесов', pair_spin: 'парных вращений' };
+const VT_ONE = { '': 'любой элемент', jump: 'прыжок (любой)', solo_jump: 'сольный прыжок', combination: 'каскад', sequence: 'секвенция', spin: 'вращение', step: 'дорожка шагов', choreo: 'хореографическая последовательность',
+  lift: 'поддержка', twist: 'подкрутка', throw: 'выброс', death_spiral: 'тодес', pair_spin: 'парное вращение' };
+const codesStr = (r) => (r.elements ?? []).join(', ');
+const typesStr = (r) => (r.element_types ?? []).map((t) => VT_ONE[t] ?? t).join(' / ');
+/** Описание правила обычными словами */
+function ruleText(r) {
+  const what = r.elements?.length ? codesStr(r) : typesStr(r) || 'элементы';
+  switch (r.type) {
+    case 'required': return `Обязательно: не меньше ${r.min ?? 1} из ${what}${r.match === 'family' ? ' (любой уровень)' : ''}`;
+    case 'forbidden': return `Запрещено: ${what}`;
+    case 'allowed_only': return `Разрешены только: ${what}`;
+    case 'max_elements': {
+      if (r.elements?.length) return `Не больше ${r.max} из ${what}`;
+      const t = r.element_types ?? [];
+      const plural = t.includes('jump') ? VT.jump : t.length === 1 ? ({ combination: 'каскадов', sequence: 'секвенций', solo_jump: 'сольных прыжков', ...VT })[t[0]] ?? t[0] : typesStr(r) || 'элементов';
+      return `Не больше ${r.max} ${plural}`;
+    }
+    case 'max_jumps_in_combination': return `В каскаде не больше ${r.max} прыжков`;
+    case 'max_repeats': return `${r.elements?.length ? `Прыжки ${what}` : 'Один прыжок'} — не больше ${r.max} раз${r.scope === 'combination' ? ' в каскаде' : ''}`;
+    case 'jump_rotations': return `Обороты прыжков${r.scope === 'combination' ? ' в каскадах' : r.scope === 'solo' ? ' (сольные)' : ''}: от ${r.min_rotations ?? '—'} до ${r.max_rotations ?? '—'}`;
+    case 'max_combinations_with_jumps': return `Не больше ${r.max} каскадов из ${r.jumps} и более прыжков`;
+    default: return r.name;
+  }
+}
+/** Простой конструктор: сколько каких элементов, обязательные, запрещённые. Пишет те же правила, что подробный редактор ниже. */
+function simpleVerif(g, touch, redraw) {
+  const pairs = groupDisc(g) === 'pairs';
+  const kinds = pairs ? ['jump', 'spin', 'step', 'choreo', 'lift', 'twist', 'throw', 'death_spiral', 'pair_spin'] : ['jump', 'spin', 'step', 'choreo'];
+  const isCount = (t) => (r) => r.type === 'max_elements' && !r.elements?.length && (t === 'jump' ? (r.element_types ?? []).includes('jump') : (r.element_types ?? []).length === 1 && r.element_types[0] === t);
+  const slot = (find, make, label) => {
+    const r = g.rules.find(find);
+    return h('label', { class: 'f' }, label, h('input', { class: 'num', type: 'number', min: 0, placeholder: 'нет', value: r?.max ?? '', onchange: (ev) => {
+      const v = ev.target.value;
+      const cur = g.rules.find(find);
+      if (v === '') { if (cur) g.rules.splice(g.rules.indexOf(cur), 1); } else if (cur) cur.max = Number(v); else g.rules.push({ ...make(), max: Number(v) });
+      touch(); redraw();
+    } }));
+  };
+  const typeSel = (r) => sel(VT_ONE, r.element_types?.[0] ?? '', (v) => { if (v) r.element_types = [v]; else delete r.element_types; touch(); redraw(); });
+  const codesIn = (r, w = 320) => h('input', { style: `width:${w}px`, placeholder: 'коды через запятую, например 1A, 2S, 2T', value: codesStr(r), onchange: (ev) => {
+    const v = ev.target.value.split(/[,;\s]+/).filter(Boolean); if (v.length) r.elements = v; else delete r.elements; touch(); redraw(); } });
+  const del = (r) => h('button', { class: 'x', title: 'Убрать', onclick: () => { g.rules.splice(g.rules.indexOf(r), 1); touch(); redraw(); } }, '✕');
+  const required = g.rules.filter((r) => r.type === 'required');
+  const forbidden = g.rules.filter((r) => r.type === 'forbidden');
+  return h('div', { class: 'card simple-verif' },
+    h('h2', { style: 'margin-top:0' }, 'Простое описание'),
+    h('p', { class: 'hint' }, 'Заполните три части: сколько каких элементов можно, какие обязательны, какие запрещены. Пустое поле — без ограничения. Подробные правила ниже меняются вместе с этими полями.'),
+    h('h3', {}, '1. Сколько элементов (не больше)'),
+    h('div', { class: 'row' },
+      kinds.map((t) => slot(isCount(t), () => ({ name: `не больше ${VT[t]}`, type: 'max_elements', element_types: [t] }), VT[t][0].toUpperCase() + VT[t].slice(1))),
+      pairs ? null : slot((r) => r.type === 'max_elements' && !r.elements?.length && (r.element_types ?? []).length === 1 && r.element_types[0] === 'combination', () => ({ name: 'не больше каскадов', type: 'max_elements', element_types: ['combination'] }), 'Каскадов'),
+      slot((r) => r.type === 'max_jumps_in_combination', () => ({ name: 'прыжков в каскаде', type: 'max_jumps_in_combination' }), 'Прыжков в каскаде'),
+      slot((r) => r.type === 'max_repeats' && !r.elements?.length && (r.scope ?? 'program') === 'program', () => ({ name: 'повтор прыжка', type: 'max_repeats', element_types: ['jump'], scope: 'program' }), 'Один прыжок, раз')),
+    h('h3', {}, '2. Обязательные элементы'),
+    required.length ? h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Не меньше'), h('th', {}, 'Из элементов'), h('th', {}, 'Тип'), h('th', {}, 'Уровень'), h('th', {})),
+      required.map((r) => h('tr', {},
+        h('td', {}, h('input', { class: 'num', type: 'number', min: 1, value: r.min ?? 1, onchange: (ev) => { r.min = Number(ev.target.value) || 1; touch(); redraw(); } })),
+        h('td', {}, codesIn(r)), h('td', {}, typeSel(r)),
+        h('td', {}, sel({ exact: 'точно', family: 'любой' }, r.match ?? 'exact', (v) => { r.match = v; touch(); redraw(); })), h('td', {}, del(r))))) : h('p', { class: 'muted' }, 'Нет обязательных элементов.'),
+    h('button', { class: 'btn small', onclick: () => { g.rules.push({ name: 'обязательный элемент', type: 'required', min: 1, match: 'exact' }); touch(); redraw(); } }, '+ Обязательный элемент'),
+    h('h3', {}, '3. Запрещено'),
+    forbidden.length ? h('table', { class: 't fit' }, h('tr', {}, h('th', {}, 'Элементы'), h('th', {}, 'Тип'), h('th', {})),
+      forbidden.map((r) => h('tr', {}, h('td', {}, codesIn(r, 420)), h('td', {}, typeSel(r)), h('td', {}, del(r))))) : h('p', { class: 'muted' }, 'Ничего не запрещено.'),
+    h('button', { class: 'btn small', onclick: () => { g.rules.push({ name: 'запрещённые элементы', type: 'forbidden' }); touch(); redraw(); } }, '+ Запрещённые элементы'),
+    h('h3', {}, 'Итог: как это читается'),
+    h('ol', { class: 'verif-text' }, g.rules.map((r) => h('li', {}, ruleText(r), r.name ? h('span', { class: 'muted' }, ` — ${r.name}`) : null))));
+}
+
 function pageVerification(main) {
   const st = load('verif', { file: null, disc: 'singles' });
   const groups = S.info.verification;
@@ -551,9 +622,12 @@ function pageVerification(main) {
                 if (!confirm(`Удалить разряд «${g.name}»?`)) return;
                 try { await api('DELETE', `season/${S.id}/verification/${encodeURIComponent(g.file)}`); await loadSeasonInfo(); st.file = null; render(); } catch (e) { toast(e.message, true); }
               } }, 'Удалить разряд'))),
-          g.rules.map(ruleBox),
-          h('div', { class: 'row card' }, h('label', { class: 'f' }, 'Новое правило', newRule),
-            h('button', { class: 'btn', onclick: () => { g.rules.push({ name: RULES[newRule.value].name, type: newRule.value }); touch(); draw(); } }, '+ Добавить правило')),
+          simpleVerif(g, touch, draw),
+          h('details', { class: 'card', open: !!st.detailed, ontoggle: (ev) => { st.detailed = ev.target.open; save('verif', st); } },
+            h('summary', {}, h('b', {}, `Подробные правила (${g.rules.length})`), h('span', { class: 'muted' }, ' — все виды правил, как в ISUCalcFS: обороты прыжков, «разрешены только», каскады из N прыжков…')),
+            g.rules.map(ruleBox),
+            h('div', { class: 'row' }, h('label', { class: 'f' }, 'Новое правило', newRule),
+              h('button', { class: 'btn', onclick: () => { g.rules.push({ name: RULES[newRule.value].name, type: newRule.value }); touch(); draw(); } }, '+ Добавить правило'))),
         ) : h('div', { class: 'card' }, 'Для этой дисциплины разрядов пока нет. Нажмите «Новый разряд».'),
       ),
     );

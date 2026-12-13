@@ -367,7 +367,10 @@ export function competitionPages(ctx) {
       field('Название танца в протоколе', h('input', { style: 'width:220px', placeholder: 'или впишите своё', value: s.dance ?? '', onchange: (e) => { setDance(e.target.value.trim()); dirty(); redraw(); } })));
   }
 
+  /** Старое имя «ISU rules» (из ISUCalcFS) — заменяется на разряд верификации сезона */
+  const ISU_RULES = { 'S|F': 'MS Women SP', 'S|M': 'MS Men SP', 'J|F': 'KMS Girls SP', 'J|M': 'KMS Boys SP' };
   function segSetup(k, s, verifs, redraw) {
+    if (s.verification === 'ISU rules' && verifs[ISU_RULES[`${k.level}|${k.gender}`]]) { s.verification = ISU_RULES[`${k.level}|${k.gender}`]; dirty(); }
     const order = Object.fromEntries(k.segments.map((_, i) => [String(i + 1), String(i + 1)]));
     const pos = { v: String(k.segments.indexOf(s) + 1) };
     const posSel = h('select', { onchange: () => { const i = k.segments.indexOf(s); k.segments.splice(i, 1); k.segments.splice(Number(posSel.value) - 1, 0, s); dirty(); redraw(); } },
@@ -390,7 +393,11 @@ export function competitionPages(ctx) {
         field('Порядок в категории', posSel),
         field('Статус', sel(s, 'status', SEG_STATUS, redraw))),
       h('div', { class: 'row' },
-        field('Верификация', sel(s, 'verification', s.verification && !verifs[s.verification] ? { ...verifs, [s.verification]: s.verification } : verifs)),
+        field('Верификация', h('div', { class: 'row', style: 'gap:4px' }, sel(s, 'verification', s.verification && !verifs[s.verification] ? { ...verifs, [s.verification]: s.verification + ' (нет в сезоне)' } : verifs),
+          s.verification && verifs[s.verification] ? h('button', { class: 'btn small', title: 'Открыть описание этой верификации', onclick: () => {
+            const g = (S.info?.verification ?? []).find((x) => x.name === s.verification);
+            if (g) { save('verif', { file: g.file, disc: k.discipline === 'ice_dance' ? 'ice_dance' : k.discipline }); ctx.go?.('verification'); }
+          } }, 'Открыть') : null)),
         field('Квалификация', sel(s, 'qualCrit', { none: 'нет', places: 'по местам', points: 'по баллам' })),
         field('Число квалифицирующихся', inp(s, 'qualCount', { type: 'number', class: 'num' }))),
       field('Комментарий (для протоколов)', h('textarea', { rows: 4, style: 'width:100%', onchange: (e) => { s.comment = e.target.value; dirty(); } }, s.comment ?? '')));

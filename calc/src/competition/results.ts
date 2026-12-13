@@ -20,6 +20,12 @@ export function judgeCount(seg: Segment): number {
   return seg.panelSize || named || 5;
 }
 
+/** «ISU rules» (встроенная проверка ISUCalcFS) — у нас это разряды верификации МС/КМС короткой программы */
+export function verificationAlias(cat: Pick<Category, 'level' | 'gender'>, name: string): string | undefined {
+  if (name !== 'ISU rules') return undefined;
+  return ({ 'S|F': 'MS Women SP', 'S|M': 'MS Men SP', 'J|F': 'KMS Girls SP', 'J|M': 'KMS Boys SP' } as Record<string, string>)[`${cat.level}|${cat.gender}`];
+}
+
 /** Какие таблицы стоимостей предпочесть: паттерн-танцы — с ключевыми точками или без (как задано у сегмента), РТ/ПТ — танцевальные элементы */
 export function preferTables(seg: Segment): string[] {
   if (seg.type === 'PD') return seg.keypoints === false ? ['pattern', 'pattern_kp'] : ['pattern_kp', 'pattern'];
@@ -53,7 +59,7 @@ export function scorePerformance(season: Season, cat: Category, seg: Segment, pe
   let codes = elements.map((e) => e.code);
   let violations: Violation[] = [];
   if (seg.verification) {
-    const g = season.verification.get(seg.verification);
+    const g = season.verification.get(seg.verification) ?? season.verification.get(verificationAlias(cat, seg.verification) ?? '');
     if (!g) warnings.push(`В сезоне ${season.season} нет группы верификации «${seg.verification}»: содержание не проверено`);
     else { const v = verify(season, cat.discipline, g, codes); violations = v.violations; codes = v.elements; }
   }

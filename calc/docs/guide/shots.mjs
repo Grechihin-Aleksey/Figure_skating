@@ -47,7 +47,7 @@ await p.click('details button:has-text("Добавить")'); await p.waitForTim
 await p.screenshot({ path: out('23-elements-added') });
 
 // 3. Верификация
-await p.evaluate(() => localStorage.setItem('calc.verif', JSON.stringify({ file: '1_jun.json', disc: 'singles' })));
+await p.evaluate(() => localStorage.setItem('calc.verif', JSON.stringify({ file: '1_jun.json', disc: 'singles', detailed: true })));
 await go('verification');
 await p.screenshot({ path: out('30-verification') });
 await p.locator('.rule:has(.badge:text("Обороты прыжков"))').scrollIntoViewIfNeeded();
