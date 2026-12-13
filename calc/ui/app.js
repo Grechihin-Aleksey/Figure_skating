@@ -88,7 +88,7 @@ function wordDoc(el, title, landscape) {
   box.querySelectorAll('.page').forEach((x) => x.setAttribute('style', 'page-break-before:always'));
   // Word и LibreOffice понимают ширины у ячеек первой строки и рамки атрибутами таблицы
   box.querySelectorAll('table').forEach((t) => {
-    Object.entries({ border: '1', cellspacing: '0', cellpadding: '3', width: '100%' }).forEach(([k, v]) => t.setAttribute(k, v));
+    Object.entries({ border: t.classList.contains('sp') ? '0' : '1', cellspacing: '0', cellpadding: '2', width: '100%' }).forEach(([k, v]) => t.setAttribute(k, v));
     const widths = [...t.querySelectorAll('col')].map((c) => c.style.width);
     const head = t.querySelector('tr');
     if (head && widths.length) [...head.children].forEach((cell, i) => { if (widths[i]) { cell.setAttribute('width', widths[i]); cell.style.width = widths[i]; } });
@@ -112,7 +112,14 @@ th, td { border: 0.5pt solid #999999; padding: 1.5pt 3pt; font-size: 8.5pt; vert
 th { background: #eef3f8; font-weight: bold; }
 .n { text-align: right; } .c { text-align: center; } .muted { color: #555555; } .inv { color: #b42318; }
 tr.group td, tr.warmup td { background: #dbe7f3; font-weight: bold; }
-.ev { font-weight: bold; font-size: 11pt; }
+.ev { font-weight: bold; font-size: 12pt; text-align: center; border-bottom: 1.5pt solid #000000; }
+.ev-line { font-weight: bold; }
+h1 { text-align: center; text-transform: uppercase; }
+table.sp td { border: none; }
+.sp-date { text-align: center; font-weight: bold; font-style: italic; text-decoration: underline; }
+.sp-head { font-weight: bold; font-size: 11pt; margin-top: 10pt; }
+.sp-name { font-weight: bold; } .sp-club { font-style: italic; font-size: 8pt; }
+tr.sp-wu td { text-align: center; font-weight: bold; } tr.sp-ice td { color: #cc0000; font-weight: bold; }
 </style></head>
 <body><div class="Section1">${box.innerHTML}</div></body></html>`;
 }

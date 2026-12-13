@@ -114,3 +114,28 @@ test('перенос турнира из ISUCalcFS', { skip: !existsSync(join(DB
   const fs = r.competition.categories.find((k) => k.segments.some((s) => s.draw && s.results))!;
   assert.ok(Object.keys(fs.segments[0].results!).length > 0);
 });
+
+test('объединённая разминка: две категории одного разряда в общих разминках, номера свои', async () => {
+  const { scheduleFlight, competitionDays, arrangeDay } = await import('../src/competition/schedule.ts');
+  const { schedule } = await import('../src/competition/service.ts');
+  const c = newCompetition({ name: 'Тест', dateFrom: '2026-11-07' }, '2026-27');
+  const a = addCategory(c, { discipline: 'singles', level: '5', gender: 'F', birthYears: '6-8 лет' });
+  const b = addCategory(c, { discipline: 'singles', level: '5', gender: 'F', birthYears: '9-12 лет' });
+  for (let i = 0; i < 9; i++) addEntry(c, a.id, { athletes: [{ lastName: 'А' + i, firstName: 'Анна' }] });
+  for (let i = 0; i < 3; i++) addEntry(c, b.id, { athletes: [{ lastName: 'Б' + i, firstName: 'Вера' }] });
+  const sa = a.segments[0], sb = b.segments[0];
+  sa.date = '2026-11-07'; sa.start = '14:25';
+  c.flights = [{ id: 'f1', name: '2 юношеский разряд', parts: [{ categoryId: a.id, segmentId: sa.id }, { categoryId: b.id, segmentId: sb.id }] }];
+  const fs = scheduleFlight(c, c.flights[0]);
+  assert.deepEqual(fs.groups.map((g) => g.skaters.length), [6, 6]);
+  assert.deepEqual(fs.groups[1].skaters.map((x) => x.num), [7, 8, 9, 1, 2, 3]);
+  const sch = schedule(c);
+  assert.equal(sch.segments[sb.id].groups.length, 1);
+  assert.equal(sch.segments[sb.id].groups[0].n, 2);
+  arrangeDay(c, '2026-11-07', '14:25', 900);
+  assert.equal(sb.start, '14:25');
+  const day = competitionDays(c).find((d) => d.date === '2026-11-07')!;
+  assert.equal(day.items.length, 1);
+  assert.equal(day.items[0].category, '2 юношеский разряд');
+  assert.equal(day.items[0].entries, 12);
+});

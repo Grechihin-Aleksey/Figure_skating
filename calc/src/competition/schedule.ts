@@ -1,7 +1,7 @@
 /**
  * Расчёт времени выступлений: разминки, выходы участников, оценки, подготовка льда.
  */
-import type { Category, Competition, Entry, Segment } from './model.ts';
+import type { Category, Competition, Entry, Flight, Segment } from './model.ts';
 import { entryName } from './model.ts';
 import { checkGroups, splitGroups } from './draw.ts';
 
@@ -9,9 +9,9 @@ export const toSec = (hhmm: string) => { const [h, m = 0, s = 0] = hhmm.split(':
 export const hhmm = (sec: number) => { const m = Math.round(sec / 60); return `${String(Math.floor(m / 60) % 24).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`; };
 export const hhmmss = (sec: number) => `${hhmm(sec - (sec % 60))}:${String(Math.round(sec % 60)).padStart(2, '0')}`;
 
-export interface SlotRow { num: number; entryId: string; name: string; club: string; region: string; start: number }
+export interface SlotRow { num: number; entryId: string; name: string; club: string; region: string; start: number; categoryId?: string; segmentId?: string }
 export interface GroupRow { n: number; warmupStart: number; warmupEnd: number; skaters: SlotRow[]; end: number; resurface?: { start: number; end: number } }
-export interface SegmentSchedule { start: number; introEnd: number; groups: GroupRow[]; end: number; warnings: string[] }
+export interface SegmentSchedule { start: number; introEnd: number; groups: GroupRow[]; end: number; warnings: string[]; flightId?: string; iceAfter?: { start: number; end: number } }
 
 /** Число участников сегмента: по жеребьёвке, иначе все активные */
 export function segmentOrder(cat: Category, seg: Segment): Entry[] {
@@ -43,16 +43,84 @@ export function scheduleSegment(cat: Category, seg: Segment): SegmentSchedule {
     if (t.resurfaceAfter.includes(gi + 1) && gi < groups.length - 1) { g.resurface = { start: now, end: now + t.resurface }; now += t.resurface; }
     rows.push(g);
   });
-  return { start, introEnd, groups: rows, end: now + t.victory, warnings };
+  now += t.victory;
+  const iceAfter = t.iceAfter ? { start: now, end: now + t.iceAfter } : undefined;
+  if (iceAfter) now = iceAfter.end;
+  return { start, introEnd, groups: rows, end: now, iceAfter, warnings };
 }
 
-export interface DayItem { categoryId: string; segmentId: string; category: string; segment: string; short: string; start: number; end: number; entries: number; groups: number }
+/** Сегменты потока, которые ещё существуют */
+export function flightParts(c: Competition, f: Flight): { cat: Category; seg: Segment }[] {
+  return f.parts.map((p) => { const cat = c.categories.find((k) => k.id === p.categoryId); const seg = cat?.segments.find((s) => s.id === p.segmentId); return cat && seg ? { cat, seg } : null; })
+    .filter((x): x is { cat: Category; seg: Segment } => !!x);
+}
+export const flightOf = (c: Competition, segId: string) => (c.flights ?? []).find((f) => f.parts.some((p) => p.segmentId === segId));
+
+/** Расписание потока: общий список (категория за категорией), общие разминки, время по программе каждого сегмента */
+export function scheduleFlight(c: Competition, f: Flight): SegmentSchedule {
+  const parts = flightParts(c, f);
+  if (!parts.length) return { start: 0, introEnd: 0, groups: [], end: 0, warnings: ['В объединённой разминке нет сегментов'], flightId: f.id };
+  const first = parts[0].seg, t = first.timing;
+  const list = parts.flatMap(({ cat, seg }) => segmentOrder(cat, seg).map((e, i) => ({ cat, seg, e, num: i + 1 })));
+  const max = Math.min(...parts.map((p) => p.seg.timing.maxGroup));
+  const sum = (f.groups ?? []).reduce((a, b) => a + b, 0);
+  const groups = f.groups?.length && sum === list.length ? f.groups : splitGroups(list.length, max);
+  const warnings = f.groups?.length && sum !== list.length ? [`Группы разминки ${f.groups.join('+')} не совпадают с числом участников (${list.length}): разбито по правилам`] : checkGroups(groups, list.length, max);
+  for (const p of parts) if (!p.seg.draw) warnings.push(`«${p.cat.name}, ${p.seg.short}»: жеребьёвка не проведена, порядок по списку`);
+  const start = toSec(first.start || '09:00');
+  let now = start + t.intro;
+  const introEnd = now;
+  const rows: GroupRow[] = [];
+  let k = 0;
+  groups.forEach((size, gi) => {
+    const g: GroupRow = { n: gi + 1, warmupStart: now, warmupEnd: now + t.warmup * 60, skaters: [], end: 0 };
+    now = g.warmupEnd;
+    for (let i = 0; i < size && k < list.length; i++, k++) {
+      const x = list[k];
+      g.skaters.push({ num: x.num, entryId: x.e.id, name: entryName(x.e), club: x.e.club, region: x.e.region, start: now, categoryId: x.cat.id, segmentId: x.seg.id });
+      now += t.between + x.seg.time + (i === size - 1 ? t.judgingLast : t.judging);
+    }
+    g.end = now;
+    if (t.resurfaceAfter.includes(gi + 1) && gi < groups.length - 1) { g.resurface = { start: now, end: now + t.resurface }; now += t.resurface; }
+    rows.push(g);
+  });
+  now += t.victory;
+  const iceAfter = t.iceAfter ? { start: now, end: now + t.iceAfter } : undefined;
+  if (iceAfter) now = iceAfter.end;
+  return { start, introEnd, groups: rows, end: now, iceAfter, warnings, flightId: f.id };
+}
+
+/** Часть расписания потока, относящаяся к одному сегменту (номера разминок — общие) */
+export function segmentFromFlight(fs: SegmentSchedule, segId: string): SegmentSchedule {
+  const groups = fs.groups.map((g) => ({ ...g, skaters: g.skaters.filter((x) => x.segmentId === segId) })).filter((g) => g.skaters.length);
+  return { ...fs, groups };
+}
+
+/** Дата и время начала потока — у всех его сегментов как у первого */
+export function syncFlights(c: Competition) {
+  c.flights = (c.flights ?? []).filter((f) => flightParts(c, f).length);
+  for (const f of c.flights) {
+    const parts = flightParts(c, f);
+    f.parts = parts.map((p) => ({ categoryId: p.cat.id, segmentId: p.seg.id }));
+    for (const p of parts.slice(1)) { p.seg.date = parts[0].seg.date; p.seg.start = parts[0].seg.start; p.seg.timing = { ...parts[0].seg.timing, resurfaceAfter: [...parts[0].seg.timing.resurfaceAfter], maxGroup: p.seg.timing.maxGroup }; }
+  }
+}
+
+export interface DayItem { categoryId: string; segmentId: string; category: string; segment: string; short: string; start: number; end: number; entries: number; groups: number; flightId?: string }
 export interface DayPlan { date: string; items: DayItem[]; warnings: string[] }
 
 /** Расписание по дням: все сегменты с датой, по времени начала; проверка наложений и п. 11.8 */
 export function competitionDays(c: Competition): DayPlan[] {
   const byDate = new Map<string, DayItem[]>();
+  for (const f of c.flights ?? []) {
+    const parts = flightParts(c, f);
+    if (!parts.length) continue;
+    const s = scheduleFlight(c, f), seg = parts[0].seg, d = seg.date || '';
+    const item: DayItem = { categoryId: 'flight:' + f.id, segmentId: seg.id, category: f.name, segment: [...new Set(parts.map((p) => p.seg.name))].join(', '), short: [...new Set(parts.map((p) => p.seg.short))].join(', '), start: s.start, end: s.end, entries: s.groups.reduce((a, g) => a + g.skaters.length, 0), groups: s.groups.length, flightId: f.id };
+    byDate.set(d, [...(byDate.get(d) ?? []), item]);
+  }
   for (const cat of c.categories) for (const seg of cat.segments) {
+    if (flightOf(c, seg.id)) continue;
     const d = seg.date || '';
     const s = scheduleSegment(cat, seg);
     const item: DayItem = { categoryId: cat.id, segmentId: seg.id, category: cat.name, segment: seg.name, short: seg.short, start: s.start, end: s.end, entries: s.groups.reduce((a, g) => a + g.skaters.length, 0), groups: s.groups.length };
@@ -76,8 +144,11 @@ export function competitionDays(c: Competition): DayPlan[] {
 
 /** Поставить сегменты дня подряд: каждый начинается после предыдущего плюс перерыв (сек) */
 export function arrangeDay(c: Competition, date: string, first: string, gap: number) {
-  const segs = c.categories.flatMap((cat) => cat.segments.filter((s) => s.date === date).map((s) => ({ cat, s })));
-  segs.sort((a, b) => toSec(a.s.start || '00:00') - toSec(b.s.start || '00:00'));
+  syncFlights(c);
+  const units: { s: Segment; all: Segment[]; end: () => number }[] = [];
+  for (const f of c.flights ?? []) { const parts = flightParts(c, f); if (parts[0]?.seg.date === date) units.push({ s: parts[0].seg, all: parts.map((p) => p.seg), end: () => scheduleFlight(c, f).end }); }
+  for (const cat of c.categories) for (const s of cat.segments) if (s.date === date && !flightOf(c, s.id)) units.push({ s, all: [s], end: () => scheduleSegment(cat, s).end });
+  units.sort((a, b) => toSec(a.s.start || '00:00') - toSec(b.s.start || '00:00'));
   let now = toSec(first);
-  for (const { cat, s } of segs) { s.start = hhmm(now); now = scheduleSegment(cat, s).end + gap; }
+  for (const u of units) { for (const x of u.all) x.start = hhmm(now); now = u.end() + gap; }
 }
