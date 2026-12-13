@@ -100,6 +100,7 @@ test('2026/27 ПП: чистая программа МС и КМС без нар
 test('2026/27 ПП: дорожка шагов — у МС разрешена, у КМС (юниоры) запрещена', () => {
   assert.equal(vNames('MS FS', [...fsGood, 'StSq3']).elements[10], 'StSq3');
   assert.equal(vNames('KMS FS', [...fsGood, 'StSq3']).elements[10], 'StSq3*');
+  assert.ok(vNames('MS FS', fsGood).violations.some((x) => x.rule === 'дорожка шагов'), 'у МС без дорожки — нарушение');
 });
 
 test('2026/27 ПП: засчитываются только ChSq1 и ChSp1', () => {

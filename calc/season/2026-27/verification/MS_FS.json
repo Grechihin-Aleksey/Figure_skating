@@ -212,6 +212,19 @@
       "comment": "Засчитывается только ChSq1 (подтверждена); ChSq без 1 — без стоимости"
     },
     {
+      "name": "дорожка шагов",
+      "type": "required",
+      "element_types": [
+        "step"
+      ],
+      "elements": [
+        "StSq"
+      ],
+      "min": 1,
+      "match": "family",
+      "comment": "У взрослых (МС) дорожка шагов в ПП обязательна"
+    },
+    {
       "name": "не больше 1 дорожки шагов",
       "type": "max_elements",
       "element_types": [
