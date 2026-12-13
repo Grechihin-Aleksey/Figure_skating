@@ -6,6 +6,11 @@ import { startServer } from '../src/server/server.ts';
 
 const preload = join(import.meta.dirname, 'preload.cjs');
 
+// Любой непредвиденный сбой — окно с текстом ошибки, а не молчаливое падение
+const crash = (e) => { console.error(e); try { dialog.showErrorBox('Калк ФФККР: сбой программы', String(e?.stack || e?.message || e)); } catch { /* до запуска окна */ } };
+process.on('uncaughtException', crash);
+process.on('unhandledRejection', crash);
+
 async function createWindow() {
   const url = await startServer(0);
   const win = new BrowserWindow({

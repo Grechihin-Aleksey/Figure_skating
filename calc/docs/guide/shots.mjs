@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { mkdtempSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 // Соревнования для скриншотов — во временной папке, с вымышленными участниками
+process.env.CALC_NO_UPDATE_CHECK = '1';
 process.env.CALC_DATA = mkdtempSync(join(tmpdir(), 'calc-guide-'));
 const { chromium } = await import(process.env.PLAYWRIGHT_MODULE ?? 'playwright');
 const { startServer } = await import('../../src/server/server.ts');

@@ -18,6 +18,7 @@ import { importIsuCalcFs } from '../competition/import-isucalcfs.ts';
 import * as svc from '../competition/service.ts';
 import { recalcSegment, scorePerformance, categoryResults, judgeCount, startNumbers } from '../competition/results.ts';
 import { entryName, type Performance } from '../competition/model.ts';
+import { appVersion, localChanges, checkUpdate } from './updates.ts';
 import { pdfLines, parseSov, guessTable, byDiscipline, toCsv, SOV_COLUMNS, type SovTable } from '../import/sov.ts';
 
 const ROOT = join(import.meta.dirname, '..', '..');
@@ -135,6 +136,8 @@ const store = new Store();
 
 /** API соревнований, справочников и редакций правил. undefined — запрос не отсюда. */
 async function competitionApi(m: string, p: string[], json: () => Promise<any>, url: URL): Promise<unknown> {
+  if (m === 'GET' && p[1] === 'version') return { version: appVersion(), changes: localChanges() };
+  if (m === 'GET' && p[1] === 'update-check') return checkUpdate();
   if (p[1] === 'rules') {
     if (m === 'GET' && !p[2]) return { versions: listRules(), current: listRules().length ? rulesVersionFor(new Date().toISOString().slice(0, 10)) : null };
     if (m === 'GET') return loadRules(p[2]);
@@ -283,7 +286,8 @@ async function handle(req: IncomingMessage, res: ServerResponse) {
     res.end(readFileSync(file));
   } catch (e) {
     const err = e as Error & { status?: number };
-    send(err.status ?? 500, { error: err.message });
+    // непредвиденный сбой — с пояснением, чтобы оповещение в окне было понятным
+    send(err.status ?? 500, { error: err.status ? err.message : `Сбой программы: ${err.message}` });
   }
 }
 

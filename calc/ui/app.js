@@ -25,7 +25,28 @@ async function api(method, path, body, raw = false) {
   return v;
 }
 let toastTimer;
+/**
+ * Оповещение, которое остаётся на экране, пока его не закроют: ошибки, сбои, ненайденные элементы, обновления.
+ * kind: 'err' — красное, 'info' — синее.
+ */
+function notify(msg, { title = 'Ошибка', kind = 'err', extra = null } = {}) {
+  let box = $('#notices');
+  if (!box) { box = h('div', { id: 'notices' }); document.body.append(box); }
+  const text = String(msg ?? '');
+  // одно и то же сообщение не дублируем
+  for (const n of box.children) if (n.dataset.text === text) { n.classList.remove('flash'); void n.offsetWidth; n.classList.add('flash'); return n; }
+  const card = h('div', { class: 'notice ' + kind, 'data-text': text, role: 'alert' },
+    h('div', { class: 'notice-head' }, h('b', {}, title), h('button', { class: 'x', title: 'Закрыть', onclick: () => card.remove() }, '✕')),
+    h('div', { class: 'notice-body' }, text), extra);
+  box.prepend(card);
+  while (box.children.length > 6) box.lastChild.remove();
+  return card;
+}
+window.addEventListener('error', (e) => notify(`${e.message}${e.filename ? ` (${e.filename.split('/').pop()}:${e.lineno})` : ''}`, { title: 'Сбой программы' }));
+window.addEventListener('unhandledrejection', (e) => notify(e.reason?.message ?? String(e.reason), { title: 'Сбой программы' }));
+
 function toast(msg, err = false) {
+  if (err) { notify(msg); return; }
   const t = $('#toast');
   t.textContent = msg; t.className = 'show' + (err ? ' err' : '');
   clearTimeout(toastTimer); toastTimer = setTimeout(() => (t.className = ''), err ? 6000 : 2500);
@@ -78,6 +99,19 @@ async function init() {
   for (const b of $('#nav').children) b.onclick = () => { S.page = b.dataset.page; save('page', S.page); render(); };
   await loadSeasonInfo();
   render();
+  void showVersion();
+}
+
+/** Номер версии в заголовке и проверка обновлений при запуске */
+async function showVersion() {
+  const { version } = await api('GET', 'version');
+  $('.brand').append(h('small', { class: 'ver', title: 'Версия программы' }, ' v' + version));
+  const u = await api('GET', 'update-check');
+  if (!u.newer) return;
+  notify(`Вышла версия ${u.latest}, у вас ${u.current}. Закройте программу и запустите «Обновить Калк» (Windows — «Обновить Калк.cmd», Mac — «Обновить Калк.command»). Соревнования и справочники сохранятся.`, {
+    title: 'Есть обновление', kind: 'info',
+    extra: u.changes.length ? h('ul', {}, u.changes.flatMap((c) => c.items.map((i) => h('li', {}, i)))) : null,
+  });
 }
 
 // ---------- Предпросмотр печати ----------
@@ -637,4 +671,4 @@ function pageRecalc(main) {
   );
 }
 
-init().catch((e) => { document.body.append(h('pre', { style: 'color:red;padding:20px' }, 'Ошибка запуска: ' + e.message)); });
+init().catch((e) => { notify(e.message, { title: 'Ошибка запуска' }); document.body.append(h('pre', { style: 'color:red;padding:20px' }, 'Ошибка запуска: ' + e.message)); });
