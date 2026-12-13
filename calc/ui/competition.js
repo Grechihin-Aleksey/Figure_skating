@@ -1199,11 +1199,14 @@ export function competitionPages(ctx) {
           day.date ? h('div', { class: 'row noprint' }, field('Начало дня', first), field('Перерыв между сегментами, мин', gap),
             h('button', { class: 'btn', title: 'Поставить сегменты этого дня один за другим в текущем порядке', onclick: async () => { await act('arrange', { date: day.date, first: first.value, gap: Number(gap.value) * 60 }); ctx.render(); } }, 'Подряд')) : null),
         day.warnings.map((w) => h('p', { class: 'violation' }, w)),
-        h('table', { class: 't' }, h('tr', {}, ['Начало', 'Конец', 'Категория', 'Сегмент', 'Участн.', 'Разминок', 'День', 'Время начала'].map((t) => h('th', {}, t))),
-          day.items.map((it) => { const { s } = segById.get(it.segmentId); return h('tr', {},
-            h('td', {}, hhmm(it.start)), h('td', {}, hhmm(it.end)), h('td', {}, it.category), h('td', {}, it.short), h('td', { class: 'n' }, it.entries), h('td', { class: 'n' }, it.groups),
+        h('table', { class: 't' }, h('tr', {}, h('th', { class: 'c' }, 'Начало'), h('th', { class: 'c' }, 'Конец'), h('th', {}, 'Категория'), h('th', { class: 'c' }, 'Сегмент'),
+          h('th', { class: 'c' }, 'Участн.'), h('th', { class: 'c' }, 'Разминок'), h('th', {}, 'Подготовка льда в категории'), h('th', {}, 'День'), h('th', {}, 'Время начала')),
+          day.items.map((it) => { const { k, s } = segById.get(it.segmentId); return [h('tr', it.flightId ? {} : { style: `background:${tintOf(k) || ''}` },
+            h('td', { class: 'c' }, hhmm(it.start)), h('td', { class: 'c' }, hhmm(it.iceAfter ? it.iceAfter.start : it.end)), h('td', {}, it.flightId ? '⇉ ' + it.category : it.category), h('td', { class: 'c' }, it.short), h('td', { class: 'c' }, it.entries), h('td', { class: 'c' }, it.groups),
+            h('td', {}, (it.ice ?? []).map((x) => `${hhmm(x.start)}–${hhmm(x.end)}`).join(', ')),
             h('td', {}, sel(s, 'date', { '': '—', ...Object.fromEntries(dates.map((d) => [d, dateRu(d)])) }, () => ctx.render())),
-            h('td', {}, inp(s, 'start', { type: 'time' }, async () => { await flush(); ctx.render(); }))); }))));
+            h('td', {}, inp(s, 'start', { type: 'time' }, async () => { await flush(); ctx.render(); }))),
+            it.iceAfter ? h('tr', { class: 'ice-row' }, h('td', { class: 'c' }, hhmm(it.iceAfter.start)), h('td', { class: 'c' }, hhmm(it.iceAfter.end)), h('td', { colspan: 7 }, 'Подготовка льда')) : null]; }))));
     }
   }
 
@@ -1213,9 +1216,12 @@ export function competitionPages(ctx) {
     printDoc(withNames ? 'Расписание и стартовый порядок' : 'Расписание соревнований', sch.days.filter((d) => d.date).map((day) => h('div', { class: 'print-block' },
       h('h2', {}, `${dateRu(day.date)}, ${new Date(day.date).toLocaleDateString('ru', { weekday: 'long' })}`),
       withNames ? null
-        : h('table', { class: 't' }, h('tr', {}, h('th', {}, 'Время'), h('th', {}, 'Категория'), h('th', {}, 'Сегмент'), h('th', {}, 'Участников'), h('th', {}, 'Разминки')),
-          day.items.map((it) => h('tr', {}, h('td', {}, `${hhmm(it.start)}–${hhmm(it.end)}`), h('td', {}, it.category), h('td', {}, it.segment), h('td', {}, it.entries),
-            h('td', {}, sch.segments[it.segmentId].groups.map((g) => `${g.n}: ${hhmm(g.warmupStart)}`).join(', '))))))));
+        : h('table', { class: 't proto' }, cols(14, 34, 22, 10, 20),
+          h('tr', {}, h('th', { class: 'c' }, 'Время'), h('th', {}, 'Категория'), h('th', {}, 'Сегмент'), h('th', { class: 'c' }, 'Участников'), h('th', {}, 'Разминки')),
+          day.items.map((it) => { const k = segById.get(it.segmentId)?.k; const sc = it.flightId ? sch.flights[it.flightId] : sch.segments[it.segmentId]; return [
+            h('tr', it.flightId ? {} : tintAttrs(k), h('td', { class: 'c' }, `${hhmm(it.start)}–${hhmm(it.iceAfter ? it.iceAfter.start : it.end)}`), h('td', {}, it.category), h('td', {}, it.segment), h('td', { class: 'c' }, it.entries),
+              h('td', {}, (sc?.groups ?? []).flatMap((g) => [`${g.n}: ${hhmm(g.warmupStart)}`, g.resurface ? `лёд ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}` : null]).filter(Boolean).join(', '))),
+            it.iceAfter ? h('tr', { class: 'ice-row' }, h('td', { class: 'c' }, `${hhmm(it.iceAfter.start)}–${hhmm(it.iceAfter.end)}`), h('td', { colspan: 4 }, 'Подготовка льда')) : null]; })))));
   }
 
   // =====================================================================

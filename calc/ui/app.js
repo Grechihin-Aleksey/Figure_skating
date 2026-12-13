@@ -45,6 +45,33 @@ function notify(msg, { title = 'Ошибка', kind = 'err', extra = null } = {}
 window.addEventListener('error', (e) => notify(`${e.message}${e.filename ? ` (${e.filename.split('/').pop()}:${e.lineno})` : ''}`, { title: 'Сбой программы' }));
 window.addEventListener('unhandledrejection', (e) => notify(e.reason?.message ?? String(e.reason), { title: 'Сбой программы' }));
 
+/**
+ * Выравнивание колонок во всех таблицах окна и печати: заголовок встаёт так же, как данные под ним.
+ * Числа, баллы, время, номера — колонка по правому краю (если ячейки уже .n) или по центру; текст — по левому.
+ */
+const NUMERIC = /^[-+−]?\d[\d\s]*([.,:]\d+)*(\s*[–—-]\s*\d[\d\s]*([.,:]\d+)*)?\s*$/;
+function alignTables(root) {
+  for (const t of root.querySelectorAll('table.t')) {
+    const rows = [...t.rows];
+    const head = rows.find((r) => r.querySelector('th'));
+    if (!head || [...head.cells].some((c) => c.colSpan > 1)) continue;
+    const n = head.cells.length;
+    const body = rows.filter((r) => r !== head && r.cells.length === n && !r.querySelector('th'));
+    for (let i = 0; i < n; i++) {
+      const th = head.cells[i];
+      const cells = body.map((r) => r.cells[i]);
+      if (cells.some((c) => c.classList.contains('n'))) { th.classList.add('n'); continue; }
+      if (cells.some((c) => c.classList.contains('c'))) { th.classList.add('c'); continue; }
+      if (th.classList.contains('n') || th.classList.contains('c')) { const cl = th.classList.contains('n') ? 'n' : 'c'; cells.forEach((c) => c.classList.add(cl)); continue; }
+      const texts = cells.filter((c) => !c.querySelector('input, select, button, textarea')).map((c) => c.textContent.trim()).filter(Boolean);
+      if (texts.length && texts.filter((x) => NUMERIC.test(x)).length >= texts.length * 0.8) { th.classList.add('c'); cells.forEach((c) => c.classList.add('c')); }
+    }
+  }
+}
+let alignQueued = false;
+new MutationObserver(() => { if (alignQueued) return; alignQueued = true; requestAnimationFrame(() => { alignQueued = false; alignTables(document.body); }); })
+  .observe(document.documentElement, { childList: true, subtree: true });
+
 function toast(msg, err = false) {
   if (err) { notify(msg); return; }
   const t = $('#toast');
@@ -117,6 +144,7 @@ async function showVersion() {
 // ---------- Предпросмотр печати ----------
 /** Документ Word (HTML-формат .doc, открывается в Word и LibreOffice): содержимое предпросмотра со стилями таблиц */
 function wordDoc(el, title, landscape) {
+  alignTables(el);
   const box = el.cloneNode(true);
   box.querySelectorAll('button, input, select, .noprint').forEach((x) => x.remove());
   box.querySelectorAll('.page').forEach((x) => x.setAttribute('style', 'page-break-before:always'));
