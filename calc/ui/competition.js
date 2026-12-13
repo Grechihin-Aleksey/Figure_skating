@@ -645,7 +645,7 @@ export function competitionPages(ctx) {
     if (C.flightId && !flights.some((f) => f.id === C.flightId)) C.flightId = null;
     const left = h('div', { class: 'list', id: 'seglist' },
       flights.map((f) => h('div', { class: 'flight' + (f.id === C.flightId ? ' active' : ''), onclick: () => { C.flightId = f.id; ctx.render(); } }, `⇉ ${f.name}`, h('small', {}, `объединённая разминка · ${f.parts.length} сегм.`))),
-      C.comp.categories.flatMap((k) => k.segments.map((s) => h('div', { class: s.id === C.segId && !C.flightId ? 'active' : '', onclick: () => { C.flightId = null; C.catId = k.id; C.segId = s.id; save('ccat', k.id); save('cseg', s.id); ctx.render(); } },
+      C.comp.categories.flatMap((k) => k.segments.map((s) => h('div', { class: s.id === C.segId && !C.flightId ? 'active' : '', ...(s.id === C.segId && !C.flightId ? {} : { style: `background:${tintOf(k) || '#fff'}` }), onclick: () => { C.flightId = null; C.catId = k.id; C.segId = s.id; save('ccat', k.id); save('cseg', s.id); ctx.render(); } },
       `${k.name}`, h('small', {}, `${s.short} · ${s.draw ? 'жеребьёвка проведена' : 'нет жеребьёвки'}${flightOf(s.id) ? ' · ⇉ ' + flightOf(s.id).name : ''}`)))));
     const right = h('div');
     body.append(flightCard());
@@ -703,7 +703,7 @@ export function competitionPages(ctx) {
           const last = i === order.length - 1 || groupOf[i] !== groupOf[i + 1];
           const gg = sched.groups.find((x) => x.n === groupOf[i]);
           return [first ? h('tr', { class: 'warmup' }, h('td', { colspan: 7 }, `Разминка ${groupOf[i]}`, gg ? ` · ${hhmm(gg.warmupStart)}–${hhmm(gg.warmupEnd)}` : '', ` · ${inFlight ? (gg?.skaters.length ?? '') + ' уч. этой категории (вместе с другими категориями)' : (s.draw.groups[groupOf[i] - 1] ?? '') + ' уч.'}`)) : null,
-          h('tr', { class: (groupOf[i] % 2 ? '' : 'alt') + (last ? ' glast' : '') },
+          h('tr', { class: last ? 'glast' : '', style: `background:${tintOf(k) || (groupOf[i] % 2 ? '' : '#f7f9fc')}` },
           h('td', { class: 'n' }, h('input', { type: 'number', class: 'startno', min: 1, max: order.length, value: i + 1, title: 'Стартовый номер: впишите, и участник встанет на это место', onchange: (ev) => placeAt(id, Number(ev.target.value)) })), h('td', { class: 'n' }, groupOf[i]), h('td', {}, e ? entryName(e) : '?'), h('td', {}, e?.club ?? ''), h('td', {}, e?.region ?? ''),
           h('td', {}, times.has(id) ? hhmm(times.get(id)) : ''),
           h('td', {}, h('button', { class: 'x', title: 'Выше', onclick: () => move(i, -1) }, '↑'), h('button', { class: 'x', title: 'Ниже', onclick: () => move(i, 1) }, '↓'))),
@@ -721,18 +721,29 @@ export function competitionPages(ctx) {
   }
   const findCatSeg = (segId) => { for (const k of C.comp.categories) { const s = k.segments.find((x) => x.id === segId); if (s) return { k, s }; } return {}; };
   /** Блок стартового протокола: время, название, разминки; участники: №, ФИО и клуб, разряд, дата рождения, регион, [место и баллы предыдущего сегмента] */
+  /** Еле заметный фон категории, как на онлайн-табло: мальчики/юноши — голубой, девочки/девушки — розовый, танцы — жёлтый, пары — зелёный, синхронное — серый */
+  function tintOf(k) {
+    if (!k) return '';
+    if (k.discipline === 'ice_dance') return '#fffbdf';
+    if (k.discipline === 'pairs') return '#ebf7ec';
+    if (k.discipline === 'synchro') return '#f1f2f3';
+    return k.gender === 'M' ? '#eaf1fd' : k.gender === 'F' ? '#fdedf1' : '';
+  }
+  const tintAttrs = (k) => { const c = tintOf(k); return c ? { style: `background:${c}`, bgcolor: c } : {}; };
+
   function startBlock(title, sched, defaultSegId) {
     const rowsOf = (g) => g.skaters.map((x) => ({ x, ...findCatSeg(x.segmentId ?? defaultSegId) }));
     const all = sched.groups.flatMap(rowsOf);
     const withPrev = all.some(({ k, s }) => k && prevResults(k, s));
-    const head = h('div', { class: 'sp-head' }, h('span', { class: 'sp-time' }, `${dotTime(sched.start)} – ${dotTime(sched.iceAfter ? sched.iceAfter.start : sched.end)}`), h('span', {}, title));
+    const tints = [...new Set(all.map(({ k }) => tintOf(k)))];
+    const head = h('div', { class: 'sp-head', ...(tints.length === 1 && tints[0] ? { style: `background:${tints[0]}` } : {}) }, h('span', { class: 'sp-time' }, `${dotTime(sched.start)} – ${dotTime(sched.iceAfter ? sched.iceAfter.start : sched.end)}`), h('span', {}, title));
     const table = h('table', { class: 'sp' }, withPrev ? cols(6, 50, 9, 13, 7, 6, 9) : cols(6, 56, 10, 15, 13),
       sched.groups.map((g) => [
         h('tr', { class: 'sp-wu' }, h('td', { colspan: withPrev ? 7 : 5 }, 'РАЗМИНКА')),
         rowsOf(g).map(({ x, k }) => {
           const e = k?.entries.find((y) => y.id === x.entryId);
           const pr = k && prevResults(k, k.segments.find((y) => y.id === (x.segmentId ?? defaultSegId)))?.[x.entryId];
-          return h('tr', {}, h('td', { class: 'n' }, x.num),
+          return h('tr', tintAttrs(k), h('td', { class: 'n' }, x.num),
             h('td', {}, h('div', { class: 'sp-name' }, e ? fullName(e) : x.name), h('div', { class: 'sp-club' }, e?.club ?? x.club)),
             h('td', { class: 'c' }, rankOf(e)), h('td', { class: 'c' }, (e?.athletes ?? []).map((a) => dateRu(a.birthDate)).filter(Boolean).join(' / ')),
             h('td', { class: 'c' }, e?.region ?? x.region),
@@ -801,7 +812,7 @@ export function competitionPages(ctx) {
       h('table', { class: 't' }, h('tr', {}, ['Ст. №', 'Категория', 'Участник', 'Клуб, город', 'Время'].map((t) => h('th', {}, t))),
         fs.groups.map((g) => [h('tr', { class: 'warmup' }, h('td', { colspan: 5 }, `Разминка ${g.n} · ${hhmm(g.warmupStart)}–${hhmm(g.warmupEnd)} · ${g.skaters.length} уч.`)),
           g.skaters.map((x) => { const { k } = findCatSeg(x.segmentId); const e = k?.entries.find((y) => y.id === x.entryId);
-            return h('tr', {}, h('td', { class: 'n' }, x.num), h('td', { class: 'muted' }, k?.name ?? ''), h('td', {}, e ? entryName(e) : x.name), h('td', {}, x.club), h('td', {}, hhmm(x.start))); }),
+            return h('tr', tintAttrs(k), h('td', { class: 'n' }, x.num), h('td', { class: 'muted' }, k?.name ?? ''), h('td', {}, e ? entryName(e) : x.name), h('td', {}, x.club), h('td', {}, hhmm(x.start))); }),
           g.resurface ? h('tr', { class: 'warmup ice' }, h('td', { colspan: 5 }, `Подготовка льда ${hhmm(g.resurface.start)}–${hhmm(g.resurface.end)}`)) : null]))));
   }
   /** Подсказка: сегменты одного типа у разных категорий одного разряда, ещё не объединённые */
@@ -904,7 +915,7 @@ export function competitionPages(ctx) {
   }
   const segPick = (render) => h('div', { class: 'list', id: 'seglist' }, C.comp.categories.flatMap((k) => k.segments.map((s) => {
     const n = startOrder(k, s).length, done = Object.keys(s.scores ?? {}).length;
-    return h('div', { class: s.id === C.segId ? 'active' : '', onclick: () => { C.catId = k.id; C.segId = s.id; C.entryId = null; save('ccat', k.id); save('cseg', s.id); render(); } },
+    return h('div', { class: s.id === C.segId ? 'active' : '', ...(s.id === C.segId ? {} : { style: `background:${tintOf(k) || '#fff'}` }), onclick: () => { C.catId = k.id; C.segId = s.id; C.entryId = null; save('ccat', k.id); save('cseg', s.id); render(); } },
       `${k.name}`, h('small', {}, `${s.short} · ${s.status === 'done' ? 'завершён' : `оценки ${done} из ${n}`}`));
   })));
 
