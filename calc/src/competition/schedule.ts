@@ -98,7 +98,8 @@ export function segmentFromFlight(fs: SegmentSchedule, segId: string): SegmentSc
 
 /** Дата и время начала потока — у всех его сегментов как у первого */
 export function syncFlights(c: Competition) {
-  c.flights = (c.flights ?? []).filter((f) => flightParts(c, f).length);
+  // пустое объединение остаётся (в него добавляют сегменты, его можно удалить); удаляются только ссылки на удалённые сегменты
+  c.flights = c.flights ?? [];
   for (const f of c.flights) {
     const parts = flightParts(c, f);
     f.parts = parts.map((p) => ({ categoryId: p.cat.id, segmentId: p.seg.id }));

@@ -791,7 +791,7 @@ export function competitionPages(ctx) {
   async function flightEditor(right, f) {
     await flush(); // новое объединение сначала сохраняется, потом считается
     const sch = await api('GET', `competition/${C.comp.id}/schedule`);
-    const fs = sch.flights[f.id] ?? { groups: [] };
+    const fs = { groups: [], warnings: [], ...sch.flights[f.id] };
     const used = new Set((C.comp.flights ?? []).flatMap((x) => x.parts.map((p) => p.segmentId)));
     const free = C.comp.categories.flatMap((k) => k.segments.filter((s) => !used.has(s.id)).map((s) => ({ k, s })));
     const add = h('select', {}, h('option', { value: '' }, '— добавить сегмент —'), free.map(({ k, s }) => h('option', { value: `${k.id}|${s.id}` }, `${k.name} — ${s.name}`)));
@@ -800,7 +800,7 @@ export function competitionPages(ctx) {
     const move = (i, d) => { const j = i + d; if (j < 0 || j >= f.parts.length) return; [f.parts[i], f.parts[j]] = [f.parts[j], f.parts[i]]; dirty(); ctx.render(); };
     right.append(h('div', { class: 'card' },
       h('div', { class: 'row', style: 'justify-content:space-between' }, h('h2', {}, 'Объединённая разминка'),
-        h('button', { class: 'btn danger', onclick: () => { if (!confirm('Разъединить? Жеребьёвка и результаты категорий не изменятся.')) return; C.comp.flights = C.comp.flights.filter((x) => x !== f); C.flightId = null; dirty(); ctx.render(); } }, 'Разъединить')),
+        h('button', { class: 'btn danger', onclick: () => { if (f.parts.length && !confirm('Разъединить? Жеребьёвка и результаты категорий не изменятся.')) return; C.comp.flights = C.comp.flights.filter((x) => x !== f); C.flightId = null; dirty(); ctx.render(); } }, f.parts.length ? 'Разъединить' : 'Удалить пустое объединение')),
       h('p', { class: 'hint' }, 'Участники нескольких категорий выходят одним потоком: категория за категорией, разминки делятся по общему списку. Жеребьёвка, стартовые номера и результаты остаются в своих категориях. Дата и время начала — как у первого сегмента (вкладка «Расчёт времени»).'),
       h('div', { class: 'row' }, field('Название в расписании и протоколе', inp(f, 'name', { style: 'width:320px' }, () => ctx.render()))),
       h('table', { class: 't fit' }, h('tr', {}, h('th', {}, '№'), h('th', {}, 'Категория'), h('th', {}, 'Сегмент'), h('th', {}, 'Участн.'), h('th', {}, 'Жеребьёвка'), h('th', {})),
