@@ -139,3 +139,17 @@ test('объединённая разминка: две категории од�
   assert.equal(day.items[0].category, '2 юношеский разряд');
   assert.equal(day.items[0].entries, 12);
 });
+
+test('пустое объединение разминок: сохраняется, расписание считается, ссылки на удалённые сегменты убираются', async () => {
+  const { schedule, syncFlights } = await import('../src/competition/service.ts');
+  const c = newCompetition({ name: 'Тест', dateFrom: '2026-11-07' }, '2026-27');
+  const a = addCategory(c, { discipline: 'singles', level: '5', gender: 'F' });
+  addEntry(c, a.id, { athletes: [{ lastName: 'А', firstName: 'Анна' }] });
+  c.flights = [{ id: 'e', name: 'Пустая', parts: [] }, { id: 'd', name: 'С удалённым', parts: [{ categoryId: a.id, segmentId: 'нет' }] }];
+  syncFlights(c);
+  assert.deepEqual(c.flights.map((f) => [f.id, f.parts.length]), [['e', 0], ['d', 0]]);
+  const s = schedule(c);
+  assert.deepEqual(s.flights.e.groups, []);
+  assert.ok(Array.isArray(s.flights.e.warnings));
+  assert.ok(!s.days.flatMap((d) => d.items).some((it) => it.flightId));
+});
